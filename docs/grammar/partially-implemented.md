@@ -5,6 +5,8 @@
 - [~] [〜に応えて](points/nikotaete.md)
 - [~] [〜にこたえて](points/nikotaete-c1a6fb62.md)
 
+- [~] [〜に甘える](points/niamaeru.md)
+
 - [~] [〜に従う](points/nishitagau.md)
 - [~] [〜にしたがい](points/nishitagai.md)
 
