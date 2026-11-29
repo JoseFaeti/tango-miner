@@ -3,7 +3,14 @@ from pathlib import Path
 
 from src.Artifact import Artifact
 from src.Pipeline import Pipeline
-from src.steps.TokenizeStep.index import TokenizeStep, get_lemma_reading, tokenize
+from src.steps.TokenizeStep.index import (
+    TOKENIZER_MODE,
+    TokenizeStep,
+    get_lemma_reading,
+    get_tokenizer,
+    sudachi_node_to_dict,
+    tokenize,
+)
 
 
 class TokenizeStepTests(unittest.TestCase):
@@ -22,6 +29,27 @@ class TokenizeStepTests(unittest.TestCase):
         self.assertEqual(words["あらそう"].reading, "あらそう")
         self.assertEqual(get_lemma_reading("争う"), "あらそう")
         self.assertEqual(words["帰る"].reading, "かえる")
+
+    def test_ambiguous_uninflected_kanji_uses_source_reading(self):
+        tokenizer = get_tokenizer()
+        word = "正義"
+        ordinary_context = "正義を貫こうとすれば周囲と衝突する。"
+        name_context = "プレジデント今一度正義とはなにかをよく考えたまえ"
+
+        def find_word(text):
+            return next(node for node in tokenizer.tokenize(text, TOKENIZER_MODE)
+                        if node.surface() == word)
+
+        ordinary = sudachi_node_to_dict(find_word(ordinary_context))
+        name = sudachi_node_to_dict(find_word(name_context))
+
+        self.assertEqual(ordinary["reading"], "せいぎ")
+        self.assertEqual(ordinary["pos"][1], "普通名詞")
+        self.assertEqual(name["reading"], "まさよし")
+        self.assertEqual(name["pos"][1], "固有名詞")
+
+        candidates, _ = tokenize([ordinary_context])
+        self.assertEqual(candidates[word].reading, "せいぎ")
 
     def test_step_accepts_sentences_grouped_by_source_file(self):
         artifact = Artifact(

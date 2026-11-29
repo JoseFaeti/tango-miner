@@ -266,7 +266,13 @@ def get_lemma_reading(lemma: str) -> str:
 def sudachi_node_to_dict(m) -> dict:
     surface = m.surface()
     lemma = m.dictionary_form() or surface
-    reading = get_lemma_reading(lemma)
+    # A context-free lookup of an ambiguous lemma can pick a name reading
+    # even when the source sentence resolves the token as an ordinary word.
+    # Keep Sudachi's source reading for uninflected tokens; inflected forms
+    # still need the lemma reading for the candidate.
+    source_reading = m.reading_form()
+    reading = (kata_to_hira(source_reading) if surface == lemma and source_reading
+               else get_lemma_reading(lemma))
 
     return {
         "surface": surface,
