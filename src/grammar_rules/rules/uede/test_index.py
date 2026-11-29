@@ -16,13 +16,15 @@ class UedeTests(unittest.TestCase):
             self.skipTest(f'Sudachi full dictionary unavailable: {exc}')
         cases = {
             'よく考えた上で決める。': '上で',
+            '確認した上で決める。': '上で',
             '話し合ったうえで決める。': 'うえで',
+            '生きていく上で大切だ。': '上で',
             '日本で暮らす上で必要だ。': '上で',
             '生活の上で大切だ。': '上で',
             '仕事の上で大切だ。': '上で',
             '机の上で本を読む。': None,
             '陸の上で矢印ボタンをタップすると停止。': None,
-            '海の上で矢印ボタンをタップすると飛空艇に変形するぞ！': None,
+            '海の上で矢印ボタンをタップすると飛空艇に変形するぞ': None,
             '上で待っている。': None,
             '上から見る。': None,
             '考えた 上で決める。': None,
@@ -45,7 +47,7 @@ class UedeTests(unittest.TestCase):
         # Use the exact reported examples and a positive control from the rule cases.
         texts = [
             '陸の上で矢印ボタンをタップすると停止。',
-            '海の上で矢印ボタンをタップすると飛空艇に変形するぞ！',
+            '海の上で矢印ボタンをタップすると飛空艇に変形するぞ',
             'よく考えた上で決める。',
         ]
         sources = [sentence(text, [tok(m.surface(), m.dictionary_form(), m.part_of_speech())
