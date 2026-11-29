@@ -1,0 +1,326 @@
+[
+  {
+    "id": "wa",
+    "pattern": "〜は"
+  },
+  {
+    "id": "ga-subject",
+    "pattern": "〜が（subject）"
+  },
+  {
+    "id": "o",
+    "pattern": "〜を"
+  },
+  {
+    "id": "ni-time",
+    "pattern": "〜に（time）"
+  },
+  {
+    "id": "ni-destination",
+    "pattern": "〜に（destination）"
+  },
+  {
+    "id": "ni-location",
+    "pattern": "〜に（place of existence）"
+  },
+  {
+    "id": "ni-indirect-object",
+    "pattern": "〜に（indirect object）"
+  },
+  {
+    "id": "ni-frequency",
+    "pattern": "〜に（frequency）"
+  },
+  {
+    "id": "e",
+    "pattern": "〜へ"
+  },
+  {
+    "id": "de-place",
+    "pattern": "〜で（place of action）"
+  },
+  {
+    "id": "de-means",
+    "pattern": "〜で（means）"
+  },
+  {
+    "id": "to-and",
+    "pattern": "〜と（and）"
+  },
+  {
+    "id": "to-with",
+    "pattern": "〜と（with）"
+  },
+  {
+    "id": "ya",
+    "pattern": "〜や"
+  },
+  {
+    "id": "ka-or",
+    "pattern": "〜か（or）"
+  },
+  {
+    "id": "mo",
+    "pattern": "〜も"
+  },
+  {
+    "id": "no",
+    "pattern": "〜の（possessive）"
+  },
+  {
+    "id": "kara-from",
+    "pattern": "〜から（from）"
+  },
+  {
+    "id": "made",
+    "pattern": "〜まで（until）"
+  },
+  {
+    "id": "ka-question",
+    "pattern": "〜か（question）"
+  },
+  {
+    "id": "ne",
+    "pattern": "〜ね"
+  },
+  {
+    "id": "yo",
+    "pattern": "〜よ"
+  },
+  {
+    "id": "yori",
+    "pattern": "〜より"
+  },
+  {
+    "id": "no-hou-ga-yori",
+    "pattern": "〜の方が〜より"
+  },
+  {
+    "id": "to-to-dochira-ga",
+    "pattern": "〜と〜とどちらが"
+  },
+  {
+    "id": "no-naka-de-ga-ichiban",
+    "pattern": "〜の中で〜が一番"
+  },
+  {
+    "id": "desu",
+    "pattern": "〜です"
+  },
+  {
+    "id": "da",
+    "pattern": "〜だ"
+  },
+  {
+    "id": "de-wa-arimasen-ja-nai",
+    "pattern": "〜ではありません / 〜じゃない"
+  },
+  {
+    "id": "deshita",
+    "pattern": "〜でした"
+  },
+  {
+    "id": "masu",
+    "pattern": "〜ます"
+  },
+  {
+    "id": "masen",
+    "pattern": "〜ません"
+  },
+  {
+    "id": "mashita",
+    "pattern": "〜ました"
+  },
+  {
+    "id": "masen-deshita",
+    "pattern": "〜ませんでした"
+  },
+  {
+    "id": "nai",
+    "pattern": "〜ない"
+  },
+  {
+    "id": "ta",
+    "pattern": "〜た"
+  },
+  {
+    "id": "mashou",
+    "pattern": "〜ましょう"
+  },
+  {
+    "id": "mashou-ka",
+    "pattern": "〜ましょうか"
+  },
+  {
+    "id": "masen-ka",
+    "pattern": "〜ませんか"
+  },
+  {
+    "id": "tai",
+    "pattern": "〜たい"
+  },
+  {
+    "id": "ga-hoshii",
+    "pattern": "〜がほしい"
+  },
+  {
+    "id": "o-kudasai",
+    "pattern": "〜をください"
+  },
+  {
+    "id": "te-kudasai",
+    "pattern": "〜てください"
+  },
+  {
+    "id": "naide-kudasai",
+    "pattern": "〜ないでください"
+  },
+  {
+    "id": "te-mo-ii",
+    "pattern": "〜てもいい"
+  },
+  {
+    "id": "te-wa-ikenai",
+    "pattern": "〜てはいけない"
+  },
+  {
+    "id": "nakereba-naranai-nakute-wa-ikenai",
+    "pattern": "〜なければならない / 〜なくてはいけない"
+  },
+  {
+    "id": "nakute-mo-ii",
+    "pattern": "〜なくてもいい"
+  },
+  {
+    "id": "te-iru",
+    "pattern": "〜ている"
+  },
+  {
+    "id": "te",
+    "pattern": "〜て"
+  },
+  {
+    "id": "te-kara",
+    "pattern": "〜てから"
+  },
+  {
+    "id": "tari-tari-suru",
+    "pattern": "〜たり〜たりする"
+  },
+  {
+    "id": "ta-koto-ga-aru",
+    "pattern": "〜たことがある"
+  },
+  {
+    "id": "mae-ni",
+    "pattern": "〜前に"
+  },
+  {
+    "id": "ato-de",
+    "pattern": "〜後で"
+  },
+  {
+    "id": "nagara",
+    "pattern": "〜ながら（while）"
+  },
+  {
+    "id": "ni-iku",
+    "pattern": "〜に行く"
+  },
+  {
+    "id": "ga-suki-ga-kirai",
+    "pattern": "〜が好き / 〜が嫌い"
+  },
+  {
+    "id": "ga-jouzu-ga-heta",
+    "pattern": "〜が上手 / 〜が下手"
+  },
+  {
+    "id": "ga-aru-ga-iru",
+    "pattern": "〜がある / 〜がいる"
+  },
+  {
+    "id": "kara-reason",
+    "pattern": "〜から（reason）"
+  },
+  {
+    "id": "ga-but",
+    "pattern": "〜が（but）"
+  },
+  {
+    "id": "deshou",
+    "pattern": "〜でしょう"
+  },
+  {
+    "id": "ku-naru-ni-naru",
+    "pattern": "〜くなる / 〜になる"
+  },
+  {
+    "id": "ni-suru",
+    "pattern": "〜にする（decide）"
+  },
+  {
+    "id": "mada-te-inai",
+    "pattern": "まだ〜ていない"
+  },
+  {
+    "id": "mou-ta",
+    "pattern": "もう〜た"
+  },
+  {
+    "id": "amari-nai",
+    "pattern": "あまり〜ない"
+  },
+  {
+    "id": "zenzen-nai",
+    "pattern": "全然〜ない"
+  },
+  {
+    "id": "dake",
+    "pattern": "〜だけ"
+  },
+  {
+    "id": "kurai-gurai",
+    "pattern": "〜くらい / 〜ぐらい（approximately）"
+  },
+  {
+    "id": "goro",
+    "pattern": "〜ごろ"
+  },
+  {
+    "id": "nani-mo-nai-dare-mo-nai",
+    "pattern": "何も〜ない / 誰も〜ない"
+  },
+  {
+    "id": "nani-ka-dare-ka-doko-ka",
+    "pattern": "何か / 誰か / どこか"
+  },
+  {
+    "id": "kore-sore-are-dore",
+    "pattern": "これ / それ / あれ / どれ"
+  },
+  {
+    "id": "kono-sono-ano-dono",
+    "pattern": "この / その / あの / どの"
+  },
+  {
+    "id": "koko-soko-asoko-doko",
+    "pattern": "ここ / そこ / あそこ / どこ"
+  },
+  {
+    "id": "ku-nai-katta-ku-nakatta",
+    "pattern": "〜くない / 〜かった / 〜くなかった"
+  },
+  {
+    "id": "na-na-adjective",
+    "pattern": "〜な（na-adjective）"
+  },
+  {
+    "id": "kute-de",
+    "pattern": "〜くて / 〜で"
+  },
+  {
+    "id": "to-iu-named",
+    "pattern": "〜という（named）"
+  }
+]

@@ -37,6 +37,18 @@ def render_report(summary):
         lines.append(f"- Recorded rule occurrences: {sum(row.get('occurrences', 0) for row in rules.values()):,} (rules may overlap)")
     else:
         lines.append("- " + ("Disabled" if summary.get("grammar_enabled") is False else "Unavailable"))
+    coverage = summary.get("jlpt_coverage")
+    if isinstance(coverage, dict):
+        lines += ["", "## JLPT reference coverage", "- Exported vocabulary and observed grammar; exact reference matches only."]
+        for level, categories in coverage.items():
+            def label(item):
+                if item is None:
+                    return "unavailable"
+                matched, total = item["matched"], item["total"]
+                return f"{matched}/{total} ({100 * matched / total:.1f}%)" if total else "0/0 (unavailable)"
+            lines.append(f"- {level}: vocabulary {label(categories['vocabulary'])}; grammar {label(categories['grammar'])}")
+    elif summary.get("jlpt_coverage_error"):
+        lines += ["", "## JLPT reference coverage", "- Unavailable: " + summary["jlpt_coverage_error"]]
     anki = summary.get("anki") or {}
     lines += ["", "## Anki", f"- Status: {anki.get('status', 'unavailable')}"]
     plan = anki.get("plan")

@@ -1,0 +1,406 @@
+[
+  {
+    "id": "wake-da",
+    "pattern": "〜わけだ"
+  },
+  {
+    "id": "wake-de-wa-nai",
+    "pattern": "〜わけではない"
+  },
+  {
+    "id": "wake-ga-nai",
+    "pattern": "〜わけがない"
+  },
+  {
+    "id": "wake-ni-wa-ikanai",
+    "pattern": "〜わけにはいかない"
+  },
+  {
+    "id": "mono-da",
+    "pattern": "〜ものだ"
+  },
+  {
+    "id": "mono-de-wa-nai",
+    "pattern": "〜ものではない"
+  },
+  {
+    "id": "mono-mon",
+    "pattern": "〜もの / 〜もん"
+  },
+  {
+    "id": "mono-dakara-mono-de",
+    "pattern": "〜ものだから / 〜もので"
+  },
+  {
+    "id": "koto-da",
+    "pattern": "〜ことだ"
+  },
+  {
+    "id": "koto-wa-nai",
+    "pattern": "〜ことはない"
+  },
+  {
+    "id": "koto-ni-shite-iru",
+    "pattern": "〜ことにしている"
+  },
+  {
+    "id": "koto-ni-natte-iru",
+    "pattern": "〜ことになっている"
+  },
+  {
+    "id": "koto-instruction",
+    "pattern": "〜こと（instruction）"
+  },
+  {
+    "id": "you-ni-iu-you-ni-tanomu",
+    "pattern": "〜ように言う / 〜ように頼む"
+  },
+  {
+    "id": "you-to-suru",
+    "pattern": "〜ようとする"
+  },
+  {
+    "id": "sou-ni-nai-sou-mo-nai",
+    "pattern": "〜そうにない / 〜そうもない"
+  },
+  {
+    "id": "ippou-da",
+    "pattern": "〜一方だ"
+  },
+  {
+    "id": "ippou-de",
+    "pattern": "〜一方で"
+  },
+  {
+    "id": "ni-taishite",
+    "pattern": "〜に対して"
+  },
+  {
+    "id": "ni-tsuite",
+    "pattern": "〜について"
+  },
+  {
+    "id": "ni-yotte-ni-yoru",
+    "pattern": "〜によって / 〜による"
+  },
+  {
+    "id": "ni-yoru-to-ni-yoreba",
+    "pattern": "〜によると / 〜によれば"
+  },
+  {
+    "id": "bakari-de-naku",
+    "pattern": "〜ばかりでなく"
+  },
+  {
+    "id": "dake-de-naku",
+    "pattern": "〜だけでなく"
+  },
+  {
+    "id": "mo-ba-mo",
+    "pattern": "〜も〜ば〜も"
+  },
+  {
+    "id": "rashii-typical-of",
+    "pattern": "〜らしい（typical of）"
+  },
+  {
+    "id": "ppoi",
+    "pattern": "〜っぽい"
+  },
+  {
+    "id": "teki",
+    "pattern": "〜的"
+  },
+  {
+    "id": "you-na-you-ni-like",
+    "pattern": "〜ような / 〜ように（like）"
+  },
+  {
+    "id": "marude-you-da",
+    "pattern": "まるで〜ようだ"
+  },
+  {
+    "id": "ni-chigai-nai",
+    "pattern": "〜に違いない"
+  },
+  {
+    "id": "ni-kimatte-iru",
+    "pattern": "〜に決まっている"
+  },
+  {
+    "id": "ki-ga-suru",
+    "pattern": "〜気がする"
+  },
+  {
+    "id": "zu-ni",
+    "pattern": "〜ずに"
+  },
+  {
+    "id": "mama",
+    "pattern": "〜まま"
+  },
+  {
+    "id": "uchi-ni",
+    "pattern": "〜うちに"
+  },
+  {
+    "id": "tokoro-ni-tokoro-e-tokoro-o",
+    "pattern": "〜ところに / 〜ところへ / 〜ところを"
+  },
+  {
+    "id": "ba-hodo",
+    "pattern": "〜ば〜ほど"
+  },
+  {
+    "id": "hodo",
+    "pattern": "〜ほど"
+  },
+  {
+    "id": "kurai-gurai-extent",
+    "pattern": "〜くらい / 〜ぐらい（extent）"
+  },
+  {
+    "id": "sae",
+    "pattern": "〜さえ"
+  },
+  {
+    "id": "sae-ba",
+    "pattern": "〜さえ〜ば"
+  },
+  {
+    "id": "koso",
+    "pattern": "〜こそ"
+  },
+  {
+    "id": "to-shite",
+    "pattern": "〜として"
+  },
+  {
+    "id": "ni-totte",
+    "pattern": "〜にとって"
+  },
+  {
+    "id": "ni-shite-wa",
+    "pattern": "〜にしては"
+  },
+  {
+    "id": "ni-shite-mo",
+    "pattern": "〜にしても"
+  },
+  {
+    "id": "ni-kanshite-ni-kansuru",
+    "pattern": "〜に関して / 〜に関する"
+  },
+  {
+    "id": "ni-kurabete",
+    "pattern": "〜に比べて"
+  },
+  {
+    "id": "ni-kawatte",
+    "pattern": "〜に代わって"
+  },
+  {
+    "id": "kawari-ni",
+    "pattern": "〜代わりに"
+  },
+  {
+    "id": "ni-shitagatte",
+    "pattern": "〜に従って"
+  },
+  {
+    "id": "ni-tsurete",
+    "pattern": "〜につれて"
+  },
+  {
+    "id": "to-tomo-ni",
+    "pattern": "〜とともに"
+  },
+  {
+    "id": "tabi-ni",
+    "pattern": "〜たびに"
+  },
+  {
+    "id": "goto-ni",
+    "pattern": "〜ごとに"
+  },
+  {
+    "id": "saichuu-ni",
+    "pattern": "〜最中に"
+  },
+  {
+    "id": "tsuide-ni",
+    "pattern": "〜ついでに"
+  },
+  {
+    "id": "okage-de",
+    "pattern": "〜おかげで"
+  },
+  {
+    "id": "sei-de",
+    "pattern": "〜せいで"
+  },
+  {
+    "id": "ta-totan-ta-totan-ni",
+    "pattern": "〜たとたん / 〜たとたんに"
+  },
+  {
+    "id": "tara-ta",
+    "pattern": "〜たら〜た"
+  },
+  {
+    "id": "tatte-datte",
+    "pattern": "〜たって / 〜だって"
+  },
+  {
+    "id": "nai-koto-wa-nai",
+    "pattern": "〜ないことはない"
+  },
+  {
+    "id": "te-shou-ga-nai-te-shikata-ga-nai",
+    "pattern": "〜てしょうがない / 〜てしかたがない"
+  },
+  {
+    "id": "te-tamaranai",
+    "pattern": "〜てたまらない"
+  },
+  {
+    "id": "te-hajimete",
+    "pattern": "〜てはじめて"
+  },
+  {
+    "id": "te-bakari-iru",
+    "pattern": "〜てばかりいる"
+  },
+  {
+    "id": "ba-ii",
+    "pattern": "〜ばいい"
+  },
+  {
+    "id": "baai-wa",
+    "pattern": "〜場合（は）"
+  },
+  {
+    "id": "to-sureba-to-shitara",
+    "pattern": "〜とすれば / 〜としたら"
+  },
+  {
+    "id": "to-shite-mo",
+    "pattern": "〜としても"
+  },
+  {
+    "id": "toka-hearsay",
+    "pattern": "〜とか（hearsay）"
+  },
+  {
+    "id": "tte",
+    "pattern": "〜って"
+  },
+  {
+    "id": "to-iu-koto-da",
+    "pattern": "〜ということだ"
+  },
+  {
+    "id": "to-iu-no-wa",
+    "pattern": "〜というのは"
+  },
+  {
+    "id": "to-iu-yori",
+    "pattern": "〜というより"
+  },
+  {
+    "id": "wari-ni-wari-ni-wa",
+    "pattern": "〜わりに / 〜わりには"
+  },
+  {
+    "id": "kuse-ni",
+    "pattern": "〜くせに"
+  },
+  {
+    "id": "kara-ni-kakete",
+    "pattern": "〜から〜にかけて"
+  },
+  {
+    "id": "buri",
+    "pattern": "〜ぶり"
+  },
+  {
+    "id": "kke",
+    "pattern": "〜っけ"
+  },
+  {
+    "id": "masu-you-ni",
+    "pattern": "〜ますように"
+  },
+  {
+    "id": "furi-o-suru",
+    "pattern": "〜ふりをする"
+  },
+  {
+    "id": "muki-muke",
+    "pattern": "〜向き / 〜向け"
+  },
+  {
+    "id": "gachi",
+    "pattern": "〜がち"
+  },
+  {
+    "id": "gimi",
+    "pattern": "〜気味"
+  },
+  {
+    "id": "darake",
+    "pattern": "〜だらけ"
+  },
+  {
+    "id": "kiru-kirenai",
+    "pattern": "〜切る / 〜切れない"
+  },
+  {
+    "id": "kakeru",
+    "pattern": "〜かける"
+  },
+  {
+    "id": "au",
+    "pattern": "〜合う"
+  },
+  {
+    "id": "naosu",
+    "pattern": "〜直す"
+  },
+  {
+    "id": "zurai",
+    "pattern": "〜づらい"
+  },
+  {
+    "id": "beki-da-beki-de-wa-nai",
+    "pattern": "〜べきだ / 〜べきではない"
+  },
+  {
+    "id": "hodo-wa-nai",
+    "pattern": "〜ほど〜はない"
+  },
+  {
+    "id": "shika-nai-no-choice",
+    "pattern": "〜しかない"
+  },
+  {
+    "id": "made-even",
+    "pattern": "〜まで（even）"
+  },
+  {
+    "id": "tokoro-datta",
+    "pattern": "〜ところだった"
+  },
+  {
+    "id": "kara-to-itte",
+    "pattern": "〜からといって"
+  },
+  {
+    "id": "toori-ni-doori-ni",
+    "pattern": "〜とおりに / 〜どおりに"
+  },
+  {
+    "id": "nanka-nante",
+    "pattern": "〜なんか / 〜なんて"
+  }
+]

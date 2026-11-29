@@ -34,6 +34,7 @@ from src.RunArchive import (
 )
 from src.RunConfig import resolve_config
 from src.RunReport import write_run_report
+from src.JlptCoverage import calculate_coverage
 from src.StageCache import StageCache
 from src.steps.AddDefinitionsStep.index import AddDefinitionsStep
 from src.steps.AddWordsToAnkiStep.index import AddWordsToAnkiStep
@@ -263,6 +264,13 @@ def process_script(argv=None):
             duration = getattr(pipeline, "duration", None)
             if isinstance(duration, (int, float)):
                 summary["duration_seconds"] = duration
+            if summary["status"] == "completed":
+                try:
+                    grammar_record = next((r for r in summary["stages"] if r.get("name") == "GrammarStep"), {})
+                    summary["jlpt_coverage"] = calculate_coverage(final_path, grammar_record.get("grammar_rules"))
+                except (OSError, ValueError, KeyError, TypeError) as exc:
+                    summary["jlpt_coverage_error"] = str(exc)
+                    log.write(f"JLPT coverage unavailable: {exc}\n")
             try:
                 write_run_summary(final_path.parent, summary)
                 write_run_report(final_path.parent, summary)

@@ -1,0 +1,3152 @@
+[
+  {
+    "id": "4fff6d0441",
+    "word": "あ",
+    "reading": "あ"
+  },
+  {
+    "id": "6a4011f27f",
+    "word": "ああ",
+    "reading": "ああ"
+  },
+  {
+    "id": "c3c3ac9f48",
+    "word": "あいさつする",
+    "reading": "あいさつする"
+  },
+  {
+    "id": "d1a343e501",
+    "word": "間",
+    "reading": "あいだ"
+  },
+  {
+    "id": "54e1f7a772",
+    "word": "合う",
+    "reading": "あう"
+  },
+  {
+    "id": "2a6a55be8d",
+    "word": "あかちゃん",
+    "reading": "あかちゃん"
+  },
+  {
+    "id": "4a3152836b",
+    "word": "上がる",
+    "reading": "あがる"
+  },
+  {
+    "id": "e877021bf4",
+    "word": "赤ん坊",
+    "reading": "あかんぼう"
+  },
+  {
+    "id": "91f0d5ac9e",
+    "word": "空く",
+    "reading": "あく"
+  },
+  {
+    "id": "628b6b8e9d",
+    "word": "アクセサリー",
+    "reading": "アクセサリー"
+  },
+  {
+    "id": "f935952fed",
+    "word": "浅い",
+    "reading": "あさい"
+  },
+  {
+    "id": "590fa58ca9",
+    "word": "味",
+    "reading": "あじ"
+  },
+  {
+    "id": "97bdb63259",
+    "word": "アジア",
+    "reading": "アジア"
+  },
+  {
+    "id": "4c3461199c",
+    "word": "明日",
+    "reading": "あす"
+  },
+  {
+    "id": "7fe5e36942",
+    "word": "遊び",
+    "reading": "あそび"
+  },
+  {
+    "id": "8c98c01eff",
+    "word": "集まる",
+    "reading": "あつまる"
+  },
+  {
+    "id": "b00801af22",
+    "word": "集める",
+    "reading": "あつめる"
+  },
+  {
+    "id": "c1fb180c70",
+    "word": "アナウンサー",
+    "reading": "アナウンサー"
+  },
+  {
+    "id": "0fa879c73d",
+    "word": "アフリカ",
+    "reading": "アフリカ"
+  },
+  {
+    "id": "b921645383",
+    "word": "アメリカ",
+    "reading": "アメリカ"
+  },
+  {
+    "id": "1056f23586",
+    "word": "謝る",
+    "reading": "あやまる"
+  },
+  {
+    "id": "ab0767b2f7",
+    "word": "アルコール",
+    "reading": "アルコール"
+  },
+  {
+    "id": "88d4196563",
+    "word": "アルバイト",
+    "reading": "アルバイト"
+  },
+  {
+    "id": "d06643e4e1",
+    "word": "安心",
+    "reading": "あんしん"
+  },
+  {
+    "id": "160a8399af",
+    "word": "安全",
+    "reading": "あんぜん"
+  },
+  {
+    "id": "367da027cb",
+    "word": "あんな",
+    "reading": "あんな"
+  },
+  {
+    "id": "52a79a5d69",
+    "word": "案内",
+    "reading": "あんない"
+  },
+  {
+    "id": "629362dbfc",
+    "word": "以下",
+    "reading": "いか"
+  },
+  {
+    "id": "da4198f39c",
+    "word": "以外",
+    "reading": "いがい"
+  },
+  {
+    "id": "20044dd689",
+    "word": "医学",
+    "reading": "いがく"
+  },
+  {
+    "id": "db01fd59d7",
+    "word": "生きる",
+    "reading": "いきる"
+  },
+  {
+    "id": "ba5a03baf1",
+    "word": "意見",
+    "reading": "いけん"
+  },
+  {
+    "id": "372ce69caf",
+    "word": "石",
+    "reading": "いし"
+  },
+  {
+    "id": "770aa71095",
+    "word": "いじめる",
+    "reading": "いじめる"
+  },
+  {
+    "id": "13ab63d79a",
+    "word": "以上",
+    "reading": "いじょう"
+  },
+  {
+    "id": "05b5de61ab",
+    "word": "急ぐ",
+    "reading": "いそぐ"
+  },
+  {
+    "id": "6dbf756da1",
+    "word": "致す",
+    "reading": "いたす"
+  },
+  {
+    "id": "47cc7185d5",
+    "word": "いただく",
+    "reading": "いただく"
+  },
+  {
+    "id": "bf82bb12d2",
+    "word": "一度",
+    "reading": "いちど"
+  },
+  {
+    "id": "cf69ef2274",
+    "word": "一生懸命",
+    "reading": "いっしょうけんめい"
+  },
+  {
+    "id": "95f7288e1b",
+    "word": "いっぱい",
+    "reading": "いっぱい"
+  },
+  {
+    "id": "3de1fe452d",
+    "word": "糸",
+    "reading": "いと"
+  },
+  {
+    "id": "556e3e0d99",
+    "word": "以内",
+    "reading": "いない"
+  },
+  {
+    "id": "11d4a3118b",
+    "word": "田舎",
+    "reading": "いなか"
+  },
+  {
+    "id": "877a39a99f",
+    "word": "祈る",
+    "reading": "いのる"
+  },
+  {
+    "id": "bc25dff617",
+    "word": "いらっしゃる",
+    "reading": "いらっしゃる"
+  },
+  {
+    "id": "833af5347e",
+    "word": "植える",
+    "reading": "うえる"
+  },
+  {
+    "id": "bf69a1d9f2",
+    "word": "うかがう",
+    "reading": "うかがう"
+  },
+  {
+    "id": "4bdd43130b",
+    "word": "受付",
+    "reading": "うけつけ"
+  },
+  {
+    "id": "20989c0cb5",
+    "word": "受ける",
+    "reading": "うける"
+  },
+  {
+    "id": "e54d4fef93",
+    "word": "動く",
+    "reading": "うごく"
+  },
+  {
+    "id": "da1a2f9721",
+    "word": "うそ",
+    "reading": "うそ"
+  },
+  {
+    "id": "76d4bcd098",
+    "word": "うち",
+    "reading": "うち"
+  },
+  {
+    "id": "e6f3a7d91a",
+    "word": "打つ",
+    "reading": "うつ"
+  },
+  {
+    "id": "0dd54894db",
+    "word": "美しい",
+    "reading": "うつくしい"
+  },
+  {
+    "id": "69589e0288",
+    "word": "写す",
+    "reading": "うつす"
+  },
+  {
+    "id": "c7362b5e02",
+    "word": "移る",
+    "reading": "うつる"
+  },
+  {
+    "id": "78d94c404b",
+    "word": "腕",
+    "reading": "うで"
+  },
+  {
+    "id": "6d3b3fe0a4",
+    "word": "うまい",
+    "reading": "うまい"
+  },
+  {
+    "id": "1b5a6286d6",
+    "word": "裏",
+    "reading": "うら"
+  },
+  {
+    "id": "11222e25b5",
+    "word": "売り場",
+    "reading": "うりば"
+  },
+  {
+    "id": "c67a9658b1",
+    "word": "うれしい",
+    "reading": "うれしい"
+  },
+  {
+    "id": "533b248802",
+    "word": "うん",
+    "reading": "うん"
+  },
+  {
+    "id": "44f33984fb",
+    "word": "運転",
+    "reading": "うんてん"
+  },
+  {
+    "id": "9f6e25d5e2",
+    "word": "運転手",
+    "reading": "うんてんしゅ"
+  },
+  {
+    "id": "47487b1e85",
+    "word": "運動",
+    "reading": "うんどう"
+  },
+  {
+    "id": "3139c14254",
+    "word": "エスカレーター",
+    "reading": "エスカレーター"
+  },
+  {
+    "id": "bb01cb559f",
+    "word": "枝",
+    "reading": "えだ"
+  },
+  {
+    "id": "60c9784974",
+    "word": "選ぶ",
+    "reading": "えらぶ"
+  },
+  {
+    "id": "5ceed9165d",
+    "word": "遠慮",
+    "reading": "えんりょ"
+  },
+  {
+    "id": "53c76e5c6e",
+    "word": "おいでになる",
+    "reading": "おいでになる"
+  },
+  {
+    "id": "12e7bd036b",
+    "word": "お祝い",
+    "reading": "おいわい"
+  },
+  {
+    "id": "5c63f36f44",
+    "word": "オートバイ",
+    "reading": "オートバイ"
+  },
+  {
+    "id": "e5e5899ce2",
+    "word": "おかげ",
+    "reading": "おかげ"
+  },
+  {
+    "id": "4d2128cddd",
+    "word": "おかしい",
+    "reading": "おかしい"
+  },
+  {
+    "id": "a58874b751",
+    "word": "お金持ち",
+    "reading": "おかねもち"
+  },
+  {
+    "id": "4cfa8f43e2",
+    "word": "億",
+    "reading": "おく"
+  },
+  {
+    "id": "1065d7145c",
+    "word": "屋上",
+    "reading": "おくじょう"
+  },
+  {
+    "id": "ba001e2f36",
+    "word": "贈り物",
+    "reading": "おくりもの"
+  },
+  {
+    "id": "af1dae5588",
+    "word": "送る",
+    "reading": "おくる"
+  },
+  {
+    "id": "ae8ce3986c",
+    "word": "遅れる",
+    "reading": "おくれる"
+  },
+  {
+    "id": "99de4451f7",
+    "word": "起す",
+    "reading": "おこす"
+  },
+  {
+    "id": "2139fab218",
+    "word": "行う",
+    "reading": "おこなう"
+  },
+  {
+    "id": "2e0f32c097",
+    "word": "怒る",
+    "reading": "おこる"
+  },
+  {
+    "id": "3787755f33",
+    "word": "押し入れ",
+    "reading": "おしいれ"
+  },
+  {
+    "id": "1f5a7d8e07",
+    "word": "お嬢さん",
+    "reading": "おじょうさん"
+  },
+  {
+    "id": "6693b4e9f7",
+    "word": "お宅",
+    "reading": "おたく"
+  },
+  {
+    "id": "981ee66f59",
+    "word": "落ちる",
+    "reading": "おちる"
+  },
+  {
+    "id": "050024e2d9",
+    "word": "おっしゃる",
+    "reading": "おっしゃる"
+  },
+  {
+    "id": "b8630e0875",
+    "word": "夫",
+    "reading": "おっと"
+  },
+  {
+    "id": "f2c38f9517",
+    "word": "おつり",
+    "reading": "おつり"
+  },
+  {
+    "id": "c6815e7618",
+    "word": "音",
+    "reading": "おと"
+  },
+  {
+    "id": "f786333cf9",
+    "word": "落す",
+    "reading": "おとす"
+  },
+  {
+    "id": "8c636a46f4",
+    "word": "踊り",
+    "reading": "おどり"
+  },
+  {
+    "id": "3280103eb8",
+    "word": "踊る",
+    "reading": "おどる"
+  },
+  {
+    "id": "6d69734463",
+    "word": "驚く",
+    "reading": "おどろく"
+  },
+  {
+    "id": "68ff489ea4",
+    "word": "お祭り",
+    "reading": "おまつり"
+  },
+  {
+    "id": "eb615955c8",
+    "word": "お見舞い",
+    "reading": "おみまい"
+  },
+  {
+    "id": "f586632207",
+    "word": "お土産",
+    "reading": "おみやげ"
+  },
+  {
+    "id": "3e4c1468c7",
+    "word": "思い出す",
+    "reading": "おもいだす"
+  },
+  {
+    "id": "bad913ed8f",
+    "word": "思う",
+    "reading": "おもう"
+  },
+  {
+    "id": "1579d0db1b",
+    "word": "おもちゃ",
+    "reading": "おもちゃ"
+  },
+  {
+    "id": "721424863e",
+    "word": "表",
+    "reading": "おもて"
+  },
+  {
+    "id": "9099d4615b",
+    "word": "親",
+    "reading": "おや"
+  },
+  {
+    "id": "d9cf4f541d",
+    "word": "泳ぎ方",
+    "reading": "およぎかた"
+  },
+  {
+    "id": "4806278f5b",
+    "word": "下りる",
+    "reading": "おりる"
+  },
+  {
+    "id": "ac3d1de39a",
+    "word": "折る",
+    "reading": "おる"
+  },
+  {
+    "id": "12db3e5f4e",
+    "word": "お礼",
+    "reading": "おれい"
+  },
+  {
+    "id": "d517e5d931",
+    "word": "折れる",
+    "reading": "おれる"
+  },
+  {
+    "id": "19cb869e4d",
+    "word": "終わり",
+    "reading": "おわり"
+  },
+  {
+    "id": "cbbc4c3524",
+    "word": "カーテン",
+    "reading": "カーテン"
+  },
+  {
+    "id": "6f4ad2115e",
+    "word": "海岸",
+    "reading": "かいがん"
+  },
+  {
+    "id": "83af91b7eb",
+    "word": "会議",
+    "reading": "かいぎ"
+  },
+  {
+    "id": "93ff1a80c2",
+    "word": "会議室",
+    "reading": "かいぎしつ"
+  },
+  {
+    "id": "7508a7d366",
+    "word": "会場",
+    "reading": "かいじょう"
+  },
+  {
+    "id": "81b9c23c14",
+    "word": "会話",
+    "reading": "かいわ"
+  },
+  {
+    "id": "6365c5ac47",
+    "word": "帰り",
+    "reading": "かえり"
+  },
+  {
+    "id": "64e3e16740",
+    "word": "変える",
+    "reading": "かえる"
+  },
+  {
+    "id": "ea150f3d48",
+    "word": "科学",
+    "reading": "かがく"
+  },
+  {
+    "id": "2c7db27d62",
+    "word": "鏡",
+    "reading": "かがみ"
+  },
+  {
+    "id": "2d6f99582c",
+    "word": "飾る",
+    "reading": "かざる"
+  },
+  {
+    "id": "b64af0c4f7",
+    "word": "火事",
+    "reading": "かじ"
+  },
+  {
+    "id": "376ccb94c4",
+    "word": "ガス",
+    "reading": "ガス"
+  },
+  {
+    "id": "b3c360789e",
+    "word": "ガソリン",
+    "reading": "ガソリン"
+  },
+  {
+    "id": "57c68573b7",
+    "word": "ガソリンスタンド",
+    "reading": "ガソリンスタンド"
+  },
+  {
+    "id": "d0e700807a",
+    "word": "堅い",
+    "reading": "かたい"
+  },
+  {
+    "id": "26f2ddd0a2",
+    "word": "形",
+    "reading": "かたち"
+  },
+  {
+    "id": "119fdf575e",
+    "word": "片付ける",
+    "reading": "かたづける"
+  },
+  {
+    "id": "26a19196b7",
+    "word": "課長",
+    "reading": "かちょう"
+  },
+  {
+    "id": "021c00423f",
+    "word": "勝つ",
+    "reading": "かつ"
+  },
+  {
+    "id": "876713fb67",
+    "word": "かっこう",
+    "reading": "かっこう"
+  },
+  {
+    "id": "89927b8fa1",
+    "word": "家内",
+    "reading": "かない"
+  },
+  {
+    "id": "3153705f1f",
+    "word": "悲しい",
+    "reading": "かなしい"
+  },
+  {
+    "id": "5a76ee84b9",
+    "word": "必ず",
+    "reading": "かならず"
+  },
+  {
+    "id": "be3dacfc93",
+    "word": "彼女",
+    "reading": "かのじょ"
+  },
+  {
+    "id": "0752484ec5",
+    "word": "壁",
+    "reading": "かべ"
+  },
+  {
+    "id": "e7dca3ae5a",
+    "word": "かまう",
+    "reading": "かまう"
+  },
+  {
+    "id": "ec0fe6786a",
+    "word": "髪",
+    "reading": "かみ"
+  },
+  {
+    "id": "6b240c6105",
+    "word": "噛む",
+    "reading": "かむ"
+  },
+  {
+    "id": "d1cd028481",
+    "word": "通う",
+    "reading": "かよう"
+  },
+  {
+    "id": "4c9297421b",
+    "word": "ガラス",
+    "reading": "ガラス"
+  },
+  {
+    "id": "0963c50b58",
+    "word": "彼",
+    "reading": "かれ"
+  },
+  {
+    "id": "6345553664",
+    "word": "彼ら",
+    "reading": "かれら"
+  },
+  {
+    "id": "84c24fbab6",
+    "word": "乾く",
+    "reading": "かわく"
+  },
+  {
+    "id": "34071d7901",
+    "word": "代わり",
+    "reading": "かわり"
+  },
+  {
+    "id": "ec1bdccf03",
+    "word": "変わる",
+    "reading": "かわる"
+  },
+  {
+    "id": "cc34f28850",
+    "word": "考える",
+    "reading": "かんがえる"
+  },
+  {
+    "id": "f960d43119",
+    "word": "関係",
+    "reading": "かんけい"
+  },
+  {
+    "id": "374a0aa749",
+    "word": "看護婦",
+    "reading": "かんごふ"
+  },
+  {
+    "id": "ac20bba998",
+    "word": "簡単",
+    "reading": "かんたん"
+  },
+  {
+    "id": "ab366b6c9d",
+    "word": "気",
+    "reading": "き"
+  },
+  {
+    "id": "3f4f3a3b9d",
+    "word": "機会",
+    "reading": "きかい"
+  },
+  {
+    "id": "8bbbe3a9e8",
+    "word": "危険",
+    "reading": "きけん"
+  },
+  {
+    "id": "7225b79db5",
+    "word": "聞こえる",
+    "reading": "きこえる"
+  },
+  {
+    "id": "a0c815188f",
+    "word": "汽車",
+    "reading": "きしゃ"
+  },
+  {
+    "id": "bbf69b64f8",
+    "word": "技術",
+    "reading": "ぎじゅつ"
+  },
+  {
+    "id": "a1afb31e7b",
+    "word": "季節",
+    "reading": "きせつ"
+  },
+  {
+    "id": "fcca18b129",
+    "word": "規則",
+    "reading": "きそく"
+  },
+  {
+    "id": "b284605582",
+    "word": "きっと",
+    "reading": "きっと"
+  },
+  {
+    "id": "4d5b12c74c",
+    "word": "絹",
+    "reading": "きぬ"
+  },
+  {
+    "id": "d90ee2957c",
+    "word": "厳しい",
+    "reading": "きびしい"
+  },
+  {
+    "id": "42f05076b3",
+    "word": "気分",
+    "reading": "きぶん"
+  },
+  {
+    "id": "e4e7e09df0",
+    "word": "決まる",
+    "reading": "きまる"
+  },
+  {
+    "id": "ed36e1d3a7",
+    "word": "君",
+    "reading": "きみ"
+  },
+  {
+    "id": "6a98f898ab",
+    "word": "決める",
+    "reading": "きめる"
+  },
+  {
+    "id": "af80712b7b",
+    "word": "気持ち",
+    "reading": "きもち"
+  },
+  {
+    "id": "a2a012c05f",
+    "word": "着物",
+    "reading": "きもの"
+  },
+  {
+    "id": "cb029e617e",
+    "word": "客",
+    "reading": "きゃく"
+  },
+  {
+    "id": "a02c2a6790",
+    "word": "急",
+    "reading": "きゅう"
+  },
+  {
+    "id": "b6027b4099",
+    "word": "急行",
+    "reading": "きゅうこう"
+  },
+  {
+    "id": "319186af72",
+    "word": "教育",
+    "reading": "きょういく"
+  },
+  {
+    "id": "7a7b79370f",
+    "word": "教会",
+    "reading": "きょうかい"
+  },
+  {
+    "id": "a9dcbea815",
+    "word": "競争",
+    "reading": "きょうそう"
+  },
+  {
+    "id": "23ea485338",
+    "word": "興味",
+    "reading": "きょうみ"
+  },
+  {
+    "id": "a6d55823a0",
+    "word": "近所",
+    "reading": "きんじょ"
+  },
+  {
+    "id": "f36e445797",
+    "word": "具合",
+    "reading": "ぐあい"
+  },
+  {
+    "id": "a70d257a61",
+    "word": "空気",
+    "reading": "くうき"
+  },
+  {
+    "id": "0f74a8f3a4",
+    "word": "空港",
+    "reading": "くうこう"
+  },
+  {
+    "id": "b5b90cb965",
+    "word": "草",
+    "reading": "くさ"
+  },
+  {
+    "id": "b8da4537a2",
+    "word": "くださる",
+    "reading": "くださる"
+  },
+  {
+    "id": "78c6412e35",
+    "word": "首",
+    "reading": "くび"
+  },
+  {
+    "id": "7db3da6e1b",
+    "word": "雲",
+    "reading": "くも"
+  },
+  {
+    "id": "5bfe1d2c25",
+    "word": "比べる",
+    "reading": "くらべる"
+  },
+  {
+    "id": "7d2f81c2a3",
+    "word": "くれる",
+    "reading": "くれる"
+  },
+  {
+    "id": "17279b1beb",
+    "word": "暮れる",
+    "reading": "くれる"
+  },
+  {
+    "id": "e9bab5c151",
+    "word": "毛",
+    "reading": "け"
+  },
+  {
+    "id": "836311c7d4",
+    "word": "計画",
+    "reading": "けいかく"
+  },
+  {
+    "id": "9746b57413",
+    "word": "経験",
+    "reading": "けいけん"
+  },
+  {
+    "id": "5079fc5daf",
+    "word": "経済",
+    "reading": "けいざい"
+  },
+  {
+    "id": "25550955b0",
+    "word": "警察",
+    "reading": "けいさつ"
+  },
+  {
+    "id": "8426193f36",
+    "word": "ケーキ",
+    "reading": "ケーキ"
+  },
+  {
+    "id": "8fb005254a",
+    "word": "けがする",
+    "reading": "けがする"
+  },
+  {
+    "id": "a200494cec",
+    "word": "景色",
+    "reading": "けしき"
+  },
+  {
+    "id": "ba1b3c0d13",
+    "word": "消しゴム",
+    "reading": "けしゴム"
+  },
+  {
+    "id": "c3da539389",
+    "word": "下宿",
+    "reading": "げしゅく"
+  },
+  {
+    "id": "511cbf9eee",
+    "word": "決して",
+    "reading": "けっして"
+  },
+  {
+    "id": "0435dab637",
+    "word": "けれど",
+    "reading": "けれど"
+  },
+  {
+    "id": "43f91bcf9d",
+    "word": "原因",
+    "reading": "げんいん"
+  },
+  {
+    "id": "063c94089d",
+    "word": "けんかする",
+    "reading": "けんかする"
+  },
+  {
+    "id": "607f3c4430",
+    "word": "研究",
+    "reading": "けんきゅう"
+  },
+  {
+    "id": "912c269668",
+    "word": "研究室",
+    "reading": "けんきゅうしつ"
+  },
+  {
+    "id": "a9a71878f0",
+    "word": "見物",
+    "reading": "けんぶつ"
+  },
+  {
+    "id": "f17fa2d7e1",
+    "word": "子",
+    "reading": "こ"
+  },
+  {
+    "id": "3cd723d544",
+    "word": "こう",
+    "reading": "こう"
+  },
+  {
+    "id": "aa95e437a0",
+    "word": "郊外",
+    "reading": "こうがい"
+  },
+  {
+    "id": "8063587e53",
+    "word": "講義",
+    "reading": "こうぎ"
+  },
+  {
+    "id": "baaaf1524a",
+    "word": "工業",
+    "reading": "こうぎょう"
+  },
+  {
+    "id": "22ba4ea959",
+    "word": "高校",
+    "reading": "こうこう"
+  },
+  {
+    "id": "795156bbfe",
+    "word": "高校生",
+    "reading": "こうこうせい"
+  },
+  {
+    "id": "8b7434e649",
+    "word": "工場",
+    "reading": "こうじょう"
+  },
+  {
+    "id": "0c49fbf17c",
+    "word": "校長",
+    "reading": "こうちょう"
+  },
+  {
+    "id": "d64432f194",
+    "word": "交通",
+    "reading": "こうつう"
+  },
+  {
+    "id": "8786f4e971",
+    "word": "講堂",
+    "reading": "こうどう"
+  },
+  {
+    "id": "9593b3e04f",
+    "word": "高等学校",
+    "reading": "こうとうがっこう"
+  },
+  {
+    "id": "a431dff83f",
+    "word": "公務員",
+    "reading": "こうむいん"
+  },
+  {
+    "id": "8fd9bc63e8",
+    "word": "国際",
+    "reading": "こくさい"
+  },
+  {
+    "id": "be527b9f9d",
+    "word": "心",
+    "reading": "こころ"
+  },
+  {
+    "id": "8bd7bc72e8",
+    "word": "御主人",
+    "reading": "ごしゅじん"
+  },
+  {
+    "id": "ce133477e7",
+    "word": "故障",
+    "reading": "こしょう"
+  },
+  {
+    "id": "5bb88bc7a4",
+    "word": "ご存じ",
+    "reading": "ごぞんじ"
+  },
+  {
+    "id": "aac669551b",
+    "word": "答",
+    "reading": "こたえ"
+  },
+  {
+    "id": "5bd8adf14c",
+    "word": "ごちそう",
+    "reading": "ごちそう"
+  },
+  {
+    "id": "038f67b635",
+    "word": "こと",
+    "reading": "こと"
+  },
+  {
+    "id": "0ae014e274",
+    "word": "小鳥",
+    "reading": "ことり"
+  },
+  {
+    "id": "cd7dd383c9",
+    "word": "このあいだ",
+    "reading": "このあいだ"
+  },
+  {
+    "id": "22f8fe69bf",
+    "word": "このごろ",
+    "reading": "このごろ"
+  },
+  {
+    "id": "286e978a7d",
+    "word": "細かい",
+    "reading": "こまかい"
+  },
+  {
+    "id": "bdab237e0d",
+    "word": "ごみ",
+    "reading": "ごみ"
+  },
+  {
+    "id": "0470fc929f",
+    "word": "込む",
+    "reading": "こむ"
+  },
+  {
+    "id": "19a8ef6b7a",
+    "word": "米",
+    "reading": "こめ"
+  },
+  {
+    "id": "17fb3976d2",
+    "word": "ごらんになる",
+    "reading": "ごらんになる"
+  },
+  {
+    "id": "b71d50ee32",
+    "word": "これから",
+    "reading": "これから"
+  },
+  {
+    "id": "a769e4c0da",
+    "word": "怖い",
+    "reading": "こわい"
+  },
+  {
+    "id": "0b089107f6",
+    "word": "壊す",
+    "reading": "こわす"
+  },
+  {
+    "id": "63290aef69",
+    "word": "壊れる",
+    "reading": "こわれる"
+  },
+  {
+    "id": "d11b994212",
+    "word": "コンサート",
+    "reading": "コンサート"
+  },
+  {
+    "id": "cbb63150b8",
+    "word": "今度",
+    "reading": "こんど"
+  },
+  {
+    "id": "918e096f88",
+    "word": "コンピュータ",
+    "reading": "コンピュータ"
+  },
+  {
+    "id": "bdad768057",
+    "word": "今夜",
+    "reading": "こんや"
+  },
+  {
+    "id": "df21df827a",
+    "word": "最近",
+    "reading": "さいきん"
+  },
+  {
+    "id": "c54201ce25",
+    "word": "最後",
+    "reading": "さいご"
+  },
+  {
+    "id": "f5c169269f",
+    "word": "最初",
+    "reading": "さいしょ"
+  },
+  {
+    "id": "856f1c8216",
+    "word": "坂",
+    "reading": "さか"
+  },
+  {
+    "id": "0f4440571e",
+    "word": "探す",
+    "reading": "さがす"
+  },
+  {
+    "id": "608037bdca",
+    "word": "下がる",
+    "reading": "さがる"
+  },
+  {
+    "id": "c70caf0317",
+    "word": "盛ん",
+    "reading": "さかん"
+  },
+  {
+    "id": "92226ca7db",
+    "word": "下げる",
+    "reading": "さげる"
+  },
+  {
+    "id": "4d497f75cf",
+    "word": "差し上げる",
+    "reading": "さしあげる"
+  },
+  {
+    "id": "97bf3a5f9e",
+    "word": "さっき",
+    "reading": "さっき"
+  },
+  {
+    "id": "6dc70626da",
+    "word": "寂しい",
+    "reading": "さびしい"
+  },
+  {
+    "id": "22a8ff8a88",
+    "word": "再来月",
+    "reading": "さらいげつ"
+  },
+  {
+    "id": "a6678a1d99",
+    "word": "再来週",
+    "reading": "さらいしゅう"
+  },
+  {
+    "id": "43f6c947f9",
+    "word": "サラダ",
+    "reading": "サラダ"
+  },
+  {
+    "id": "5afe333d1c",
+    "word": "騒ぐ",
+    "reading": "さわぐ"
+  },
+  {
+    "id": "6d0bb40a1f",
+    "word": "触る",
+    "reading": "さわる"
+  },
+  {
+    "id": "28faf8f7a3",
+    "word": "産業",
+    "reading": "さんぎょう"
+  },
+  {
+    "id": "4b94df57e2",
+    "word": "サンダル",
+    "reading": "サンダル"
+  },
+  {
+    "id": "f919deef04",
+    "word": "サンドイッチ",
+    "reading": "サンドイッチ"
+  },
+  {
+    "id": "6243a1575b",
+    "word": "残念",
+    "reading": "ざんねん"
+  },
+  {
+    "id": "988f9bb24f",
+    "word": "市",
+    "reading": "し"
+  },
+  {
+    "id": "dd89673ae0",
+    "word": "字",
+    "reading": "じ"
+  },
+  {
+    "id": "fd00937783",
+    "word": "試合",
+    "reading": "しあい"
+  },
+  {
+    "id": "88125cd960",
+    "word": "仕方",
+    "reading": "しかた"
+  },
+  {
+    "id": "f9a20b5203",
+    "word": "しかる",
+    "reading": "しかる"
+  },
+  {
+    "id": "7855de335f",
+    "word": "試験",
+    "reading": "しけん"
+  },
+  {
+    "id": "7f6ffe3432",
+    "word": "事故",
+    "reading": "じこ"
+  },
+  {
+    "id": "ba8831572d",
+    "word": "地震",
+    "reading": "じしん"
+  },
+  {
+    "id": "62ebad7ac3",
+    "word": "時代",
+    "reading": "じだい"
+  },
+  {
+    "id": "0c0fb94d28",
+    "word": "下着",
+    "reading": "したぎ"
+  },
+  {
+    "id": "ecb83e16fd",
+    "word": "支度",
+    "reading": "したく"
+  },
+  {
+    "id": "48fce6928c",
+    "word": "しっかり",
+    "reading": "しっかり"
+  },
+  {
+    "id": "a89d2853ea",
+    "word": "失敗",
+    "reading": "しっぱい"
+  },
+  {
+    "id": "695b6626d4",
+    "word": "辞典",
+    "reading": "じてん"
+  },
+  {
+    "id": "17af6092db",
+    "word": "品物",
+    "reading": "しなもの"
+  },
+  {
+    "id": "03712fac9d",
+    "word": "しばらく",
+    "reading": "しばらく"
+  },
+  {
+    "id": "b1573ec234",
+    "word": "島",
+    "reading": "しま"
+  },
+  {
+    "id": "8f69279374",
+    "word": "市民",
+    "reading": "しみん"
+  },
+  {
+    "id": "9690043102",
+    "word": "事務所",
+    "reading": "じむしょ"
+  },
+  {
+    "id": "a7dc742b01",
+    "word": "社会",
+    "reading": "しゃかい"
+  },
+  {
+    "id": "a40ee6e509",
+    "word": "社長",
+    "reading": "しゃちょう"
+  },
+  {
+    "id": "694ea10b56",
+    "word": "じゃま",
+    "reading": "じゃま"
+  },
+  {
+    "id": "ddfb670acf",
+    "word": "ジャム",
+    "reading": "ジャム"
+  },
+  {
+    "id": "d1805965ec",
+    "word": "自由",
+    "reading": "じゆう"
+  },
+  {
+    "id": "eacd8a5221",
+    "word": "習慣",
+    "reading": "しゅうかん"
+  },
+  {
+    "id": "47593d1123",
+    "word": "住所",
+    "reading": "じゅうしょ"
+  },
+  {
+    "id": "dcfb33317b",
+    "word": "柔道",
+    "reading": "じゅうどう"
+  },
+  {
+    "id": "ab6fd5bdbb",
+    "word": "十分",
+    "reading": "じゅうぶん"
+  },
+  {
+    "id": "93f910e281",
+    "word": "出席",
+    "reading": "しゅっせき"
+  },
+  {
+    "id": "c614552d23",
+    "word": "出発",
+    "reading": "しゅっぱつ"
+  },
+  {
+    "id": "7c6d792073",
+    "word": "趣味",
+    "reading": "しゅみ"
+  },
+  {
+    "id": "6ce523bcb6",
+    "word": "準備",
+    "reading": "じゅんび"
+  },
+  {
+    "id": "c151fe4163",
+    "word": "紹介",
+    "reading": "しょうかい"
+  },
+  {
+    "id": "b04bf40187",
+    "word": "小学校",
+    "reading": "しょうがっこう"
+  },
+  {
+    "id": "689dc7a66e",
+    "word": "小説",
+    "reading": "しょうせつ"
+  },
+  {
+    "id": "6111e87e72",
+    "word": "招待",
+    "reading": "しょうたい"
+  },
+  {
+    "id": "b377c7b2ea",
+    "word": "承知",
+    "reading": "しょうち"
+  },
+  {
+    "id": "0e3ecb7665",
+    "word": "将来",
+    "reading": "しょうらい"
+  },
+  {
+    "id": "1ad2f6d941",
+    "word": "食事",
+    "reading": "しょくじ"
+  },
+  {
+    "id": "2ae7b1cb3b",
+    "word": "食料品",
+    "reading": "しょくりょうひん"
+  },
+  {
+    "id": "8410c15b44",
+    "word": "女性",
+    "reading": "じょせい"
+  },
+  {
+    "id": "1a680b4cf9",
+    "word": "知らせる",
+    "reading": "しらせる"
+  },
+  {
+    "id": "beb32f751c",
+    "word": "調べる",
+    "reading": "しらべる"
+  },
+  {
+    "id": "7962f0cea1",
+    "word": "人口",
+    "reading": "じんこう"
+  },
+  {
+    "id": "40c673da45",
+    "word": "神社",
+    "reading": "じんじゃ"
+  },
+  {
+    "id": "c904982ded",
+    "word": "親切",
+    "reading": "しんせつ"
+  },
+  {
+    "id": "ff60f2830f",
+    "word": "心配",
+    "reading": "しんぱい"
+  },
+  {
+    "id": "f7e69f5427",
+    "word": "新聞社",
+    "reading": "しんぶんしゃ"
+  },
+  {
+    "id": "78de196fe8",
+    "word": "水泳",
+    "reading": "すいえい"
+  },
+  {
+    "id": "2070f21eae",
+    "word": "水道",
+    "reading": "すいどう"
+  },
+  {
+    "id": "cdddb30c94",
+    "word": "ずいぶん",
+    "reading": "ずいぶん"
+  },
+  {
+    "id": "48341cc3a0",
+    "word": "数学",
+    "reading": "すうがく"
+  },
+  {
+    "id": "eb0f717433",
+    "word": "スーツ",
+    "reading": "スーツ"
+  },
+  {
+    "id": "8a13543a80",
+    "word": "スーツケース",
+    "reading": "スーツケース"
+  },
+  {
+    "id": "6701f8cbba",
+    "word": "過ぎる",
+    "reading": "すぎる"
+  },
+  {
+    "id": "8065461ace",
+    "word": "すく",
+    "reading": "すく"
+  },
+  {
+    "id": "270801de39",
+    "word": "スクリーン",
+    "reading": "スクリーン"
+  },
+  {
+    "id": "ded62a84d0",
+    "word": "凄い",
+    "reading": "すごい"
+  },
+  {
+    "id": "5c8702fe01",
+    "word": "進む",
+    "reading": "すすむ"
+  },
+  {
+    "id": "44f773f94f",
+    "word": "すっかり",
+    "reading": "すっかり"
+  },
+  {
+    "id": "424826c446",
+    "word": "すっと",
+    "reading": "すっと"
+  },
+  {
+    "id": "d2937b2999",
+    "word": "ステーキ",
+    "reading": "ステーキ"
+  },
+  {
+    "id": "49ac3c55c7",
+    "word": "捨てる",
+    "reading": "すてる"
+  },
+  {
+    "id": "9071f08832",
+    "word": "ステレオ",
+    "reading": "ステレオ"
+  },
+  {
+    "id": "97a079585a",
+    "word": "砂",
+    "reading": "すな"
+  },
+  {
+    "id": "0627e3997c",
+    "word": "すばらしい",
+    "reading": "すばらしい"
+  },
+  {
+    "id": "081d0fb4bb",
+    "word": "滑る",
+    "reading": "すべる"
+  },
+  {
+    "id": "9776ccd07d",
+    "word": "隅",
+    "reading": "すみ"
+  },
+  {
+    "id": "1e1b53a2d3",
+    "word": "済む",
+    "reading": "すむ"
+  },
+  {
+    "id": "745024b527",
+    "word": "すり",
+    "reading": "すり"
+  },
+  {
+    "id": "416c1b3679",
+    "word": "すると",
+    "reading": "すると"
+  },
+  {
+    "id": "7817c4eed6",
+    "word": "生活",
+    "reading": "せいかつ"
+  },
+  {
+    "id": "75acde1d68",
+    "word": "生産",
+    "reading": "せいさん"
+  },
+  {
+    "id": "75b0305c60",
+    "word": "政治",
+    "reading": "せいじ"
+  },
+  {
+    "id": "1e4db2ac9d",
+    "word": "西洋",
+    "reading": "せいよう"
+  },
+  {
+    "id": "bfe54303cd",
+    "word": "世界",
+    "reading": "せかい"
+  },
+  {
+    "id": "d11d9a6207",
+    "word": "席",
+    "reading": "せき"
+  },
+  {
+    "id": "123ee74d43",
+    "word": "説明",
+    "reading": "せつめい"
+  },
+  {
+    "id": "d8623369cb",
+    "word": "背中",
+    "reading": "せなか"
+  },
+  {
+    "id": "bdf6b26213",
+    "word": "ぜひ",
+    "reading": "ぜひ"
+  },
+  {
+    "id": "dac7bb4374",
+    "word": "世話",
+    "reading": "せわ"
+  },
+  {
+    "id": "da94019cdd",
+    "word": "線",
+    "reading": "せん"
+  },
+  {
+    "id": "ba20bc66d0",
+    "word": "ぜんぜん",
+    "reading": "ぜんぜん"
+  },
+  {
+    "id": "8c83cac81c",
+    "word": "戦争",
+    "reading": "せんそう"
+  },
+  {
+    "id": "9b3ce398bd",
+    "word": "先輩",
+    "reading": "せんぱい"
+  },
+  {
+    "id": "554ab81272",
+    "word": "そう",
+    "reading": "そう"
+  },
+  {
+    "id": "aa663833e4",
+    "word": "相談",
+    "reading": "そうだん"
+  },
+  {
+    "id": "ec43853e0f",
+    "word": "育てる",
+    "reading": "そだてる"
+  },
+  {
+    "id": "6a89d1feee",
+    "word": "卒業",
+    "reading": "そつぎょう"
+  },
+  {
+    "id": "14363682cb",
+    "word": "祖父",
+    "reading": "そふ"
+  },
+  {
+    "id": "d2ab60015b",
+    "word": "ソフト",
+    "reading": "ソフト"
+  },
+  {
+    "id": "0f0ed38b4c",
+    "word": "祖母",
+    "reading": "そぼ"
+  },
+  {
+    "id": "67c8e8ac31",
+    "word": "それで",
+    "reading": "それで"
+  },
+  {
+    "id": "074e70b529",
+    "word": "それに",
+    "reading": "それに"
+  },
+  {
+    "id": "e35f288b22",
+    "word": "それほど",
+    "reading": "それほど"
+  },
+  {
+    "id": "0039e17a55",
+    "word": "そろそろ",
+    "reading": "そろそろ"
+  },
+  {
+    "id": "73688428ee",
+    "word": "そんな",
+    "reading": "そんな"
+  },
+  {
+    "id": "d1cca83038",
+    "word": "そんなに",
+    "reading": "そんなに"
+  },
+  {
+    "id": "ced7c01cf1",
+    "word": "退院",
+    "reading": "たいいん"
+  },
+  {
+    "id": "138dee4a26",
+    "word": "大学生",
+    "reading": "だいがくせい"
+  },
+  {
+    "id": "de9d61dd71",
+    "word": "大事",
+    "reading": "だいじ"
+  },
+  {
+    "id": "c0afe72b73",
+    "word": "大体",
+    "reading": "だいたい"
+  },
+  {
+    "id": "4e5dab579c",
+    "word": "たいてい",
+    "reading": "たいてい"
+  },
+  {
+    "id": "a174ca4443",
+    "word": "タイプ",
+    "reading": "タイプ"
+  },
+  {
+    "id": "b442490fff",
+    "word": "大分",
+    "reading": "だいぶ"
+  },
+  {
+    "id": "14d52a91d3",
+    "word": "台風",
+    "reading": "たいふう"
+  },
+  {
+    "id": "23afff6d4b",
+    "word": "倒れる",
+    "reading": "たおれる"
+  },
+  {
+    "id": "ced135c81e",
+    "word": "だから",
+    "reading": "だから"
+  },
+  {
+    "id": "2b610cb1a7",
+    "word": "確か",
+    "reading": "たしか"
+  },
+  {
+    "id": "12d94456b3",
+    "word": "足す",
+    "reading": "たす"
+  },
+  {
+    "id": "d73148e8d0",
+    "word": "尋ねる",
+    "reading": "たずねる"
+  },
+  {
+    "id": "2710211107",
+    "word": "訪ねる",
+    "reading": "たずねる"
+  },
+  {
+    "id": "abb49cd233",
+    "word": "正しい",
+    "reading": "ただしい"
+  },
+  {
+    "id": "b5579bc4a6",
+    "word": "畳",
+    "reading": "たたみ"
+  },
+  {
+    "id": "c5741f54d6",
+    "word": "建てる",
+    "reading": "たてる"
+  },
+  {
+    "id": "cad7f1010a",
+    "word": "立てる",
+    "reading": "たてる"
+  },
+  {
+    "id": "1cda12dd3f",
+    "word": "例えば",
+    "reading": "たとえば"
+  },
+  {
+    "id": "9c96fd3cb4",
+    "word": "棚",
+    "reading": "たな"
+  },
+  {
+    "id": "fb53d716c6",
+    "word": "楽しみ",
+    "reading": "たのしみ"
+  },
+  {
+    "id": "9f86b83cad",
+    "word": "楽しむ",
+    "reading": "たのしむ"
+  },
+  {
+    "id": "ebaf7ce5e4",
+    "word": "たまに",
+    "reading": "たまに"
+  },
+  {
+    "id": "06aec1d647",
+    "word": "為",
+    "reading": "ため"
+  },
+  {
+    "id": "6cf505ee55",
+    "word": "だめ",
+    "reading": "だめ"
+  },
+  {
+    "id": "19f08c094e",
+    "word": "足りる",
+    "reading": "たりる"
+  },
+  {
+    "id": "73a3e59782",
+    "word": "男性",
+    "reading": "だんせい"
+  },
+  {
+    "id": "aaac8221c9",
+    "word": "暖房",
+    "reading": "だんぼう"
+  },
+  {
+    "id": "56a36774ce",
+    "word": "血",
+    "reading": "ち"
+  },
+  {
+    "id": "83a456da88",
+    "word": "チェックする",
+    "reading": "チェックする"
+  },
+  {
+    "id": "43965bbba0",
+    "word": "力",
+    "reading": "ちから"
+  },
+  {
+    "id": "f527f52c5c",
+    "word": "ちっとも",
+    "reading": "ちっとも"
+  },
+  {
+    "id": "18035049f8",
+    "word": "ちゃん",
+    "reading": "ちゃん"
+  },
+  {
+    "id": "4e6d200127",
+    "word": "注意",
+    "reading": "ちゅうい"
+  },
+  {
+    "id": "4b99b4673b",
+    "word": "中学校",
+    "reading": "ちゅうがっこう"
+  },
+  {
+    "id": "3f26d1cef7",
+    "word": "注射",
+    "reading": "ちゅうしゃ"
+  },
+  {
+    "id": "36f583c207",
+    "word": "駐車場",
+    "reading": "ちゅうしゃじょう"
+  },
+  {
+    "id": "16db6a0f53",
+    "word": "地理",
+    "reading": "ちり"
+  },
+  {
+    "id": "ef537ea4a9",
+    "word": "捕まえる",
+    "reading": "つかまえる"
+  },
+  {
+    "id": "ba74488833",
+    "word": "つき",
+    "reading": "つき"
+  },
+  {
+    "id": "356e03170b",
+    "word": "付く",
+    "reading": "つく"
+  },
+  {
+    "id": "c206b05b9d",
+    "word": "漬ける",
+    "reading": "つける"
+  },
+  {
+    "id": "7d940762d2",
+    "word": "都合",
+    "reading": "つごう"
+  },
+  {
+    "id": "bbe4edb30f",
+    "word": "伝える",
+    "reading": "つたえる"
+  },
+  {
+    "id": "a1db204b87",
+    "word": "続く",
+    "reading": "つづく"
+  },
+  {
+    "id": "d177796b00",
+    "word": "続ける",
+    "reading": "つづける"
+  },
+  {
+    "id": "ce21381e4f",
+    "word": "包む",
+    "reading": "つつむ"
+  },
+  {
+    "id": "776c4df05f",
+    "word": "妻",
+    "reading": "つま"
+  },
+  {
+    "id": "342df55815",
+    "word": "つもり",
+    "reading": "つもり"
+  },
+  {
+    "id": "15f9f72b7c",
+    "word": "釣る",
+    "reading": "つる"
+  },
+  {
+    "id": "0319cd1801",
+    "word": "連れる",
+    "reading": "つれる"
+  },
+  {
+    "id": "aa30940947",
+    "word": "丁寧",
+    "reading": "ていねい"
+  },
+  {
+    "id": "ccdf4613d1",
+    "word": "テキスト",
+    "reading": "テキスト"
+  },
+  {
+    "id": "fa043680e3",
+    "word": "適当",
+    "reading": "てきとう"
+  },
+  {
+    "id": "bbf07b44f0",
+    "word": "できるだけ",
+    "reading": "できるだけ"
+  },
+  {
+    "id": "b4206ea6cb",
+    "word": "手伝う",
+    "reading": "てつだう"
+  },
+  {
+    "id": "02dea2f4f6",
+    "word": "テニス",
+    "reading": "テニス"
+  },
+  {
+    "id": "be7c090b8e",
+    "word": "手袋",
+    "reading": "てぶくろ"
+  },
+  {
+    "id": "a9687d55e3",
+    "word": "寺",
+    "reading": "てら"
+  },
+  {
+    "id": "67fb8c065d",
+    "word": "点",
+    "reading": "てん"
+  },
+  {
+    "id": "29b43fab16",
+    "word": "店員",
+    "reading": "てんいん"
+  },
+  {
+    "id": "5fd0c77ef5",
+    "word": "天気予報",
+    "reading": "てんきよほう"
+  },
+  {
+    "id": "db2fc03fcf",
+    "word": "電灯",
+    "reading": "でんとう"
+  },
+  {
+    "id": "84e17fcbc2",
+    "word": "電報",
+    "reading": "でんぽう"
+  },
+  {
+    "id": "80eba2fabb",
+    "word": "展覧会",
+    "reading": "てんらんかい"
+  },
+  {
+    "id": "53162e310d",
+    "word": "都",
+    "reading": "と"
+  },
+  {
+    "id": "c64697ccaa",
+    "word": "道具",
+    "reading": "どうぐ"
+  },
+  {
+    "id": "9ef4ab5d2a",
+    "word": "とうとう",
+    "reading": "とうとう"
+  },
+  {
+    "id": "69678bc04e",
+    "word": "動物園",
+    "reading": "どうぶつえん"
+  },
+  {
+    "id": "fc60a66d5c",
+    "word": "遠く",
+    "reading": "とおく"
+  },
+  {
+    "id": "e9c1a3ae2c",
+    "word": "通る",
+    "reading": "とおる"
+  },
+  {
+    "id": "0b2acf3460",
+    "word": "特に",
+    "reading": "とくに"
+  },
+  {
+    "id": "cc2bd01f0a",
+    "word": "特別",
+    "reading": "とくべつ"
+  },
+  {
+    "id": "8743cb4286",
+    "word": "とこや",
+    "reading": "とこや"
+  },
+  {
+    "id": "9b799806d8",
+    "word": "途中",
+    "reading": "とちゅう"
+  },
+  {
+    "id": "3753f20423",
+    "word": "特急",
+    "reading": "とっきゅう"
+  },
+  {
+    "id": "bc1e0c2895",
+    "word": "届ける",
+    "reading": "とどける"
+  },
+  {
+    "id": "1200266b8d",
+    "word": "泊まる",
+    "reading": "とまる"
+  },
+  {
+    "id": "3aadcbc234",
+    "word": "止める",
+    "reading": "とめる"
+  },
+  {
+    "id": "7becfb8f21",
+    "word": "取り替える",
+    "reading": "とりかえる"
+  },
+  {
+    "id": "76d7890e5d",
+    "word": "泥棒",
+    "reading": "どろぼう"
+  },
+  {
+    "id": "ccfefc657c",
+    "word": "どんどん",
+    "reading": "どんどん"
+  },
+  {
+    "id": "8b7b602246",
+    "word": "直す",
+    "reading": "なおす"
+  },
+  {
+    "id": "9f64a96651",
+    "word": "治る",
+    "reading": "なおる"
+  },
+  {
+    "id": "b43872b197",
+    "word": "直る",
+    "reading": "なおる"
+  },
+  {
+    "id": "d3b3911a79",
+    "word": "中々",
+    "reading": "なかなか"
+  },
+  {
+    "id": "a777a7ce62",
+    "word": "泣く",
+    "reading": "なく"
+  },
+  {
+    "id": "2adec6b9b4",
+    "word": "亡くなる",
+    "reading": "なくなる"
+  },
+  {
+    "id": "1d28dbb450",
+    "word": "無くなる",
+    "reading": "なくなる"
+  },
+  {
+    "id": "1b35adeae4",
+    "word": "投げる",
+    "reading": "なげる"
+  },
+  {
+    "id": "74c23dc218",
+    "word": "なさる",
+    "reading": "なさる"
+  },
+  {
+    "id": "3a915c9be5",
+    "word": "鳴る",
+    "reading": "なる"
+  },
+  {
+    "id": "626ae1ff39",
+    "word": "なるべく",
+    "reading": "なるべく"
+  },
+  {
+    "id": "76a4fc9d6d",
+    "word": "なるほど",
+    "reading": "なるほど"
+  },
+  {
+    "id": "ce2f134cda",
+    "word": "慣れる",
+    "reading": "なれる"
+  },
+  {
+    "id": "40f67571a6",
+    "word": "におい",
+    "reading": "におい"
+  },
+  {
+    "id": "e1cfd51839",
+    "word": "苦い",
+    "reading": "にがい"
+  },
+  {
+    "id": "eef262a7dd",
+    "word": "二階建て",
+    "reading": "にかいだて"
+  },
+  {
+    "id": "f7a51f2c1c",
+    "word": "逃げる",
+    "reading": "にげる"
+  },
+  {
+    "id": "0ddf8d04c2",
+    "word": "日記",
+    "reading": "にっき"
+  },
+  {
+    "id": "178daf8296",
+    "word": "入院",
+    "reading": "にゅういん"
+  },
+  {
+    "id": "433da13afb",
+    "word": "入学",
+    "reading": "にゅうがく"
+  },
+  {
+    "id": "ea2fe2f5de",
+    "word": "似る",
+    "reading": "にる"
+  },
+  {
+    "id": "5cda324083",
+    "word": "人形",
+    "reading": "にんぎょう"
+  },
+  {
+    "id": "88710a5d10",
+    "word": "盗む",
+    "reading": "ぬすむ"
+  },
+  {
+    "id": "6631558c00",
+    "word": "塗る",
+    "reading": "ぬる"
+  },
+  {
+    "id": "cdabcdd725",
+    "word": "ぬれる",
+    "reading": "ぬれる"
+  },
+  {
+    "id": "b89d0618be",
+    "word": "ねだん",
+    "reading": "ねだん"
+  },
+  {
+    "id": "4fbc32438d",
+    "word": "熱",
+    "reading": "ねつ"
+  },
+  {
+    "id": "9de5a5daff",
+    "word": "ねっしん",
+    "reading": "ねっしん"
+  },
+  {
+    "id": "1af14ddd32",
+    "word": "寝坊",
+    "reading": "ねぼう"
+  },
+  {
+    "id": "ac5fa7fe3b",
+    "word": "眠い",
+    "reading": "ねむい"
+  },
+  {
+    "id": "3575e37548",
+    "word": "眠る",
+    "reading": "ねむる"
+  },
+  {
+    "id": "d7f56d8d34",
+    "word": "残る",
+    "reading": "のこる"
+  },
+  {
+    "id": "6a3d0e7070",
+    "word": "のど",
+    "reading": "のど"
+  },
+  {
+    "id": "0114521256",
+    "word": "乗り換える",
+    "reading": "のりかえる"
+  },
+  {
+    "id": "0787fd5472",
+    "word": "乗り物",
+    "reading": "のりもの"
+  },
+  {
+    "id": "254439ebbe",
+    "word": "葉",
+    "reading": "は"
+  },
+  {
+    "id": "2d86d7e0fc",
+    "word": "場合",
+    "reading": "ばあい"
+  },
+  {
+    "id": "d051720806",
+    "word": "パート",
+    "reading": "パート"
+  },
+  {
+    "id": "b7dd1f219b",
+    "word": "倍",
+    "reading": "ばい"
+  },
+  {
+    "id": "88a295c433",
+    "word": "拝見",
+    "reading": "はいけん"
+  },
+  {
+    "id": "9bb337edc6",
+    "word": "歯医者",
+    "reading": "はいしゃ"
+  },
+  {
+    "id": "2404bdfdb3",
+    "word": "運ぶ",
+    "reading": "はこぶ"
+  },
+  {
+    "id": "4610276c99",
+    "word": "始める",
+    "reading": "はじめる"
+  },
+  {
+    "id": "32ca6422d6",
+    "word": "場所",
+    "reading": "ばしょ"
+  },
+  {
+    "id": "d02b870af1",
+    "word": "はず",
+    "reading": "はず"
+  },
+  {
+    "id": "847b1b7535",
+    "word": "恥ずかしい",
+    "reading": "はずかしい"
+  },
+  {
+    "id": "54a6f375d8",
+    "word": "パソコン",
+    "reading": "パソコン"
+  },
+  {
+    "id": "3ce079af0b",
+    "word": "発音",
+    "reading": "はつおん"
+  },
+  {
+    "id": "2078b08350",
+    "word": "はっきり",
+    "reading": "はっきり"
+  },
+  {
+    "id": "8825d6d645",
+    "word": "花見",
+    "reading": "はなみ"
+  },
+  {
+    "id": "a2962b07bc",
+    "word": "林",
+    "reading": "はやし"
+  },
+  {
+    "id": "a6b7fa4afc",
+    "word": "払う",
+    "reading": "はらう"
+  },
+  {
+    "id": "76e19fba1a",
+    "word": "番組",
+    "reading": "ばんぐみ"
+  },
+  {
+    "id": "d48ed47f5e",
+    "word": "反対",
+    "reading": "はんたい"
+  },
+  {
+    "id": "70eb9aa3ff",
+    "word": "ハンドバッグ",
+    "reading": "ハンドバッグ"
+  },
+  {
+    "id": "f9f80b1a36",
+    "word": "火",
+    "reading": "ひ"
+  },
+  {
+    "id": "55a030e65f",
+    "word": "日",
+    "reading": "ひ"
+  },
+  {
+    "id": "897bcab845",
+    "word": "ピアノ",
+    "reading": "ピアノ"
+  },
+  {
+    "id": "28c2a94407",
+    "word": "冷える",
+    "reading": "ひえる"
+  },
+  {
+    "id": "c8a0e96a6a",
+    "word": "光",
+    "reading": "ひかり"
+  },
+  {
+    "id": "8b7dab271d",
+    "word": "光る",
+    "reading": "ひかる"
+  },
+  {
+    "id": "916e92f3da",
+    "word": "引き出し",
+    "reading": "ひきだし"
+  },
+  {
+    "id": "5d8e0ae01f",
+    "word": "引き出す",
+    "reading": "ひきだす"
+  },
+  {
+    "id": "36d0fd2044",
+    "word": "ひげ",
+    "reading": "ひげ"
+  },
+  {
+    "id": "546e786cde",
+    "word": "飛行場",
+    "reading": "ひこうじょう"
+  },
+  {
+    "id": "8c813519f4",
+    "word": "久しぶり",
+    "reading": "ひさしぶり"
+  },
+  {
+    "id": "eced3a159f",
+    "word": "美術館",
+    "reading": "びじゅつかん"
+  },
+  {
+    "id": "be23bfe1f6",
+    "word": "非常に",
+    "reading": "ひじょうに"
+  },
+  {
+    "id": "ab4a88a2c0",
+    "word": "びっくりする",
+    "reading": "びっくりする"
+  },
+  {
+    "id": "d801b8b37a",
+    "word": "引っ越す",
+    "reading": "ひっこす"
+  },
+  {
+    "id": "6907fc706d",
+    "word": "必要",
+    "reading": "ひつよう"
+  },
+  {
+    "id": "33a024fce6",
+    "word": "ひどい",
+    "reading": "ひどい"
+  },
+  {
+    "id": "dddceb65a5",
+    "word": "開く",
+    "reading": "ひらく"
+  },
+  {
+    "id": "1fb9d39cd6",
+    "word": "ビル",
+    "reading": "ビル"
+  },
+  {
+    "id": "ee0c991348",
+    "word": "昼間",
+    "reading": "ひるま"
+  },
+  {
+    "id": "26253e5000",
+    "word": "昼休み",
+    "reading": "ひるやすみ"
+  },
+  {
+    "id": "a441432c8a",
+    "word": "拾う",
+    "reading": "ひろう"
+  },
+  {
+    "id": "ced6d3f112",
+    "word": "ファックス",
+    "reading": "ファックス"
+  },
+  {
+    "id": "59bc2e87aa",
+    "word": "増える",
+    "reading": "ふえる"
+  },
+  {
+    "id": "de718a81e9",
+    "word": "深い",
+    "reading": "ふかい"
+  },
+  {
+    "id": "1d83ae6a5a",
+    "word": "複雑",
+    "reading": "ふくざつ"
+  },
+  {
+    "id": "c00788993b",
+    "word": "復習",
+    "reading": "ふくしゅう"
+  },
+  {
+    "id": "346a5da3c2",
+    "word": "部長",
+    "reading": "ぶちょう"
+  },
+  {
+    "id": "fbb6245e8b",
+    "word": "普通",
+    "reading": "ふつう"
+  },
+  {
+    "id": "fceb1b247e",
+    "word": "ぶどう",
+    "reading": "ぶどう"
+  },
+  {
+    "id": "f6b676e45f",
+    "word": "太る",
+    "reading": "ふとる"
+  },
+  {
+    "id": "f1ef6228cb",
+    "word": "布団",
+    "reading": "ふとん"
+  },
+  {
+    "id": "45d920815a",
+    "word": "舟",
+    "reading": "ふね"
+  },
+  {
+    "id": "25d649bd20",
+    "word": "不便",
+    "reading": "ふべん"
+  },
+  {
+    "id": "375c7ef77f",
+    "word": "踏む",
+    "reading": "ふむ"
+  },
+  {
+    "id": "927b45c2eb",
+    "word": "降り出す",
+    "reading": "ふりだす"
+  },
+  {
+    "id": "cb716261e6",
+    "word": "プレゼント",
+    "reading": "プレゼント"
+  },
+  {
+    "id": "2f79469321",
+    "word": "文化",
+    "reading": "ぶんか"
+  },
+  {
+    "id": "452083ca3c",
+    "word": "文学",
+    "reading": "ぶんがく"
+  },
+  {
+    "id": "9eaa627a73",
+    "word": "文法",
+    "reading": "ぶんぽう"
+  },
+  {
+    "id": "f271b97de9",
+    "word": "別",
+    "reading": "べつ"
+  },
+  {
+    "id": "e5cfcfab45",
+    "word": "ベル",
+    "reading": "ベル"
+  },
+  {
+    "id": "0f80788417",
+    "word": "変",
+    "reading": "へん"
+  },
+  {
+    "id": "ff9e385277",
+    "word": "返事",
+    "reading": "へんじ"
+  },
+  {
+    "id": "3597362058",
+    "word": "貿易",
+    "reading": "ぼうえき"
+  },
+  {
+    "id": "96799b1b11",
+    "word": "放送",
+    "reading": "ほうそう"
+  },
+  {
+    "id": "845a23790b",
+    "word": "法律",
+    "reading": "ほうりつ"
+  },
+  {
+    "id": "1587d6fbcf",
+    "word": "僕",
+    "reading": "ぼく"
+  },
+  {
+    "id": "72df46ea9c",
+    "word": "星",
+    "reading": "ほし"
+  },
+  {
+    "id": "b3f18d07d4",
+    "word": "ほど",
+    "reading": "ほど"
+  },
+  {
+    "id": "7e5b1397b9",
+    "word": "ほとんど",
+    "reading": "ほとんど"
+  },
+  {
+    "id": "9097d5cc39",
+    "word": "ほめる",
+    "reading": "ほめる"
+  },
+  {
+    "id": "36dc0ccd26",
+    "word": "翻訳",
+    "reading": "ほんやく"
+  },
+  {
+    "id": "7c74c440e5",
+    "word": "参る",
+    "reading": "まいる"
+  },
+  {
+    "id": "cb6d7546fb",
+    "word": "負ける",
+    "reading": "まける"
+  },
+  {
+    "id": "d3422596a8",
+    "word": "まじめ",
+    "reading": "まじめ"
+  },
+  {
+    "id": "9c0ee7cfcc",
+    "word": "まず",
+    "reading": "まず"
+  },
+  {
+    "id": "0fa3edce9b",
+    "word": "または",
+    "reading": "または"
+  },
+  {
+    "id": "91094911c0",
+    "word": "間違える",
+    "reading": "まちがえる"
+  },
+  {
+    "id": "675232ef05",
+    "word": "間に合う",
+    "reading": "まにあう"
+  },
+  {
+    "id": "f71b64fa1e",
+    "word": "周り",
+    "reading": "まわり"
+  },
+  {
+    "id": "b7644eb3fc",
+    "word": "回る",
+    "reading": "まわる"
+  },
+  {
+    "id": "8077c744a0",
+    "word": "漫画",
+    "reading": "まんが"
+  },
+  {
+    "id": "59944588a8",
+    "word": "真ん中",
+    "reading": "まんなか"
+  },
+  {
+    "id": "0c27b9183f",
+    "word": "見える",
+    "reading": "みえる"
+  },
+  {
+    "id": "07a76f9be7",
+    "word": "湖",
+    "reading": "みずうみ"
+  },
+  {
+    "id": "fcf790e186",
+    "word": "味噌",
+    "reading": "みそ"
+  },
+  {
+    "id": "a4e2dc046c",
+    "word": "見つかる",
+    "reading": "みつかる"
+  },
+  {
+    "id": "64f85b7fdf",
+    "word": "見つける",
+    "reading": "みつける"
+  },
+  {
+    "id": "eb7247f404",
+    "word": "皆",
+    "reading": "みな"
+  },
+  {
+    "id": "221e63cb1e",
+    "word": "港",
+    "reading": "みなと"
+  },
+  {
+    "id": "6978e278b2",
+    "word": "向かう",
+    "reading": "むかう"
+  },
+  {
+    "id": "1687840ea3",
+    "word": "迎える",
+    "reading": "むかえる"
+  },
+  {
+    "id": "58cd37c48b",
+    "word": "昔",
+    "reading": "むかし"
+  },
+  {
+    "id": "505c1fd62e",
+    "word": "虫",
+    "reading": "むし"
+  },
+  {
+    "id": "88be7d523a",
+    "word": "息子",
+    "reading": "むすこ"
+  },
+  {
+    "id": "5c27cba3be",
+    "word": "娘",
+    "reading": "むすめ"
+  },
+  {
+    "id": "3d1727a56f",
+    "word": "無理",
+    "reading": "むり"
+  },
+  {
+    "id": "d9c64cdfa1",
+    "word": "召し上がる",
+    "reading": "めしあがる"
+  },
+  {
+    "id": "6307098126",
+    "word": "珍しい",
+    "reading": "めずらしい"
+  },
+  {
+    "id": "5434f0c376",
+    "word": "申し上げる",
+    "reading": "もうしあげる"
+  },
+  {
+    "id": "8e7b945555",
+    "word": "申す",
+    "reading": "もうす"
+  },
+  {
+    "id": "0f494574f0",
+    "word": "もうすぐ",
+    "reading": "もうすぐ"
+  },
+  {
+    "id": "bbaeab9c94",
+    "word": "もし",
+    "reading": "もし"
+  },
+  {
+    "id": "a695a20c52",
+    "word": "もちろん",
+    "reading": "もちろん"
+  },
+  {
+    "id": "6e13cee4dc",
+    "word": "もっとも",
+    "reading": "もっとも"
+  },
+  {
+    "id": "c858640672",
+    "word": "戻る",
+    "reading": "もどる"
+  },
+  {
+    "id": "96e10e7209",
+    "word": "木綿",
+    "reading": "もめん"
+  },
+  {
+    "id": "ad62110b55",
+    "word": "もらう",
+    "reading": "もらう"
+  },
+  {
+    "id": "f0e069d89e",
+    "word": "森",
+    "reading": "もり"
+  },
+  {
+    "id": "506aca7161",
+    "word": "焼く",
+    "reading": "やく"
+  },
+  {
+    "id": "2ef2e06612",
+    "word": "約束",
+    "reading": "やくそく"
+  },
+  {
+    "id": "8011fa51a8",
+    "word": "役に立つ",
+    "reading": "やくにたつ"
+  },
+  {
+    "id": "7d2bcb5a30",
+    "word": "焼ける",
+    "reading": "やける"
+  },
+  {
+    "id": "427a618271",
+    "word": "優しい",
+    "reading": "やさしい"
+  },
+  {
+    "id": "3771ac0921",
+    "word": "痩せる",
+    "reading": "やせる"
+  },
+  {
+    "id": "f2a77c1c6d",
+    "word": "やっと",
+    "reading": "やっと"
+  },
+  {
+    "id": "7a0b48d3e5",
+    "word": "やはり",
+    "reading": "やはり"
+  },
+  {
+    "id": "10ee6bdb9e",
+    "word": "止む",
+    "reading": "やむ"
+  },
+  {
+    "id": "3ccc927e4b",
+    "word": "柔らかい",
+    "reading": "やわらかい"
+  },
+  {
+    "id": "d81bb54f03",
+    "word": "湯",
+    "reading": "ゆ"
+  },
+  {
+    "id": "ad11ce072b",
+    "word": "輸出",
+    "reading": "ゆしゅつ"
+  },
+  {
+    "id": "5d0d49b3fe",
+    "word": "輸入",
+    "reading": "ゆにゅう"
+  },
+  {
+    "id": "63846aa88f",
+    "word": "指",
+    "reading": "ゆび"
+  },
+  {
+    "id": "688ed7ca0f",
+    "word": "指輪",
+    "reading": "ゆびわ"
+  },
+  {
+    "id": "79e62e3c87",
+    "word": "夢",
+    "reading": "ゆめ"
+  },
+  {
+    "id": "fa8716c349",
+    "word": "揺れる",
+    "reading": "ゆれる"
+  },
+  {
+    "id": "7c9d2c46eb",
+    "word": "用",
+    "reading": "よう"
+  },
+  {
+    "id": "cbb67e1b4d",
+    "word": "用意",
+    "reading": "ようい"
+  },
+  {
+    "id": "c64fff23ae",
+    "word": "用事",
+    "reading": "ようじ"
+  },
+  {
+    "id": "cd96cff1ab",
+    "word": "汚れる",
+    "reading": "よごれる"
+  },
+  {
+    "id": "de815ae4e6",
+    "word": "予習",
+    "reading": "よしゅう"
+  },
+  {
+    "id": "a9fe0e98c1",
+    "word": "予定",
+    "reading": "よてい"
+  },
+  {
+    "id": "ed37fe04b5",
+    "word": "予約",
+    "reading": "よやく"
+  },
+  {
+    "id": "7ffceb4055",
+    "word": "寄る",
+    "reading": "よる"
+  },
+  {
+    "id": "82b0bf966f",
+    "word": "喜ぶ",
+    "reading": "よろこぶ"
+  },
+  {
+    "id": "5f81e206e3",
+    "word": "よろしい",
+    "reading": "よろしい"
+  },
+  {
+    "id": "df83eb2b9c",
+    "word": "理由",
+    "reading": "りゆう"
+  },
+  {
+    "id": "977d6bf88c",
+    "word": "利用",
+    "reading": "りよう"
+  },
+  {
+    "id": "520cc83d87",
+    "word": "両方",
+    "reading": "りょうほう"
+  },
+  {
+    "id": "cd95253850",
+    "word": "旅館",
+    "reading": "りょかん"
+  },
+  {
+    "id": "0989d94de1",
+    "word": "留守",
+    "reading": "るす"
+  },
+  {
+    "id": "8ff4f12975",
+    "word": "冷房",
+    "reading": "れいぼう"
+  },
+  {
+    "id": "bcb7922671",
+    "word": "歴史",
+    "reading": "れきし"
+  },
+  {
+    "id": "b80da200ff",
+    "word": "レジ",
+    "reading": "レジ"
+  },
+  {
+    "id": "d9f9f17224",
+    "word": "レポート",
+    "reading": "レポート"
+  },
+  {
+    "id": "6926bbe9d4",
+    "word": "連絡",
+    "reading": "れんらく"
+  },
+  {
+    "id": "f079ca12a7",
+    "word": "ワープロ",
+    "reading": "ワープロ"
+  },
+  {
+    "id": "58c9a21aa1",
+    "word": "沸かす",
+    "reading": "わかす"
+  },
+  {
+    "id": "e1641974f4",
+    "word": "別れる",
+    "reading": "わかれる"
+  },
+  {
+    "id": "f7e0744822",
+    "word": "沸く",
+    "reading": "わく"
+  },
+  {
+    "id": "ceec15828f",
+    "word": "訳",
+    "reading": "わけ"
+  },
+  {
+    "id": "12abb2a2c6",
+    "word": "忘れ物",
+    "reading": "わすれもの"
+  },
+  {
+    "id": "327c67b830",
+    "word": "笑う",
+    "reading": "わらう"
+  },
+  {
+    "id": "44a2bc7c32",
+    "word": "割合",
+    "reading": "わりあい"
+  },
+  {
+    "id": "27046b71e1",
+    "word": "割れる",
+    "reading": "われる"
+  }
+]

@@ -1,0 +1,394 @@
+[
+  {
+    "id": "ageru-kureru-morau",
+    "pattern": "あげる / くれる / もらう"
+  },
+  {
+    "id": "te-ageru",
+    "pattern": "〜てあげる"
+  },
+  {
+    "id": "te-kureru",
+    "pattern": "〜てくれる"
+  },
+  {
+    "id": "te-morau",
+    "pattern": "〜てもらう"
+  },
+  {
+    "id": "te-kudasaru-te-itadaku",
+    "pattern": "〜てくださる / 〜ていただく"
+  },
+  {
+    "id": "te-iku",
+    "pattern": "〜ていく"
+  },
+  {
+    "id": "te-kuru",
+    "pattern": "〜てくる"
+  },
+  {
+    "id": "te-shimau-chau",
+    "pattern": "〜てしまう / 〜ちゃう"
+  },
+  {
+    "id": "te-oku",
+    "pattern": "〜ておく"
+  },
+  {
+    "id": "te-miru",
+    "pattern": "〜てみる"
+  },
+  {
+    "id": "te-aru",
+    "pattern": "〜てある"
+  },
+  {
+    "id": "toki",
+    "pattern": "〜とき"
+  },
+  {
+    "id": "aida-aida-ni",
+    "pattern": "〜間 / 〜間に"
+  },
+  {
+    "id": "sou-da-appearance",
+    "pattern": "〜そうだ（appearance）"
+  },
+  {
+    "id": "sou-da-hearsay",
+    "pattern": "〜そうだ（hearsay）"
+  },
+  {
+    "id": "rashii",
+    "pattern": "〜らしい（hearsay/conjecture）"
+  },
+  {
+    "id": "you-da",
+    "pattern": "〜ようだ"
+  },
+  {
+    "id": "mitai",
+    "pattern": "〜みたい"
+  },
+  {
+    "id": "sugiru",
+    "pattern": "〜すぎる"
+  },
+  {
+    "id": "kata",
+    "pattern": "〜方"
+  },
+  {
+    "id": "chuu-juu",
+    "pattern": "〜中"
+  },
+  {
+    "id": "tsumori",
+    "pattern": "〜つもり"
+  },
+  {
+    "id": "yotei",
+    "pattern": "〜予定"
+  },
+  {
+    "id": "koto-ni-suru",
+    "pattern": "〜ことにする"
+  },
+  {
+    "id": "koto-ni-naru",
+    "pattern": "〜ことになる"
+  },
+  {
+    "id": "koto-ga-dekiru",
+    "pattern": "〜ことができる"
+  },
+  {
+    "id": "eru-rareru-potential",
+    "pattern": "〜える / 〜られる（potential）"
+  },
+  {
+    "id": "reru-rareru-passive",
+    "pattern": "〜れる / 〜られる（passive）"
+  },
+  {
+    "id": "seru-saseru",
+    "pattern": "〜せる / 〜させる"
+  },
+  {
+    "id": "serareru-saserareru",
+    "pattern": "〜せられる / 〜させられる"
+  },
+  {
+    "id": "ou-you",
+    "pattern": "〜おう / 〜よう"
+  },
+  {
+    "id": "you-to-omou",
+    "pattern": "〜(よ)うと思う"
+  },
+  {
+    "id": "e-ro",
+    "pattern": "〜え / 〜ろ"
+  },
+  {
+    "id": "na-prohibition",
+    "pattern": "〜な（prohibition）"
+  },
+  {
+    "id": "nasai",
+    "pattern": "〜なさい"
+  },
+  {
+    "id": "ba",
+    "pattern": "〜ば"
+  },
+  {
+    "id": "tara",
+    "pattern": "〜たら"
+  },
+  {
+    "id": "nara",
+    "pattern": "〜なら"
+  },
+  {
+    "id": "to",
+    "pattern": "〜と（conditional）"
+  },
+  {
+    "id": "te-mo-de-mo",
+    "pattern": "〜ても / 〜でも"
+  },
+  {
+    "id": "noni-although",
+    "pattern": "〜のに（although）"
+  },
+  {
+    "id": "noni-purpose",
+    "pattern": "〜のに（purpose）"
+  },
+  {
+    "id": "node",
+    "pattern": "〜ので"
+  },
+  {
+    "id": "te-reason",
+    "pattern": "〜て（reason）"
+  },
+  {
+    "id": "shi",
+    "pattern": "〜し"
+  },
+  {
+    "id": "kedo-keredomo",
+    "pattern": "〜けど / 〜けれども"
+  },
+  {
+    "id": "tame-ni",
+    "pattern": "〜ために"
+  },
+  {
+    "id": "you-ni",
+    "pattern": "〜ように（purpose）"
+  },
+  {
+    "id": "you-ni-suru",
+    "pattern": "〜ようにする"
+  },
+  {
+    "id": "you-ni-naru",
+    "pattern": "〜ようになる"
+  },
+  {
+    "id": "te-hoshii",
+    "pattern": "〜てほしい"
+  },
+  {
+    "id": "tagaru",
+    "pattern": "〜たがる"
+  },
+  {
+    "id": "garu",
+    "pattern": "〜がる"
+  },
+  {
+    "id": "kamo-shirenai",
+    "pattern": "〜かもしれない"
+  },
+  {
+    "id": "darou",
+    "pattern": "〜だろう"
+  },
+  {
+    "id": "hazu-da",
+    "pattern": "〜はずだ"
+  },
+  {
+    "id": "hazu-ga-nai",
+    "pattern": "〜はずがない"
+  },
+  {
+    "id": "n-desu-no-desu",
+    "pattern": "〜んです / 〜のです"
+  },
+  {
+    "id": "ka-dou-ka",
+    "pattern": "〜かどうか"
+  },
+  {
+    "id": "ka-embedded-question",
+    "pattern": "〜か（embedded question）"
+  },
+  {
+    "id": "to-omou",
+    "pattern": "〜と思う"
+  },
+  {
+    "id": "to-iu-say",
+    "pattern": "〜と言う"
+  },
+  {
+    "id": "shika-nai",
+    "pattern": "〜しか〜ない"
+  },
+  {
+    "id": "bakari",
+    "pattern": "〜ばかり"
+  },
+  {
+    "id": "ta-bakari",
+    "pattern": "〜たばかり"
+  },
+  {
+    "id": "tokoro-da",
+    "pattern": "〜ところだ"
+  },
+  {
+    "id": "yasui-nikui",
+    "pattern": "〜やすい / 〜にくい"
+  },
+  {
+    "id": "hajimeru-owaru-tsuzukeru",
+    "pattern": "〜始める / 〜終わる / 〜続ける"
+  },
+  {
+    "id": "dasu",
+    "pattern": "〜出す"
+  },
+  {
+    "id": "hodo-nai",
+    "pattern": "〜ほど〜ない"
+  },
+  {
+    "id": "nakanaka-nai",
+    "pattern": "なかなか〜ない"
+  },
+  {
+    "id": "zutsu",
+    "pattern": "〜ずつ"
+  },
+  {
+    "id": "mo-emphasis",
+    "pattern": "〜も（emphasis）"
+  },
+  {
+    "id": "made-ni",
+    "pattern": "〜までに"
+  },
+  {
+    "id": "koto-ga-aru",
+    "pattern": "〜ことがある"
+  },
+  {
+    "id": "nai-to-ikenai-nakucha",
+    "pattern": "〜ないといけない / 〜なくちゃ"
+  },
+  {
+    "id": "sasete-kudasai",
+    "pattern": "〜させてください"
+  },
+  {
+    "id": "sonkeigo",
+    "pattern": "尊敬語"
+  },
+  {
+    "id": "kenjougo",
+    "pattern": "謙譲語"
+  },
+  {
+    "id": "o-ni-naru",
+    "pattern": "お〜になる"
+  },
+  {
+    "id": "o-suru",
+    "pattern": "お〜する"
+  },
+  {
+    "id": "de-gozaimasu",
+    "pattern": "〜でございます"
+  },
+  {
+    "id": "te-mo-kamawanai",
+    "pattern": "〜ても構わない"
+  },
+  {
+    "id": "no-koto-nominalizer",
+    "pattern": "〜の / 〜こと（nominalizer）"
+  },
+  {
+    "id": "ba-yokatta",
+    "pattern": "〜ばよかった"
+  },
+  {
+    "id": "tara-dou",
+    "pattern": "〜たらどう"
+  },
+  {
+    "id": "hou-ga-ii",
+    "pattern": "〜ほうがいい"
+  },
+  {
+    "id": "toka-toka",
+    "pattern": "〜とか〜とか"
+  },
+  {
+    "id": "nado",
+    "pattern": "〜など"
+  },
+  {
+    "id": "de-mo-suggestion",
+    "pattern": "〜でも（suggestion）"
+  },
+  {
+    "id": "sa",
+    "pattern": "〜さ"
+  },
+  {
+    "id": "me",
+    "pattern": "〜目"
+  },
+  {
+    "id": "oki-ni",
+    "pattern": "〜おきに"
+  },
+  {
+    "id": "ku-suru-ni-suru",
+    "pattern": "〜くする / 〜にする（make）"
+  },
+  {
+    "id": "ga-suru",
+    "pattern": "〜がする"
+  },
+  {
+    "id": "kana-kashira",
+    "pattern": "〜かな / 〜かしら"
+  },
+  {
+    "id": "te-kuremasen-ka-te-itadakemasen-ka",
+    "pattern": "〜てくれませんか / 〜ていただけませんか"
+  },
+  {
+    "id": "naide",
+    "pattern": "〜ないで"
+  }
+]

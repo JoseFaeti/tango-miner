@@ -1,0 +1,494 @@
+[
+  {
+    "id": "gatera",
+    "pattern": "〜がてら"
+  },
+  {
+    "id": "katawara",
+    "pattern": "〜かたわら"
+  },
+  {
+    "id": "ga-hayai-ka",
+    "pattern": "〜が早いか"
+  },
+  {
+    "id": "sura",
+    "pattern": "〜すら"
+  },
+  {
+    "id": "zukume",
+    "pattern": "〜ずくめ"
+  },
+  {
+    "id": "tara-saigo-ga-saigo",
+    "pattern": "〜たら最後 / 〜が最後"
+  },
+  {
+    "id": "te-kara-to-iu-mono",
+    "pattern": "〜てからというもの"
+  },
+  {
+    "id": "te-yamanai",
+    "pattern": "〜てやまない"
+  },
+  {
+    "id": "to-aimatte",
+    "pattern": "〜と相まって"
+  },
+  {
+    "id": "tomo-naru-to-tomo-nareba",
+    "pattern": "〜ともなると / 〜ともなれば"
+  },
+  {
+    "id": "nara-de-wa",
+    "pattern": "〜ならでは"
+  },
+  {
+    "id": "beku",
+    "pattern": "〜べく"
+  },
+  {
+    "id": "you-mono-nara",
+    "pattern": "〜(よ)うものなら"
+  },
+  {
+    "id": "ni-itaru-ni-itatte-ni-itatte-wa",
+    "pattern": "〜に至る / 〜に至って / 〜に至っては"
+  },
+  {
+    "id": "o-kinjienai",
+    "pattern": "〜を禁じ得ない"
+  },
+  {
+    "id": "o-yogi-naku-sareru",
+    "pattern": "〜を余儀なくされる"
+  },
+  {
+    "id": "atte-no",
+    "pattern": "〜あっての"
+  },
+  {
+    "id": "ikan-de-ikan-ni-yorazu",
+    "pattern": "〜いかんで / 〜いかんによらず"
+  },
+  {
+    "id": "you-ga-you-to",
+    "pattern": "〜(よ)うが / 〜(よ)うと"
+  },
+  {
+    "id": "you-ga-mai-ga-you-to-mai-to",
+    "pattern": "〜(よ)うが〜まいが / 〜(よ)うと〜まいと"
+  },
+  {
+    "id": "you-ni-mo-nai",
+    "pattern": "〜(よ)うにも〜ない"
+  },
+  {
+    "id": "kagiri-da",
+    "pattern": "〜かぎりだ"
+  },
+  {
+    "id": "katagata",
+    "pattern": "〜かたがた"
+  },
+  {
+    "id": "ka-to-omoikiya",
+    "pattern": "〜かと思いきや"
+  },
+  {
+    "id": "kirai-ga-aru",
+    "pattern": "〜きらいがある"
+  },
+  {
+    "id": "kiwamaru-kiwamari-nai",
+    "pattern": "〜極まる / 〜極まりない"
+  },
+  {
+    "id": "no-kiwami",
+    "pattern": "〜の極み"
+  },
+  {
+    "id": "gotoki-gotoku",
+    "pattern": "〜ごとき / 〜ごとく"
+  },
+  {
+    "id": "koto-tote",
+    "pattern": "〜こととて"
+  },
+  {
+    "id": "koto-nashi-ni",
+    "pattern": "〜ことなしに"
+  },
+  {
+    "id": "shimatsu-da",
+    "pattern": "〜始末だ"
+  },
+  {
+    "id": "zu-jimai",
+    "pattern": "〜ずじまい"
+  },
+  {
+    "id": "zu-ni-wa-okanai-nai-de-wa-okanai",
+    "pattern": "〜ずにはおかない / 〜ないではおかない"
+  },
+  {
+    "id": "zu-ni-wa-sumanai-nai-de-wa-sumanai",
+    "pattern": "〜ずにはすまない / 〜ないではすまない"
+  },
+  {
+    "id": "soba-kara",
+    "pattern": "〜そばから"
+  },
+  {
+    "id": "tari-tomo",
+    "pattern": "〜たりとも"
+  },
+  {
+    "id": "dani",
+    "pattern": "〜だに"
+  },
+  {
+    "id": "taru",
+    "pattern": "〜たる"
+  },
+  {
+    "id": "tsu-tsu",
+    "pattern": "〜つ〜つ"
+  },
+  {
+    "id": "de-are-de-are-de-are",
+    "pattern": "〜であれ / 〜であれ〜であれ"
+  },
+  {
+    "id": "te-shikaru-beki-da",
+    "pattern": "〜てしかるべきだ"
+  },
+  {
+    "id": "de-wa-aru-mai-shi",
+    "pattern": "〜ではあるまいし"
+  },
+  {
+    "id": "temae",
+    "pattern": "〜手前"
+  },
+  {
+    "id": "te-mo-sashitsukae-nai",
+    "pattern": "〜てもさしつかえない"
+  },
+  {
+    "id": "to-atte",
+    "pattern": "〜とあって"
+  },
+  {
+    "id": "to-areba",
+    "pattern": "〜とあれば"
+  },
+  {
+    "id": "to-ii-to-ii",
+    "pattern": "〜といい〜といい"
+  },
+  {
+    "id": "to-itta-tokoro-da",
+    "pattern": "〜といったところだ"
+  },
+  {
+    "id": "to-iedomo",
+    "pattern": "〜といえども"
+  },
+  {
+    "id": "to-ittara-nai",
+    "pattern": "〜といったらない"
+  },
+  {
+    "id": "to-kitara",
+    "pattern": "〜ときたら"
+  },
+  {
+    "id": "to-shita-tokoro-de-ni-shita-tokoro-de",
+    "pattern": "〜としたところで / 〜にしたところで"
+  },
+  {
+    "id": "to-wa",
+    "pattern": "〜とは"
+  },
+  {
+    "id": "to-bakari-ni",
+    "pattern": "〜とばかりに"
+  },
+  {
+    "id": "to-mo-naku-to-mo-nashi-ni",
+    "pattern": "〜ともなく / 〜ともなしに"
+  },
+  {
+    "id": "nai-made-mo",
+    "pattern": "〜ないまでも"
+  },
+  {
+    "id": "nai-mono-de-mo-nai",
+    "pattern": "〜ないものでもない"
+  },
+  {
+    "id": "nagara-ni-nagara-no",
+    "pattern": "〜ながらに / 〜ながらの"
+  },
+  {
+    "id": "nakushite-wa",
+    "pattern": "〜なくして(は)"
+  },
+  {
+    "id": "nashi-ni-wa",
+    "pattern": "〜なしに(は)"
+  },
+  {
+    "id": "nara-iza-shirazu-wa-iza-shirazu",
+    "pattern": "〜ならいざしらず / 〜はいざしらず"
+  },
+  {
+    "id": "nara-mada-shimo",
+    "pattern": "〜ならまだしも"
+  },
+  {
+    "id": "nari",
+    "pattern": "〜なり"
+  },
+  {
+    "id": "nari-nari",
+    "pattern": "〜なり〜なり"
+  },
+  {
+    "id": "nari-ni-nari-no",
+    "pattern": "〜なりに / 〜なりの"
+  },
+  {
+    "id": "ni-wa-ataranai",
+    "pattern": "〜には当たらない"
+  },
+  {
+    "id": "ni-atte",
+    "pattern": "〜にあって"
+  },
+  {
+    "id": "ni-kataku-nai",
+    "pattern": "〜に難くない"
+  },
+  {
+    "id": "ni-shite",
+    "pattern": "〜にして"
+  },
+  {
+    "id": "ni-sokushite",
+    "pattern": "〜に即して"
+  },
+  {
+    "id": "ni-taeru-ni-taenai",
+    "pattern": "〜に堪える / 〜に堪えない"
+  },
+  {
+    "id": "ni-taru",
+    "pattern": "〜に足る"
+  },
+  {
+    "id": "ni-todomarazu",
+    "pattern": "〜にとどまらず"
+  },
+  {
+    "id": "ni-hikikae",
+    "pattern": "〜にひきかえ"
+  },
+  {
+    "id": "ni-mo-mashite",
+    "pattern": "〜にもまして"
+  },
+  {
+    "id": "no-itari",
+    "pattern": "〜の至り"
+  },
+  {
+    "id": "nomi-narazu",
+    "pattern": "〜のみならず"
+  },
+  {
+    "id": "wa-oroka",
+    "pattern": "〜はおろか"
+  },
+  {
+    "id": "ba-koso",
+    "pattern": "〜ばこそ"
+  },
+  {
+    "id": "ba-sore-made-da",
+    "pattern": "〜ばそれまでだ"
+  },
+  {
+    "id": "bekarazu-bekarazaru",
+    "pattern": "〜べからず / 〜べからざる"
+  },
+  {
+    "id": "beku-mo-nai",
+    "pattern": "〜べくもない"
+  },
+  {
+    "id": "majiki",
+    "pattern": "〜まじき"
+  },
+  {
+    "id": "made-mo-nai",
+    "pattern": "〜までもない"
+  },
+  {
+    "id": "made-da-made-no-koto-da",
+    "pattern": "〜までだ / 〜までのことだ"
+  },
+  {
+    "id": "mamire",
+    "pattern": "〜まみれ"
+  },
+  {
+    "id": "meku",
+    "pattern": "〜めく"
+  },
+  {
+    "id": "mo-saru-koto-nagara",
+    "pattern": "〜もさることながら"
+  },
+  {
+    "id": "mono-o",
+    "pattern": "〜ものを"
+  },
+  {
+    "id": "ya-ina-ya",
+    "pattern": "〜や否や"
+  },
+  {
+    "id": "yue-ni",
+    "pattern": "〜ゆえ(に)"
+  },
+  {
+    "id": "o-oite",
+    "pattern": "〜をおいて"
+  },
+  {
+    "id": "o-kawakiri-ni",
+    "pattern": "〜を皮切りに"
+  },
+  {
+    "id": "o-ki-ni",
+    "pattern": "〜を機に"
+  },
+  {
+    "id": "o-kagiri-ni",
+    "pattern": "〜を限りに"
+  },
+  {
+    "id": "o-motte",
+    "pattern": "〜をもって"
+  },
+  {
+    "id": "o-mono-tomo-sezu",
+    "pattern": "〜をものともせず"
+  },
+  {
+    "id": "o-yoso-ni",
+    "pattern": "〜をよそに"
+  },
+  {
+    "id": "n-ga-tame-ni",
+    "pattern": "〜んがため(に)"
+  },
+  {
+    "id": "n-bakari",
+    "pattern": "〜んばかり"
+  },
+  {
+    "id": "ue-wa",
+    "pattern": "〜うえは"
+  },
+  {
+    "id": "tada-nomi",
+    "pattern": "ただ〜のみ"
+  },
+  {
+    "id": "dano-dano",
+    "pattern": "〜だの〜だの"
+  },
+  {
+    "id": "te-habakaranai",
+    "pattern": "〜てはばからない"
+  },
+  {
+    "id": "tomo-arou",
+    "pattern": "〜ともあろう"
+  },
+  {
+    "id": "ni-kakotsukete",
+    "pattern": "〜にかこつけて"
+  },
+  {
+    "id": "ni-iwasereba",
+    "pattern": "〜に言わせれば"
+  },
+  {
+    "id": "ni-kamakete",
+    "pattern": "〜にかまけて"
+  },
+  {
+    "id": "kai-mo-naku",
+    "pattern": "〜かいもなく"
+  },
+  {
+    "id": "kitte-no",
+    "pattern": "〜きっての"
+  },
+  {
+    "id": "zu-tomo",
+    "pattern": "〜ずとも"
+  },
+  {
+    "id": "to-wa-ie",
+    "pattern": "〜とはいえ"
+  },
+  {
+    "id": "beku-shite",
+    "pattern": "〜べくして"
+  },
+  {
+    "id": "jimiru-jimita",
+    "pattern": "〜じみる / 〜じみた"
+  },
+  {
+    "id": "gurumi",
+    "pattern": "〜ぐるみ"
+  },
+  {
+    "id": "ni-mo-hodo-ga-aru",
+    "pattern": "〜にもほどがある"
+  },
+  {
+    "id": "o-ii-koto-ni",
+    "pattern": "〜をいいことに"
+  },
+  {
+    "id": "ni-nottotte",
+    "pattern": "〜に則って"
+  },
+  {
+    "id": "kare-kare",
+    "pattern": "〜かれ〜かれ"
+  },
+  {
+    "id": "koto-kono-ue-nai",
+    "pattern": "〜ことこの上ない"
+  },
+  {
+    "id": "to-mieru-to-miete",
+    "pattern": "〜とみえる / 〜とみえて"
+  },
+  {
+    "id": "o-fumaete",
+    "pattern": "〜を踏まえて"
+  },
+  {
+    "id": "nai-to-mo-kagiranai",
+    "pattern": "〜ないとも限らない"
+  }
+]
