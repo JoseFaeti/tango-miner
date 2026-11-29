@@ -123,6 +123,25 @@ def _merge_misokonau(parts, jmdict):
             'components': tuple(c for token in parts for c in token_components(token))}
 
 
+def _merge_verb_compound(parts, jmdict):
+    first, suffix = parts
+    if not (first['pos'][:1] in (['動詞'], ('動詞',))
+            and len(first['pos']) >= 6 and first['pos'][5].startswith('連用形')
+            and tuple(suffix['pos'][:2]) == ('動詞', '非自立可能')):
+        return None
+    word = first['surface'] + suffix['lemma']
+    entry = kaneru_verb_entry(word, jmdict)
+    if entry is None:
+        return None
+    return {
+        'surface': first['surface'] + suffix['surface'],
+        'lemma': word, 'base_form': word, 'reading': jmdict.get_reading(entry, word),
+        'pos': ['動詞', *suffix['pos'][1:]],
+        'analysis_rule': 'jmdict_verb_compound',
+        'components': tuple(c for token in parts for c in token_components(token)),
+    }
+
+
 def _merge_candidate(token_list, i, j, combined_text, offsets, jmdict, rejected):
     """Return a dictionary merge for a candidate span, if eligible."""
     n = len(token_list)
@@ -664,7 +683,8 @@ def combine_tokens_jmdict(
                          or _merge_toosu_verb(token_list[i:i + 2], jmdict)
                          or _merge_uru_verb(token_list[i:i + 2], jmdict)
                          or _merge_misokonau(token_list[i:i + 2], jmdict)
-                         or _merge_ojikeduku(token_list[i:i + 2], jmdict))
+                         or _merge_ojikeduku(token_list[i:i + 2], jmdict)
+                         or _merge_verb_compound(token_list[i:i + 2], jmdict))
             if candidate is not None:
                 merged_tokens.append(candidate)
                 i += 2

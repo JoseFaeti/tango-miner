@@ -51,6 +51,9 @@ analyzer splits it as あい and the verb stem つめ; original components are r
 Dictionary expression merging recognizes なんでもありません and 何でもありません
 as なんでもない, retaining the source components.
 Inflected 見損なう is recovered from split analyzer tokens, retaining their source components.
+Dictionary-backed verb compounds ending in a Sudachi non-independent verb are
+merged after a continuative stem. Kana にげ + おくれ becomes にげおくれる,
+with both source components retained.
 Dictionary expression merging recognizes inflected 目をつぶる while retaining
 the source components. It also recognizes inflected ピンと来る, including
 the dialectal negative ピンとこん, while retaining the source components.

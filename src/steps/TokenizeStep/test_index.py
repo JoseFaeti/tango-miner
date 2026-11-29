@@ -3,13 +3,16 @@ from pathlib import Path
 
 from src.Artifact import Artifact
 from src.Pipeline import Pipeline
+from src.steps.MergeTokensStep.index import get_jmdict
 from src.steps.TokenizeStep.index import (
     TOKENIZER_MODE,
     TokenizeStep,
+    combine_tokens_jmdict,
     get_lemma_reading,
     get_tokenizer,
     sudachi_node_to_dict,
     tokenize,
+    tokenize_raw_sentences,
 )
 
 
@@ -89,6 +92,38 @@ class TokenizeStepTests(unittest.TestCase):
         words, _ = tokenize(["楽しいおもいでができた。"])
 
         self.assertIn("おもいで", words)
+
+    def test_merges_kana_verb_compound_and_keeps_particle_boundary(self):
+        def merge(text):
+            raw = tokenize_raw_sentences(
+                [text], tag="fixture", source_path=Path("fixture.txt")
+            )[0]
+            return combine_tokens_jmdict(raw.tokens, get_jmdict())
+
+        target = "ランディたちがにげおくれたからしんぱいしてたの。"
+        merged = merge(target)
+        compound = next(token for token in merged if token["lemma"] == "にげおくれる")
+        self.assertEqual(compound["surface"], "にげおくれ")
+        self.assertEqual(compound["analysis_rule"], "jmdict_verb_compound")
+        self.assertEqual(
+            [part.surface for part in compound["components"]], ["にげ", "おくれ"]
+        )
+        self.assertIn("しんぱい", [token["lemma"] for token in merged])
+        self.assertNotIn("にげる", [token["lemma"] for token in merged])
+        self.assertNotIn("おくれる", [token["lemma"] for token in merged])
+        words, _ = tokenize([target])
+        self.assertEqual(words["にげおくれる"].frequency, 1)
+
+        separate_verbs = merge("ランディたちがにげて、おくれたからしんぱいしてたの。")
+        lemmas = [token["lemma"] for token in separate_verbs]
+        self.assertNotIn("にげおくれる", lemmas)
+        self.assertIn("にげて", lemmas)
+        self.assertIn("おくれる", lemmas)
+
+        independent_suffix = merge("映画を見損ねた。")
+        lemmas = [token["lemma"] for token in independent_suffix]
+        self.assertIn("損ねる", lemmas)
+        self.assertNotIn("見損ねる", lemmas)
 
 
 if __name__ == "__main__":
