@@ -698,6 +698,62 @@ class TokenizerIntegrationTests(unittest.TestCase):
         tokens[2]['grammar_reserved'] = True
         self.assertNotIn('ピンと来る', [t['lemma'] for t in combine_tokens_jmdict(tokens, self.jmdict)])
 
+    def test_empty_surface_punctuation_preserves_kuru_lemma(self):
+        sentences = (
+            'てっきり来るもんだと…来ないの？',
+            'スコール「俺、ここでリノアを待ってるから…来てくれ',
+            '…ピンチの…時には…来てくれるって約束したのに…',
+        )
+        tokenized = []
+        for text in sentences:
+            with self.subTest(text=text):
+                raw = tokenize_sentence(text)
+                self.assertTrue(any(not token['surface'] for token in raw))
+                rejected = []
+                merged = combine_tokens_jmdict(raw, self.jmdict, rejected=rejected)
+                self.assertTrue(any(event['surface'] == '来'
+                                    and event['reason'] == 'empty_surface_verb_lemma_conflict'
+                                    for event in rejected))
+                coming = [token for token in merged if token['surface'] == '来']
+                self.assertEqual(len(coming), 1)
+                self.assertEqual(coming[0]['lemma'], '来る')
+                self.assertNotIn('来', [token['lemma'] for token in merged])
+                tokenized.append(TokenizedSentence(text, 'fixture', Path('fixture.txt'), merged))
+
+        word_stats, _ = build_word_stats(tokenized)
+        self.assertEqual(word_stats['来る'].frequency, 4)
+        self.assertEqual(word_stats['来る'].reading, 'くる')
+        self.assertNotIn('来', word_stats)
+
+    def test_empty_surface_match_preserves_private_pronoun(self):
+        tokens = [
+            {'surface': '', 'lemma': '.', 'base_form': '.', 'reading': '．',
+             'pos': ('補助記号', '句点', '*', '*', '*', '*')},
+            {'surface': '私', 'lemma': '私', 'base_form': '私', 'reading': 'し',
+             'pos': ('名詞', '普通名詞', '一般', '*', '*', '*')},
+        ]
+
+        merged = combine_tokens_jmdict(tokens, self.jmdict)
+
+        self.assertEqual([(token['surface'], token['lemma'], token['reading'])
+                          for token in merged], [('私', '私', 'わたし')])
+        word_stats, _ = build_word_stats([
+            TokenizedSentence('私', 'fixture', Path('fixture.txt'), merged),
+        ])
+        self.assertEqual(word_stats['私'].frequency, 1)
+        self.assertEqual(word_stats['私'].reading, 'わたし')
+
+    def test_empty_surface_match_keeps_interjection_reading(self):
+        text = '…いらっしゃい。'
+        raw = tokenize_sentence(text)
+        self.assertTrue(any(not token['surface'] for token in raw))
+
+        merged = combine_tokens_jmdict(raw, self.jmdict)
+
+        greeting = next(token for token in merged if token['surface'] == 'いらっしゃい')
+        self.assertEqual(greeting['lemma'], 'いらっしゃい')
+        self.assertEqual(greeting['reading'], 'いらっしゃい')
+
     def test_kiku_expressions_preserve_source_components(self):
         for sentence, word, surface in [
             ('そういう時は、気を利かせて多めに作るもんだろ。', '気を利かす', '気を利かせ'),

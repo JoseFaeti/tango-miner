@@ -196,6 +196,25 @@ def _merge_candidate(token_list, i, j, combined_text, offsets, jmdict, rejected)
     if not match_word:
         reject("no_best_entry")
         return None
+    if any(not token["surface"] for token in token_list[i:j]):
+        visible_tokens = [token for token in token_list[i:j] if token["surface"]]
+        if len(visible_tokens) == 1 and visible_tokens[0]["pos"][0] == "動詞":
+            source_token = visible_tokens[0]
+            source_lemma = source_token.get("base_form") or source_token["lemma"]
+            candidate_lemma = match_word if isinstance(match_word, str) else token_string
+            if candidate_lemma != source_lemma:
+                entry_tags = ([tag.lower() for sense in match_word.get("senses", [])
+                               for tag in sense.get("pos", [])]
+                              if isinstance(match_word, dict) else [])
+                has_compatible_sense = any(
+                    ("verb" in tag and not tag.startswith(("noun", "adverb", "auxiliary")))
+                    or tag.startswith(("interjection", "expression"))
+                    for tag in entry_tags
+                )
+                if not has_compatible_sense:
+                    # Keep 来る when its visible stem 来 only matches a non-verb entry.
+                    reject("empty_surface_verb_lemma_conflict")
+                    return None
     if (token_string in {'思いで', 'おもいで'} and j - i == 2
             and token_list[i]['lemma'] in {'思い', 'おもい'}
             and token_list[i]['pos'][0] == '名詞'
