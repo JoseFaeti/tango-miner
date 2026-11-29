@@ -165,6 +165,8 @@ def build_word_stats(
 
             if token.get("dictionary_expression"):
                 ws.dictionary_expression_occurrences += 1
+            if token.get("analysis_rule") == "jmdict_verb_compound":
+                ws.jmdict_verb_compound_occurrences += 1
 
             components = token_components(token)
             # A sentence-initial しかし followed by a comma is strong evidence

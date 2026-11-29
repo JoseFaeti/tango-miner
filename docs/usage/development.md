@@ -86,6 +86,11 @@ and counts. Forms with dictionary senses beyond ability remain separate. The
 check is conservative: ambiguous dictionary glosses remain separate as well.
 Set the option to `false` to retain separate potential candidates.
 
+JMdict-backed verb compounds recognized by the token merger are retained after
+at least two occurrences, even below the configured minimum frequency, provided
+they still meet the per-source coverage threshold. A single occurrence follows
+the normal frequency filter.
+
 When multiple JMdict entries match a candidate, the definition selector prefers
 source-supported contextual matches. Otherwise it ranks matching entries using
 source reading and part of speech, then JMdict priority. Ambiguity alone no

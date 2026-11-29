@@ -125,6 +125,24 @@ class TokenizeStepTests(unittest.TestCase):
         self.assertIn("損ねる", lemmas)
         self.assertNotIn("見損ねる", lemmas)
 
+    def test_repeated_dictionary_verb_compound_survives_frequency_floor(self):
+        from src.steps.FilterFrequencyStep.index import filter_useful_words
+
+        words, _ = tokenize([
+            "私、大切な事を言いそびれたのかも、知れないわ…",
+            "さっきはお礼を言いそびれちゃったけどエマのスカーフ取ってくれてありがと！",
+        ], tag="StarOcean2")
+
+        candidate = words["言いそびれる"]
+        self.assertEqual(candidate.frequency, 2)
+        self.assertEqual(candidate.jmdict_verb_compound_occurrences, 2)
+        filtered = filter_useful_words(words, min_frequency=4, keep_percent=100)
+        self.assertIn("言いそびれる", filtered)
+
+        one_off, _ = tokenize(["言いそびれた。"], tag="fixture")
+        one_off_filtered = filter_useful_words(one_off, min_frequency=4, keep_percent=100)
+        self.assertNotIn("言いそびれる", one_off_filtered)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -58,3 +58,4 @@ class WordStats:
     example_review: bool = False
     expression_definition: str = ""
     expression_review: bool = False
+    jmdict_verb_compound_occurrences: int = 0

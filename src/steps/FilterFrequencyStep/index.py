@@ -22,6 +22,7 @@ class FilterFrequencyStep(PipelineStep):
 # Pure vocal imitations only; ordinary lexical onomatopoeia and words such as
 # 母, 笑う, and はは (mother) remain eligible when evidence is ambiguous.
 _VOCALIZATION = re.compile(r'^(?:[あアわワ]?[はハ]{2,}|[ぐグうウ]?[ふフ]{2,}|[えエ]?[へヘ]{2,}|[ひヒ]{3,}|[はハ][ぁァあアー][はハ][ぁァあアー])$')
+MIN_DICTIONARY_VERB_COMPOUND_FREQUENCY = 2
 
 
 def _is_pure_vocalization(word, stats):
@@ -91,7 +92,12 @@ def filter_useful_words(input: OrderedDict, min_frequency: int, keep_percent: in
         eligibility_tags = stats.tags | stats.reassigned_tags
         frequency_per_source = eligibility_frequency / len(eligibility_tags)
 
-        if eligibility_frequency >= threshold and frequency_per_source >= min_frequency_per_source:
+        repeated_dictionary_verb_compound = (
+            stats.jmdict_verb_compound_occurrences >= MIN_DICTIONARY_VERB_COMPOUND_FREQUENCY
+            and frequency_per_source >= min_frequency_per_source
+        )
+        if ((eligibility_frequency >= threshold and frequency_per_source >= min_frequency_per_source)
+                or repeated_dictionary_verb_compound):
             kept_set(word, stats)
         elif ((eligibility_frequency >= threshold and stats.dictionary_expression_occurrences > 0)
               or _has_supported_base_expression(stats, input, threshold)):

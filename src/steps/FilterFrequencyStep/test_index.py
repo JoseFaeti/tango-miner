@@ -41,6 +41,17 @@ class FilterFrequencyStepTests(unittest.TestCase):
         self.assertIn("word", kept.data)
         self.assertNotIn("word", dropped.data)
 
+    def test_low_frequency_verb_compound_exception_respects_source_coverage(self):
+        compound = make_stats(frequency=2, tags={"a", "b"})
+        compound.jmdict_verb_compound_occurrences = 2
+
+        kept = filter_useful_words(
+            OrderedDict([("compound", compound)]), min_frequency=4, keep_percent=100,
+            min_frequency_per_source=1.1,
+        )
+
+        self.assertNotIn("compound", kept)
+
     def test_low_coverage_dictionary_expression_is_kept_for_review(self):
         expression = make_stats(frequency=4, tags={'a', 'b', 'c', 'd'})
         expression.dictionary_expression_occurrences = 4
