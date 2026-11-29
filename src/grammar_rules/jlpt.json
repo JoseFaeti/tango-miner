@@ -1,0 +1,1459 @@
+{
+  "ageku": [
+    {
+      "point": "N2:ageku"
+    }
+  ],
+  "aida_aidani": [
+    {
+      "point": "N4:aida-aida-ni"
+    }
+  ],
+  "aru_iru": [
+    {
+      "point": "N5:ga-aru-ga-iru",
+      "previous_surface": "が"
+    }
+  ],
+  "au": [
+    {
+      "point": "N3:au"
+    }
+  ],
+  "bakari": [
+    {
+      "point": "N4:bakari"
+    }
+  ],
+  "bakaridenaku": [
+    {
+      "point": "N3:bakari-de-naku"
+    }
+  ],
+  "bakarika": [
+    {
+      "point": "N2:bakari-ka"
+    }
+  ],
+  "bekida_bekidehanai": [
+    {
+      "point": "N3:beki-da-beki-de-wa-nai"
+    }
+  ],
+  "beku": [
+    {
+      "point": "N1:beku"
+    }
+  ],
+  "bekushite": [
+    {
+      "point": "N1:beku-shite"
+    }
+  ],
+  "concessive_monono": [
+    {
+      "point": "N2:mono-no"
+    }
+  ],
+  "conditional_ba": [
+    {
+      "point": "N4:ba"
+    }
+  ],
+  "conditional_nara": [
+    {
+      "point": "N4:nara"
+    }
+  ],
+  "conditional_tara": [
+    {
+      "point": "N4:tara"
+    }
+  ],
+  "da_desu": [
+    {
+      "point": "N5:da",
+      "lemma": "だ"
+    },
+    {
+      "point": "N5:desu",
+      "lemma": "です"
+    }
+  ],
+  "dakedenaku": [
+    {
+      "point": "N3:dake-de-naku"
+    }
+  ],
+  "danodano": [
+    {
+      "point": "N1:dano-dano"
+    }
+  ],
+  "darake": [
+    {
+      "point": "N3:darake"
+    }
+  ],
+  "dokorodehanai": [
+    {
+      "point": "N2:dokoro-de-wa-nai"
+    }
+  ],
+  "dokoroka": [
+    {
+      "point": "N2:dokoro-ka"
+    }
+  ],
+  "elliptical_obligation": [
+    {
+      "point": "N4:nai-to-ikenai-nakucha"
+    }
+  ],
+  "gachi": [
+    {
+      "point": "N3:gachi"
+    }
+  ],
+  "gahayaika": [
+    {
+      "point": "N1:ga-hayai-ka"
+    }
+  ],
+  "garu": [
+    {
+      "point": "N4:garu"
+    }
+  ],
+  "gatera": [
+    {
+      "point": "N1:gatera"
+    }
+  ],
+  "ge": [
+    {
+      "point": "N2:ge"
+    }
+  ],
+  "gotoni": [
+    {
+      "point": "N3:goto-ni"
+    }
+  ],
+  "haoroka": [
+    {
+      "point": "N1:wa-oroka"
+    }
+  ],
+  "hatomokaku": [
+    {
+      "point": "N2:wa-tomokaku"
+    }
+  ],
+  "hazu_da": [
+    {
+      "point": "N4:hazu-da"
+    }
+  ],
+  "hazuganai": [
+    {
+      "point": "N4:hazu-ga-nai"
+    }
+  ],
+  "he": [
+    {
+      "point": "N5:e"
+    }
+  ],
+  "hoshii": [
+    {
+      "point": "N5:ga-hoshii",
+      "previous_surface": "が"
+    }
+  ],
+  "hou": [
+    {
+      "point": "N4:kata"
+    }
+  ],
+  "hou_ga_ii": [
+    {
+      "point": "N4:hou-ga-ii"
+    }
+  ],
+  "ijiyouha": [
+    {
+      "point": "N2:ijou-wa"
+    }
+  ],
+  "itsupouda": [
+    {
+      "point": "N3:ippou-da"
+    }
+  ],
+  "kadouka": [
+    {
+      "point": "N4:ka-dou-ka"
+    }
+  ],
+  "kagiri": [
+    {
+      "point": "N2:kagiri"
+    }
+  ],
+  "kagirida": [
+    {
+      "point": "N1:kagiri-da"
+    }
+  ],
+  "kakeru": [
+    {
+      "point": "N3:kakeru"
+    }
+  ],
+  "kamoshirenai": [
+    {
+      "point": "N4:kamo-shirenai"
+    }
+  ],
+  "kana_kashira": [
+    {
+      "point": "N4:kana-kashira"
+    }
+  ],
+  "kanaikanouchini": [
+    {
+      "point": "N2:ka-nai-ka-no-uchi-ni"
+    }
+  ],
+  "kanenai": [
+    {
+      "point": "N2:kanenai"
+    }
+  ],
+  "kaneru": [
+    {
+      "point": "N2:kaneru"
+    }
+  ],
+  "kanoyouda": [
+    {
+      "point": "N2:ka-no-you-da"
+    }
+  ],
+  "karakoso": [
+    {
+      "point": "N2:kara-koso"
+    }
+  ],
+  "karamiruto_karamireba": [
+    {
+      "point": "N2:kara-miru-to-kara-mireba"
+    }
+  ],
+  "karaniha": [
+    {
+      "point": "N2:kara-ni-wa"
+    }
+  ],
+  "karashite": [
+    {
+      "point": "N2:kara-shite"
+    }
+  ],
+  "karasuruto_karasureba": [
+    {
+      "point": "N2:kara-suru-to-kara-sureba"
+    }
+  ],
+  "karatoitsute": [
+    {
+      "point": "N3:kara-to-itte"
+    }
+  ],
+  "katagata": [
+    {
+      "point": "N1:katagata"
+    }
+  ],
+  "katawara": [
+    {
+      "point": "N1:katawara"
+    }
+  ],
+  "katoomouto_katoomottara": [
+    {
+      "point": "N2:ka-to-omottara-ka-to-omou-to"
+    }
+  ],
+  "kawarini": [
+    {
+      "point": "N3:kawari-ni"
+    }
+  ],
+  "kedo_keredomo": [
+    {
+      "point": "N4:kedo-keredomo"
+    }
+  ],
+  "kimi": [
+    {
+      "point": "N3:gimi"
+    }
+  ],
+  "kiri": [
+    {
+      "point": "N2:kiri"
+    }
+  ],
+  "kiru_kirenai": [
+    {
+      "point": "N3:kiru-kirenai"
+    }
+  ],
+  "kiwamarinai_kiwamaru": [
+    {
+      "point": "N1:kiwamaru-kiwamari-nai"
+    }
+  ],
+  "koto_ga_aru_experience": [
+    {
+      "point": "N5:ta-koto-ga-aru"
+    }
+  ],
+  "koto_ga_aru_occasional": [
+    {
+      "point": "N4:koto-ga-aru"
+    }
+  ],
+  "koto_ga_dekiru": [
+    {
+      "point": "N4:koto-ga-dekiru"
+    }
+  ],
+  "koto_ni_naru": [
+    {
+      "point": "N4:koto-ni-naru"
+    }
+  ],
+  "koto_ni_natteiru": [
+    {
+      "point": "N3:koto-ni-natte-iru"
+    }
+  ],
+  "koto_ni_shiteiru": [
+    {
+      "point": "N3:koto-ni-shite-iru"
+    }
+  ],
+  "koto_ni_suru": [
+    {
+      "point": "N4:koto-ni-suru"
+    }
+  ],
+  "koto_wa_ga": [
+    {
+      "point": "N2:koto-wa-ga"
+    }
+  ],
+  "koto_wa_nai": [
+    {
+      "point": "N3:koto-wa-nai"
+    }
+  ],
+  "kotoda": [
+    {
+      "point": "N3:koto-da"
+    }
+  ],
+  "kotoka": [
+    {
+      "point": "N2:koto-ka"
+    }
+  ],
+  "kunaru_ninaru": [
+    {
+      "point": "N5:ku-naru-ni-naru"
+    }
+  ],
+  "kuseni": [
+    {
+      "point": "N3:kuse-ni"
+    }
+  ],
+  "kusuru_nisuru": [
+    {
+      "point": "N4:ku-suru-ni-suru"
+    }
+  ],
+  "mademonai": [
+    {
+      "point": "N1:made-mo-nai"
+    }
+  ],
+  "madeni": [
+    {
+      "point": "N4:made-ni"
+    }
+  ],
+  "mai": [
+    {
+      "point": "N2:mai"
+    }
+  ],
+  "mama": [
+    {
+      "point": "N3:mama"
+    }
+  ],
+  "mamire": [
+    {
+      "point": "N1:mamire"
+    }
+  ],
+  "mono_ga_aru": [
+    {
+      "point": "N2:mono-ga-aru"
+    }
+  ],
+  "mono_mon": [
+    {
+      "point": "N3:mono-mon"
+    }
+  ],
+  "monoda": [
+    {
+      "point": "N3:mono-da"
+    }
+  ],
+  "monodehanai": [
+    {
+      "point": "N3:mono-de-wa-nai"
+    }
+  ],
+  "mononara": [
+    {
+      "point": "N2:mono-nara"
+    }
+  ],
+  "monoo": [
+    {
+      "point": "N1:mono-o"
+    }
+  ],
+  "muke_muki": [
+    {
+      "point": "N3:muki-muke"
+    }
+  ],
+  "nagaramo": [
+    {
+      "point": "N2:nagara-mo"
+    }
+  ],
+  "naide": [
+    {
+      "point": "N5:naide-kudasai",
+      "lemma": "くださる"
+    },
+    {
+      "point": "N5:naide-kudasai",
+      "lemma": "下さる"
+    }
+  ],
+  "naikagiri": [
+    {
+      "point": "N2:nai-kagiri"
+    }
+  ],
+  "naikotohanai": [
+    {
+      "point": "N3:nai-koto-wa-nai"
+    }
+  ],
+  "naikotoniha": [
+    {
+      "point": "N2:nai-koto-ni-wa"
+    }
+  ],
+  "naimademo": [
+    {
+      "point": "N1:nai-made-mo"
+    }
+  ],
+  "naimonodemonai": [
+    {
+      "point": "N1:nai-mono-de-mo-nai"
+    }
+  ],
+  "naitomokagiranai": [
+    {
+      "point": "N1:nai-to-mo-kagiranai"
+    }
+  ],
+  "nakushiteha": [
+    {
+      "point": "N1:nakushite-wa"
+    }
+  ],
+  "nakutemoii": [
+    {
+      "point": "N5:nakute-mo-ii"
+    }
+  ],
+  "naosu": [
+    {
+      "point": "N3:naosu"
+    }
+  ],
+  "nari": [
+    {
+      "point": "N1:nari"
+    }
+  ],
+  "narinari": [
+    {
+      "point": "N1:nari-nari"
+    }
+  ],
+  "nasai": [
+    {
+      "point": "N4:nasai"
+    }
+  ],
+  "nashiniha": [
+    {
+      "point": "N1:nashi-ni-wa"
+    }
+  ],
+  "ngatameni": [
+    {
+      "point": "N1:n-ga-tame-ni"
+    }
+  ],
+  "niatsute": [
+    {
+      "point": "N1:ni-atte"
+    }
+  ],
+  "nichigainai": [
+    {
+      "point": "N3:ni-chigai-nai"
+    }
+  ],
+  "nihaataranai": [
+    {
+      "point": "N1:ni-wa-ataranai"
+    }
+  ],
+  "nihanshite": [
+    {
+      "point": "N2:ni-hanshite"
+    }
+  ],
+  "nihikikae": [
+    {
+      "point": "N1:ni-hikikae"
+    }
+  ],
+  "nihokanaranai": [
+    {
+      "point": "N2:ni-hoka-naranai"
+    }
+  ],
+  "niiwasereba": [
+    {
+      "point": "N1:ni-iwasereba"
+    }
+  ],
+  "nikagirazu": [
+    {
+      "point": "N2:ni-kagirazu"
+    }
+  ],
+  "nikagiri": [
+    {
+      "point": "N2:ni-kagiri"
+    }
+  ],
+  "nikagiru": [
+    {
+      "point": "N2:ni-kagiru"
+    }
+  ],
+  "nikagitsute": [
+    {
+      "point": "N2:ni-kagitte"
+    }
+  ],
+  "nikakawarazu": [
+    {
+      "point": "N2:ni-kakawarazu"
+    }
+  ],
+  "nikaketeha": [
+    {
+      "point": "N2:ni-kakete-wa"
+    }
+  ],
+  "nikakotsukete": [
+    {
+      "point": "N1:ni-kakotsukete"
+    }
+  ],
+  "nikamakete": [
+    {
+      "point": "N1:ni-kamakete"
+    }
+  ],
+  "nikanshite_nikansuru": [
+    {
+      "point": "N3:ni-kanshite-ni-kansuru"
+    }
+  ],
+  "nikatakunai": [
+    {
+      "point": "N1:ni-kataku-nai"
+    }
+  ],
+  "nikawatte_nokawarini": [
+    {
+      "point": "N3:ni-kawatte",
+      "surface_prefix": "に代わって"
+    },
+    {
+      "point": "N3:ni-kawatte",
+      "surface_prefix": "にかわって"
+    }
+  ],
+  "nikimatsuteiru": [
+    {
+      "point": "N3:ni-kimatte-iru"
+    }
+  ],
+  "nikoshitakotohanai": [
+    {
+      "point": "N2:ni-koshita-koto-wa-nai"
+    }
+  ],
+  "nikurabete": [
+    {
+      "point": "N3:ni-kurabete"
+    }
+  ],
+  "nikuwaete": [
+    {
+      "point": "N2:ni-kuwaete"
+    }
+  ],
+  "nimohodogaaru": [
+    {
+      "point": "N1:ni-mo-hodo-ga-aru"
+    }
+  ],
+  "nimokakawarazu": [
+    {
+      "point": "N2:ni-mo-kakawarazu"
+    }
+  ],
+  "nimomashite": [
+    {
+      "point": "N1:ni-mo-mashite"
+    }
+  ],
+  "nimotozuite": [
+    {
+      "point": "N2:ni-motozuite"
+    }
+  ],
+  "ninotsutotsute": [
+    {
+      "point": "N1:ni-nottotte"
+    }
+  ],
+  "nioite_niokeru": [
+    {
+      "point": "N2:ni-oite-ni-okeru"
+    }
+  ],
+  "nioujite": [
+    {
+      "point": "N2:ni-oujite"
+    }
+  ],
+  "nisakidatte": [
+    {
+      "point": "N2:ni-sakidatte"
+    }
+  ],
+  "nishite": [
+    {
+      "point": "N1:ni-shite"
+    }
+  ],
+  "nishiteha": [
+    {
+      "point": "N3:ni-shite-wa"
+    }
+  ],
+  "nishitemo": [
+    {
+      "point": "N3:ni-shite-mo"
+    }
+  ],
+  "nisokushite": [
+    {
+      "point": "N1:ni-sokushite"
+    }
+  ],
+  "nisotsute": [
+    {
+      "point": "N2:ni-sotte"
+    }
+  ],
+  "nisouinai": [
+    {
+      "point": "N2:ni-soui-nai"
+    }
+  ],
+  "nisuginai": [
+    {
+      "point": "N2:ni-suginai"
+    }
+  ],
+  "nitaishite": [
+    {
+      "point": "N3:ni-taishite"
+    }
+  ],
+  "nitodomarazu": [
+    {
+      "point": "N1:ni-todomarazu"
+    }
+  ],
+  "nitomonatte": [
+    {
+      "point": "N2:ni-tomonatte"
+    }
+  ],
+  "nitotsute": [
+    {
+      "point": "N3:ni-totte"
+    }
+  ],
+  "nitsuite": [
+    {
+      "point": "N3:ni-tsuite"
+    }
+  ],
+  "nitsuki": [
+    {
+      "point": "N2:ni-tsuki"
+    }
+  ],
+  "nitsurete": [
+    {
+      "point": "N3:ni-tsurete"
+    }
+  ],
+  "niwatatsute": [
+    {
+      "point": "N2:ni-watatte"
+    }
+  ],
+  "niyoruto_niyoreba": [
+    {
+      "point": "N3:ni-yoru-to-ni-yoreba"
+    }
+  ],
+  "niyotte_niyoru": [
+    {
+      "point": "N3:ni-yotte-ni-yoru"
+    }
+  ],
+  "noitari": [
+    {
+      "point": "N1:no-itari"
+    }
+  ],
+  "nokiwami": [
+    {
+      "point": "N1:no-kiwami"
+    }
+  ],
+  "nominarazu": [
+    {
+      "point": "N1:nomi-narazu"
+    }
+  ],
+  "nuku": [
+    {
+      "point": "N2:nuku"
+    }
+  ],
+  "ochiyuushinni": [
+    {
+      "point": "N2:o-chuushin-ni"
+    }
+  ],
+  "ofumaete": [
+    {
+      "point": "N1:o-fumaete"
+    }
+  ],
+  "ohajime": [
+    {
+      "point": "N2:o-hajime"
+    }
+  ],
+  "okagede": [
+    {
+      "point": "N3:okage-de"
+    }
+  ],
+  "okagirini": [
+    {
+      "point": "N1:o-kagiri-ni"
+    }
+  ],
+  "okawakirini": [
+    {
+      "point": "N1:o-kawakiri-ni"
+    }
+  ],
+  "okini": [
+    {
+      "point": "N1:o-ki-ni"
+    }
+  ],
+  "okinjienai": [
+    {
+      "point": "N1:o-kinjienai"
+    }
+  ],
+  "okitsukakeni": [
+    {
+      "point": "N2:o-kikkake-ni"
+    }
+  ],
+  "omegutsute": [
+    {
+      "point": "N2:o-megutte"
+    }
+  ],
+  "omonotomosezu": [
+    {
+      "point": "N1:o-mono-tomo-sezu"
+    }
+  ],
+  "omotoni": [
+    {
+      "point": "N2:o-moto-ni"
+    }
+  ],
+  "omotsute": [
+    {
+      "point": "N1:o-motte"
+    }
+  ],
+  "onozoite": [
+    {
+      "point": "N2:o-nozoite"
+    }
+  ],
+  "ooite": [
+    {
+      "point": "N1:o-oite"
+    }
+  ],
+  "otooshite_otsuujite": [
+    {
+      "point": "N2:o-tsuujite-o-tooshite"
+    }
+  ],
+  "otowazu": [
+    {
+      "point": "N2:o-towazu"
+    }
+  ],
+  "oyoginakusareru": [
+    {
+      "point": "N1:o-yogi-naku-sareru"
+    }
+  ],
+  "oyosoni": [
+    {
+      "point": "N1:o-yoso-ni"
+    }
+  ],
+  "saichiyuuni": [
+    {
+      "point": "N3:saichuu-ni"
+    }
+  ],
+  "seide": [
+    {
+      "point": "N3:sei-de"
+    }
+  ],
+  "seru_saseru": [
+    {
+      "point": "N4:seru-saseru"
+    }
+  ],
+  "shidai": [
+    {
+      "point": "N2:shidai"
+    }
+  ],
+  "shikanai": [
+    {
+      "point": "N4:shika-nai"
+    }
+  ],
+  "sobakara": [
+    {
+      "point": "N1:soba-kara"
+    }
+  ],
+  "sou_da_appearance": [
+    {
+      "point": "N4:sou-da-appearance"
+    }
+  ],
+  "sou_da_hearsay": [
+    {
+      "point": "N4:sou-da-hearsay"
+    }
+  ],
+  "sueni": [
+    {
+      "point": "N2:sue-ni"
+    }
+  ],
+  "sugiru": [
+    {
+      "point": "N4:sugiru"
+    }
+  ],
+  "ta": [
+    {
+      "point": "N5:ta"
+    }
+  ],
+  "tabakari": [
+    {
+      "point": "N4:ta-bakari"
+    }
+  ],
+  "tabini": [
+    {
+      "point": "N3:tabi-ni"
+    }
+  ],
+  "tagaru": [
+    {
+      "point": "N4:tagaru"
+    }
+  ],
+  "tai": [
+    {
+      "point": "N5:tai"
+    }
+  ],
+  "tame_ni": [
+    {
+      "point": "N4:tame-ni"
+    }
+  ],
+  "taritarisuru": [
+    {
+      "point": "N5:tari-tari-suru"
+    }
+  ],
+  "taru": [
+    {
+      "point": "N1:taru"
+    }
+  ],
+  "tatokoro": [
+    {
+      "point": "N2:ta-tokoro"
+    }
+  ],
+  "tatokorode": [
+    {
+      "point": "N2:ta-tokoro-de"
+    }
+  ],
+  "tatsute_datsute": [
+    {
+      "point": "N3:tatte-datte"
+    }
+  ],
+  "te": [
+    {
+      "point": "N5:te"
+    }
+  ],
+  "te_aru": [
+    {
+      "point": "N4:te-aru"
+    }
+  ],
+  "te_benefactive": [
+    {
+      "point": "N4:te-ageru",
+      "lemma": "あげる"
+    },
+    {
+      "point": "N4:te-kureru",
+      "lemma": "くれる"
+    },
+    {
+      "point": "N4:te-morau",
+      "lemma": "もらう"
+    }
+  ],
+  "te_hoshii": [
+    {
+      "point": "N4:te-hoshii"
+    }
+  ],
+  "te_iku": [
+    {
+      "point": "N4:te-iku"
+    }
+  ],
+  "te_irai": [
+    {
+      "point": "N2:te-irai"
+    }
+  ],
+  "te_iru": [
+    {
+      "point": "N5:te-iru"
+    }
+  ],
+  "te_kara": [
+    {
+      "point": "N5:te-kara"
+    }
+  ],
+  "te_kuru": [
+    {
+      "point": "N4:te-kuru"
+    }
+  ],
+  "te_miru": [
+    {
+      "point": "N4:te-miru"
+    }
+  ],
+  "te_mo": [
+    {
+      "point": "N4:te-mo-de-mo"
+    }
+  ],
+  "te_mo_ii": [
+    {
+      "point": "N5:te-mo-ii"
+    }
+  ],
+  "te_oku": [
+    {
+      "point": "N4:te-oku"
+    }
+  ],
+  "te_shimau": [
+    {
+      "point": "N4:te-shimau-chau"
+    }
+  ],
+  "te_wa_ikenai": [
+    {
+      "point": "N5:te-wa-ikenai"
+    }
+  ],
+  "tehabakaranai": [
+    {
+      "point": "N1:te-habakaranai"
+    }
+  ],
+  "tenaranai": [
+    {
+      "point": "N2:te-naranai"
+    }
+  ],
+  "teshikarubekida": [
+    {
+      "point": "N1:te-shikaru-beki-da"
+    }
+  ],
+  "teshikataganai": [
+    {
+      "point": "N3:te-shou-ga-nai-te-shikata-ga-nai"
+    }
+  ],
+  "tetamaranai": [
+    {
+      "point": "N3:te-tamaranai"
+    }
+  ],
+  "teyamanai": [
+    {
+      "point": "N1:te-yamanai"
+    }
+  ],
+  "to_omou": [
+    {
+      "point": "N4:to-omou"
+    }
+  ],
+  "toaimatsute": [
+    {
+      "point": "N1:to-aimatte"
+    }
+  ],
+  "toareba": [
+    {
+      "point": "N1:to-areba"
+    }
+  ],
+  "toatsute": [
+    {
+      "point": "N1:to-atte"
+    }
+  ],
+  "tohaie": [
+    {
+      "point": "N1:to-wa-ie"
+    }
+  ],
+  "tohakagiranai": [
+    {
+      "point": "N2:to-wa-kagiranai"
+    }
+  ],
+  "toiedomo": [
+    {
+      "point": "N1:to-iedomo"
+    }
+  ],
+  "toiitoii": [
+    {
+      "point": "N1:to-ii-to-ii"
+    }
+  ],
+  "toitsutaranai": [
+    {
+      "point": "N1:to-ittara-nai"
+    }
+  ],
+  "toitsutatokoroda": [
+    {
+      "point": "N1:to-itta-tokoro-da"
+    }
+  ],
+  "toitsutemo": [
+    {
+      "point": "N2:to-itte-mo"
+    }
+  ],
+  "toiukotoda": [
+    {
+      "point": "N3:to-iu-koto-da"
+    }
+  ],
+  "toiumonoda": [
+    {
+      "point": "N2:to-iu-mono-da"
+    }
+  ],
+  "toiumonodehanai": [
+    {
+      "point": "N2:to-iu-mono-de-wa-nai"
+    }
+  ],
+  "toiunoha": [
+    {
+      "point": "N3:to-iu-no-wa"
+    }
+  ],
+  "toiuyori": [
+    {
+      "point": "N3:to-iu-yori"
+    }
+  ],
+  "toki": [
+    {
+      "point": "N4:toki"
+    }
+  ],
+  "tokoroda": [
+    {
+      "point": "N4:tokoro-da"
+    }
+  ],
+  "tokorodatsuta": [
+    {
+      "point": "N3:tokoro-datta"
+    }
+  ],
+  "tomonaku_tomonashini": [
+    {
+      "point": "N1:to-mo-naku-to-mo-nashi-ni"
+    }
+  ],
+  "toshite": [
+    {
+      "point": "N3:to-shite"
+    }
+  ],
+  "toshitemo": [
+    {
+      "point": "N3:to-shite-mo"
+    }
+  ],
+  "totomoni": [
+    {
+      "point": "N3:to-tomo-ni"
+    }
+  ],
+  "tsuideni": [
+    {
+      "point": "N3:tsuide-ni"
+    }
+  ],
+  "tsuke": [
+    {
+      "point": "N3:kke"
+    }
+  ],
+  "tsukonai": [
+    {
+      "point": "N2:kko-nai"
+    }
+  ],
+  "tsumorida": [
+    {
+      "point": "N4:tsumori"
+    }
+  ],
+  "tsupanashi": [
+    {
+      "point": "N2:ppanashi"
+    }
+  ],
+  "tsupoi": [
+    {
+      "point": "N3:ppoi"
+    }
+  ],
+  "tsutsuaru": [
+    {
+      "point": "N2:tsutsu-aru"
+    }
+  ],
+  "tte": [
+    {
+      "point": "N3:tte"
+    }
+  ],
+  "uchini": [
+    {
+      "point": "N3:uchi-ni"
+    }
+  ],
+  "uede": [
+    {
+      "point": "N2:ue-de"
+    }
+  ],
+  "ueha": [
+    {
+      "point": "N1:ue-wa"
+    }
+  ],
+  "ueni": [
+    {
+      "point": "N2:ue-ni"
+    }
+  ],
+  "uru_enai": [
+    {
+      "point": "N2:uru-enai"
+    }
+  ],
+  "verbal_nai": [
+    {
+      "point": "N5:nai"
+    }
+  ],
+  "wake_da": [
+    {
+      "point": "N3:wake-da"
+    }
+  ],
+  "wake_dewa_nai": [
+    {
+      "point": "N3:wake-de-wa-nai"
+    }
+  ],
+  "wakeganai": [
+    {
+      "point": "N3:wake-ga-nai"
+    }
+  ],
+  "wakenihaikanai": [
+    {
+      "point": "N3:wake-ni-wa-ikanai"
+    }
+  ],
+  "yainaya": [
+    {
+      "point": "N1:ya-ina-ya"
+    }
+  ],
+  "yarayara": [
+    {
+      "point": "N2:yara-yara"
+    }
+  ],
+  "yasui_nikui": [
+    {
+      "point": "N4:yasui-nikui"
+    }
+  ],
+  "yori": [
+    {
+      "point": "N5:yori"
+    }
+  ],
+  "yoteida": [
+    {
+      "point": "N4:yotei"
+    }
+  ],
+  "you_da": [
+    {
+      "point": "N4:you-da"
+    }
+  ],
+  "you_ni_iu_tanomu": [
+    {
+      "point": "N3:you-ni-iu-you-ni-tanomu"
+    }
+  ],
+  "you_ni_naru": [
+    {
+      "point": "N4:you-ni-naru"
+    }
+  ],
+  "you_ni_suru": [
+    {
+      "point": "N4:you-ni-suru"
+    }
+  ],
+  "you_to_omou": [
+    {
+      "point": "N4:you-to-omou"
+    }
+  ],
+  "you_to_suru": [
+    {
+      "point": "N3:you-to-suru"
+    }
+  ],
+  "youdeha": [
+    {
+      "point": "N2:you-de-wa"
+    }
+  ],
+  "youdehanaika": [
+    {
+      "point": "N2:you-de-wa-nai-ka"
+    }
+  ],
+  "youga_youto": [
+    {
+      "point": "N1:you-ga-you-to"
+    }
+  ],
+  "youganai": [
+    {
+      "point": "N2:you-ga-nai"
+    }
+  ],
+  "youmononara": [
+    {
+      "point": "N1:you-mono-nara"
+    }
+  ],
+  "younimonai": [
+    {
+      "point": "N1:you-ni-mo-nai"
+    }
+  ],
+  "zaruoenai": [
+    {
+      "point": "N2:zaru-o-enai"
+    }
+  ],
+  "zujimai": [
+    {
+      "point": "N1:zu-jimai"
+    }
+  ],
+  "zukume": [
+    {
+      "point": "N1:zukume"
+    }
+  ],
+  "zuni": [
+    {
+      "point": "N3:zu-ni"
+    }
+  ],
+  "zunihairarenai": [
+    {
+      "point": "N2:zu-ni-wa-irarenai"
+    }
+  ],
+  "maeni_atode": [
+    {"point": "N5:mae-ni", "surface_prefix": "前に"},
+    {"point": "N5:mae-ni", "surface_prefix": "まえに"},
+    {"point": "N5:ato-de", "surface_prefix": "後で"},
+    {"point": "N5:ato-de", "surface_prefix": "あとで"}
+  ],
+  "reason_kara_node": [
+    {"point": "N5:kara-reason", "surface_prefix": "から"},
+    {"point": "N4:node", "surface_prefix": "ので"}
+  ],
+  "te_kudasai": [
+    {"point": "N5:te-kudasai", "lemma": "くださる"},
+    {"point": "N5:te-kudasai", "lemma": "下さる"}
+  ],
+  "te_polite_benefactive": [
+    {"point": "N4:te-kudasaru-te-itadaku", "lemma": "くださる"},
+    {"point": "N4:te-kudasaru-te-itadaku", "lemma": "下さる"},
+    {"point": "N4:te-kudasaru-te-itadaku", "lemma": "いただく"},
+    {"point": "N4:te-kudasaru-te-itadaku", "lemma": "頂く"}
+  ],
+  "mashou_you": [
+    {"point": "N5:mashou", "lemma": "ます"}
+  ],
+  "niatatsute_nisaishite": [
+    {"point": "N2:ni-saishite", "lemma": "際する"},
+    {"point": "N2:ni-atatte", "lemma": "あたる"},
+    {"point": "N2:ni-atatte", "lemma": "当たる"}
+  ],
+  "bayokatta_tarayokatta": [
+    {"point": "N4:ba-yokatta", "surface_prefix": "ば"}
+  ],
+  "zutomo": [
+    {
+      "point": "N1:zu-tomo"
+    }
+  ]
+}

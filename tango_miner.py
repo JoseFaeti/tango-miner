@@ -267,7 +267,10 @@ def process_script(argv=None):
             if summary["status"] == "completed":
                 try:
                     grammar_record = next((r for r in summary["stages"] if r.get("name") == "GrammarStep"), {})
-                    summary["jlpt_coverage"] = calculate_coverage(final_path, grammar_record.get("grammar_rules"))
+                    if grammar_record.get("jlpt_error"):
+                        log.write(f"JLPT grammar coverage unavailable: {grammar_record['jlpt_error']}\n")
+                    summary["jlpt_coverage"] = calculate_coverage(final_path, grammar_record.get("grammar_rules"),
+                                                                  grammar_points=grammar_record.get("jlpt_points"))
                 except (OSError, ValueError, KeyError, TypeError) as exc:
                     summary["jlpt_coverage_error"] = str(exc)
                     log.write(f"JLPT coverage unavailable: {exc}\n")

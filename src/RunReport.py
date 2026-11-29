@@ -39,7 +39,7 @@ def render_report(summary):
         lines.append("- " + ("Disabled" if summary.get("grammar_enabled") is False else "Unavailable"))
     coverage = summary.get("jlpt_coverage")
     if isinstance(coverage, dict):
-        lines += ["", "## JLPT reference coverage", "- Exported vocabulary and observed grammar; exact reference matches only."]
+        lines += ["", "## JLPT reference coverage", "- Exported vocabulary and observed grammar, matched to community reference lists."]
         for level, categories in coverage.items():
             def label(item):
                 if item is None:

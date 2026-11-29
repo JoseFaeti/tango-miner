@@ -97,6 +97,12 @@ class Pipeline:
                     if hasattr(step, "outcome"):
                         record["anki"] = dict(step.outcome)
                     if type(step).__name__ == "GrammarStep" and record["status"] == "completed":
+                        from src.JlptGrammar import detected_points
+                        if hasattr(step, 'occurrences') and hasattr(step, 'spans'):
+                            try:
+                                record["jlpt_points"] = detected_points(step.rules, step.occurrences, step.spans, data.data)
+                            except (OSError, ValueError, KeyError, TypeError, IndexError) as exc:
+                                record["jlpt_error"] = f"{type(exc).__name__}: {exc}"
                         record["grammar_rules"] = {
                             rule.id: {"expression": rule.expression,
                                       "occurrences": step.occurrences[rule.id].count,

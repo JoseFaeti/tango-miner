@@ -6,6 +6,13 @@
 
 [Grammar documentation](README.md)
 
+Grammar rules expose JLPT reference bindings independently of their Anki
+expressions. Maintain the reviewed bindings in
+[`src/grammar_rules/jlpt.json`](../../src/grammar_rules/jlpt.json) using the
+[reference-list guidance](../../data/jlpt/README.md#contents). A rule can map
+to several points, but grouped or ambiguous forms need source evidence before a
+specific point is counted. Unmapped points remain in the coverage denominator.
+
 After dictionary definition lookup, a lexical candidate is recovered into a
 registered grammar identity only when its exact form matches an expression or
 reading alternative (ignoring attachment markers) and its complete gloss set

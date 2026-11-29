@@ -74,11 +74,13 @@ before a run.
 Completed runs also report coverage of the bundled community JLPT reference
 lists in `report.md` and `summary.json`. Each percentage is the number of
 reference entries matched divided by the number in that level's list. Vocabulary
-matches exported candidates by spelling and reading; grammar matches observed
-rule expressions exactly (ignoring a leading wave mark). Review and invalid
-candidates are excluded. Disabled grammar is unavailable. Different spellings,
-unimplemented rules and non-identical grammar labels cause undercounting; these
-figures are not a measure of the reader's knowledge or official JLPT coverage.
+matches exported candidates by spelling and reading; review and invalid
+candidates are excluded. Grammar uses curated rule-to-reference mappings and
+counts distinct points detected in parsed sentences. For grouped rules, some
+points require a specific source form; ambiguous meanings are not inferred.
+Disabled grammar is unavailable. Unmapped or unsupported grammar points remain
+in the denominator, so coverage can be underestimated. These figures are not a
+measure of the reader's knowledge or official JLPT coverage.
 The lists and their attribution are in `data/jlpt/README.md`.
 
 Each completed or failed pipeline run writes `report.md`, a concise overview of available candidate counts, grammar occurrences, Anki status and plan, and the five slowest stages. Read it first; use `summary.json`, stage records and other detailed artifacts when investigating. Counts at the definition stage precede grammar card addition. Grammar rule occurrences can overlap. Planned Anki changes are not necessarily applied changes. Timings exclude recorded user wait and are not directly comparable without checking inputs, configuration and cache state. An interrupted process may not write a final report.

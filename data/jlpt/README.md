@@ -18,3 +18,12 @@ community estimates.
 Each `vocab-n*.json` and `grammar-n*.json` file contains the reference entries
 for one level. See [running](../../docs/usage/running.md) for how coverage is
 calculated and its limitations.
+
+Grammar rule bindings live in `src/grammar_rules/jlpt.json`, keyed by stable
+rule ID. Each `point` combines a level and reference entry ID, for example
+`N4:te-kureru`. Add a binding only after comparing meaning and supported forms.
+Use `lemma`, `previous_surface`, or `surface_prefix` when the rule also matches
+other constructions; these conditions are checked against the recorded source
+span. Leave ambiguous meanings unassigned when the occurrence cannot distinguish
+them. A point may have multiple bindings; coverage counts it once. An entry with
+no binding remains in the level denominator.

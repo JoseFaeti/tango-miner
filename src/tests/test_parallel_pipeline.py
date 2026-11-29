@@ -63,6 +63,7 @@ class ParallelPipelineTests(unittest.TestCase):
 
             serial, serial_result, _, _ = run(1, diagnostics=root / 'serial.jsonl', indexed_dispatch=False)
             parallel, parallel_result, _, pipeline = run(2, diagnostics=root / 'parallel.jsonl')
+            self.assertIn('N5:te-iru', pipeline.stage_records[0]['jlpt_points'])
             self.assertEqual(serial.occurrences, parallel.occurrences)
             self.assertEqual(serial.spans, parallel.spans)
             self.assertEqual(serial.matches, parallel.matches)
@@ -89,6 +90,7 @@ class ParallelPipelineTests(unittest.TestCase):
             self.assertEqual(second.occurrences, serial.occurrences)
             self.assertEqual(second_result.data, serial_result.data)
             self.assertEqual(warm.stage_records[0]['cache']['hits'], 1)
+            self.assertEqual(warm.stage_records[0]['jlpt_points'], pipeline.stage_records[0]['jlpt_points'])
             self.assertEqual(warm.stage_records[2]['cache']['hits'], 1)
 
     def test_parallel_cache_across_small_sources_and_duplicate_group_fallback(self):
