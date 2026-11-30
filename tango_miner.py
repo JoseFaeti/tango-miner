@@ -25,6 +25,7 @@ from src.Grammar import (
     GrammarPositionStep,
     GrammarStep,
 )
+from src.JlptCoverage import calculate_coverage
 from src.Pipeline import Pipeline
 from src.RunArchive import (
     collect_dependencies,
@@ -34,7 +35,6 @@ from src.RunArchive import (
 )
 from src.RunConfig import resolve_config
 from src.RunReport import write_run_report
-from src.JlptCoverage import calculate_coverage
 from src.StageCache import StageCache
 from src.steps.AddDefinitionsStep.index import AddDefinitionsStep
 from src.steps.AddWordsToAnkiStep.index import AddWordsToAnkiStep

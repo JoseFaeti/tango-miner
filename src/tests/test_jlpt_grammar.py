@@ -6,12 +6,12 @@ from unittest.mock import patch
 
 from src.Artifact import Artifact
 from src.Grammar import GrammarStep
+from src.grammar_rules.jlpt import bindings
+from src.grammar_rules.registry import RULES
 from src.JlptCoverage import DATA
 from src.JlptGrammar import detected_points
 from src.Pipeline import Pipeline
 from src.TokenizedSentence import TokenizedSentence
-from src.grammar_rules.jlpt import bindings
-from src.grammar_rules.registry import RULES
 
 
 def sentence(auxiliary, lemma):

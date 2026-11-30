@@ -4,7 +4,6 @@ import csv
 import json
 from pathlib import Path
 
-
 DATA = Path(__file__).resolve().parent.parent / 'data' / 'jlpt'
 LEVELS = ('n1', 'n2', 'n3', 'n4', 'n5')
 

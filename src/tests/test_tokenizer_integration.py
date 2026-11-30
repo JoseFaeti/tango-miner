@@ -126,18 +126,21 @@ class TokenizerIntegrationTests(unittest.TestCase):
         merged = combine_tokens_jmdict(tokens, self.jmdict)
         self.assertNotIn('見損なう', [t['lemma'] for t in merged])
 
-    def test_naribikae_menu_and_potential(self):
+    def test_naribikae_menu_potential_and_volitional(self):
         cases = (
-            ('体力のない者は『ならびかえ』で後列に下げること！', ['ならび', 'か', 'え']),
-            ('もしほかに挑みたい者がいればならびかえでその者を先頭にするが良い。', ['ならび', 'か', 'え']),
-            ('今はならびかえられる仲間がいない。', ['ならび', 'かえ']),
+            ('体力のない者は『ならびかえ』で後列に下げること！', 'ならびかえ', ['ならび', 'か', 'え']),
+            ('もしほかに挑みたい者がいればならびかえでその者を先頭にするが良い。', 'ならびかえ', ['ならび', 'か', 'え']),
+            ('今はならびかえられる仲間がいない。', 'ならびかえ', ['ならび', 'かえ']),
+            ('女王さまはならびかえようとした。', 'ならびかえよう', ['ならび', 'かえよう']),
         )
-        for sentence, components in cases:
+        for sentence, surface, components in cases:
             with self.subTest(sentence=sentence):
                 merged = combine_tokens_jmdict(tokenize_sentence(sentence), self.jmdict)
                 item = next(t for t in merged if t['lemma'] == '並び替える')
-                self.assertEqual(item['surface'], 'ならびかえ')
+                self.assertEqual(item['surface'], surface)
                 self.assertEqual([c.surface for c in item['components']], components)
+                if surface.endswith('よう'):
+                    self.assertEqual(item['pos'][5], '意志推量形')
         for sentence in ('店のならびか、ええと、どちらですか。', 'ならびが変わる。'):
             merged = combine_tokens_jmdict(tokenize_sentence(sentence), self.jmdict)
             self.assertNotIn('並び替える', [t['lemma'] for t in merged])

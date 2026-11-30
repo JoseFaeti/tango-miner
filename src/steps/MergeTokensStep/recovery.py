@@ -46,12 +46,13 @@ def _repair_keru_constructions(tokens):
 
 
 def _repair_naribikae(tokens):
-    """Recover the rearrange menu label and its potential verb form."""
+    """Recover the rearrange menu label and its inflected verb forms."""
     result = []
     i = 0
     while i < len(tokens):
         parts = tokens[i:i + 3]
         count = 0
+        verb_pos = ('動詞', '一般', '*', '*', '下一段-ア行', '連用形-一般')
         if (len(parts) == 3 and [t['surface'] for t in parts] == ['ならび', 'か', 'え']
                 and parts[0]['lemma'] == 'ならび' and parts[0]['pos'][0] == '名詞'):
             following = tokens[i + 3:i + 5]
@@ -64,12 +65,18 @@ def _repair_naribikae(tokens):
               and parts[1]['lemma'] == 'かえる' and parts[1]['pos'][0] == '動詞'
               and parts[2]['lemma'] == 'られる' and parts[2]['pos'][0] == '助動詞'):
             count = 2
+        elif (len(parts) >= 2 and parts[0]['surface'] == parts[0]['lemma'] == 'ならび'
+              and parts[0]['pos'][0] == '名詞' and parts[1]['surface'] == 'かえよう'
+              and parts[1]['lemma'] == 'かえる' and parts[1]['pos'][0] == '動詞'
+              and len(parts[1]['pos']) >= 6 and parts[1]['pos'][5] == '意志推量形'):
+            count = 2
+            verb_pos = parts[1]['pos']
         if count:
             selected = parts[:count]
             result.append({'surface': ''.join(t['surface'] for t in selected),
                            'lemma': '並び替える', 'base_form': '並び替える',
                            'reading': 'ならびかえる',
-                           'pos': ('動詞', '一般', '*', '*', '下一段-ア行', '連用形-一般'),
+                           'pos': verb_pos,
                            'components': tuple(c for t in selected for c in token_components(t)),
                            'analysis_rule': 'naribikae_boundary'})
             i += count
