@@ -21,4 +21,6 @@ eligible-example requirements apply.
 ## Limitations
 
 The rule does not distinguish permission from compulsion. Other tokenizations,
-inflections, colloquial forms and corpus precision and recall remain unassessed.
+inflections and corpus precision and recall remain unassessed. A separate
+[〜さす](sasu.md) point covers a narrow set of source-aligned colloquial and
+dialectal forms.

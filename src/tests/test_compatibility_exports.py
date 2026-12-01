@@ -9,6 +9,8 @@ class CompatibilityExportTests(unittest.TestCase):
             'src.GrammarConstants': {
                 'src.grammar_rules.rules.te_iru.index': ('TE_IRU_GRAMMAR_EXPRESSION',),
                 'src.grammar_rules.rules.tai.index': ('TAI_GRAMMAR_EXPRESSION',),
+                'src.grammar_rules.rules.sasu_causative.index': (
+                    'SASU_CAUSATIVE_EXPRESSION',),
             },
             'src.Grammar': {
                 'src.grammar_rules.base': ('GrammarRule',),

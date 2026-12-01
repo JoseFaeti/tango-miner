@@ -310,6 +310,9 @@ from src.grammar_rules.rules.sae_sura.index import (
 from src.grammar_rules.rules.saserareru.index import (
     SASERARERU_EXPRESSION as SASERARERU_EXPRESSION,
 )
+from src.grammar_rules.rules.sasu_causative.index import (
+    SASU_CAUSATIVE_EXPRESSION as SASU_CAUSATIVE_EXPRESSION,
+)
 from src.grammar_rules.rules.shikanai.index import (
     SHIKANAI_EXPRESSION as SHIKANAI_EXPRESSION,
 )

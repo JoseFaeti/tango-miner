@@ -1,5 +1,7 @@
 # Implemented grammar points
 
+- [x] [〜さす](points/sasu.md)
+
 - [x] [〜なしでは](points/nashideha.md)
 - [x] [〜なしには](points/nashiniha.md)
 - [x] [〜なしで済む](points/nashidesumu.md)
