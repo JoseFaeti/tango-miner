@@ -588,6 +588,64 @@ def _recover_mezame_powder(tokens, jmdict):
     return result
 
 
+def _is_unambiguous_noun_entry(entry):
+    inherited_pos = []
+    has_noun_sense = False
+    for sense in entry.get('senses', []):
+        if sense.get('pos'):
+            inherited_pos = sense['pos']
+        tags = [tag.lower() for tag in inherited_pos]
+        if tags and any(not tag.startswith('noun') for tag in tags):
+            return False
+        if sense.get('gloss'):
+            if not tags:
+                return False
+            has_noun_sense = True
+    return has_noun_sense
+
+
+def _recover_jmdict_noun_after_genitive(tokens, jmdict):
+    """Read a dictionary-backed verb stem as a noun after genitive の."""
+    result = list(tokens)
+    noun_entries = {}
+    noun_pos = ('名詞', '普通名詞', '一般', '*', '*', '*')
+    for i, token in enumerate(tokens):
+        if (i == 0 or token.get('grammar_reserved') or token.get('components')
+                or token['pos'][0] != '動詞' or token['surface'] == token['lemma']
+                or len(token['pos']) < 6 or not token['pos'][5].startswith('連用形')):
+            continue
+        previous = tokens[i - 1]
+        if (previous.get('grammar_reserved') or previous['surface'] != 'の'
+                or previous['pos'][0] != '助詞'):
+            continue
+
+        surface = token['surface']
+        if surface not in noun_entries:
+            entries = {
+                entry.get('ent_seq', id(entry)): entry
+                for entry in jmdict.lookup_word(surface)
+                if any(k['form'] == surface for k in entry.get('kanji', []))
+            }
+            entry = next(iter(entries.values())) if len(entries) == 1 else None
+            if entry is not None and not _is_unambiguous_noun_entry(entry):
+                entry = None
+            noun_entries[surface] = entry
+        entry = noun_entries[surface]
+        if entry is None:
+            continue
+        reading_forms = {reading['form'] for reading in entry.get('reading', []) if reading.get('form')}
+        components = token_components(token)
+        if len(reading_forms) != 1 or len(components) != 1:
+            continue
+
+        reading = next(iter(reading_forms))
+        result[i] = {**token, 'lemma': surface, 'base_form': surface,
+                     'reading': reading, 'pos': noun_pos,
+                     'components': components,
+                     'analysis_rule': 'jmdict_noun_after_genitive'}
+    return result
+
+
 def _recover_flower_offering(tokens, jmdict):
     """Resolve the kana verb when its direct object is explicitly flowers."""
     if not jmdict.lookup_word('供える'):
@@ -731,6 +789,7 @@ def prepare_tokens(token_list, jmdict):
                   for i, token in enumerate(token_list)]
     if 'めざめ' in surfaces:
         token_list = _recover_mezame_powder(token_list, jmdict)
+    token_list = _recover_jmdict_noun_after_genitive(token_list, jmdict)
     if 'を' in surfaces:
         token_list = _recover_flower_offering(token_list, jmdict)
     return token_list

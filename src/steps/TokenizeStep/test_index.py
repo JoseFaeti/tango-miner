@@ -33,6 +33,31 @@ class TokenizeStepTests(unittest.TestCase):
         self.assertEqual(get_lemma_reading("争う"), "あらそう")
         self.assertEqual(words["帰る"].reading, "かえる")
 
+    def test_recovers_genitive_noun_from_verb_stem_and_keeps_verb_control(self):
+        noun_source = "世界の成り立ち、英雄、神獣…何も知らないことばかり。"
+        verb_source = "その契約は問題なく成り立ち、今も続いている。"
+        words, sentences = tokenize([noun_source, verb_source])
+
+        self.assertIn("成り立ち", words)
+        self.assertEqual(words["成り立ち"].reading, "なりたち")
+        self.assertEqual(words["成り立ち"].pos[0], "名詞")
+        component = sentences[0].lemma_components["成り立ち"][0]
+        self.assertEqual(component.lemma, "成り立つ")
+        self.assertEqual(component.reading, "なりたつ")
+        self.assertEqual(component.pos[0], "動詞")
+
+        dictionary = get_jmdict()
+        entry = dictionary.select_definition_entry("成り立ち", words["成り立ち"].component_counts)
+        self.assertIsNotNone(entry)
+        self.assertTrue(any(
+            any(tag.lower().startswith("noun") for tag in sense["pos"])
+            and any("origin" in gloss for gloss in sense["gloss"])
+            for sense in entry["senses"]
+        ))
+
+        self.assertIn("成り立つ", words)
+        self.assertNotIn("成り立ち", sentences[1].lemma_surfaces)
+
     def test_ambiguous_uninflected_kanji_uses_source_reading(self):
         tokenizer = get_tokenizer()
         word = "正義"

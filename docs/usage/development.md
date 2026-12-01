@@ -71,6 +71,10 @@ in the equipment name みかわしきゃく.
 Inflected 目を覚ます is recognized in kanji and kana spellings, including
 the analyzer boundary がめ before をさます; original tokens remain as evidence.
 In めざめのこな, the noun 目覚め is recovered from the analyzer verb stem, retaining its original token as evidence.
+A continuative verb stem after genitive の is recovered as a noun when its
+exact kanji spelling has one single-reading, noun-only JMdict entry, as in
+世界の成り立ち. The recovered reading comes from that entry, and the original
+verb component remains as evidence; predicate continuations remain verbal.
 Kana そなえる following a direct flower object is assigned to 供える,
 while its original analyzer token remains available as source evidence.
 Dictionary-backed adjectival nouns such as いわくありげ can also be recovered
