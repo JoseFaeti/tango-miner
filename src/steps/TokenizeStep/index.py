@@ -279,6 +279,7 @@ def sudachi_node_to_dict(m) -> dict:
         "lemma": lemma,
         "base_form": lemma,
         "reading": kata_to_hira(reading),
+        "surface_reading": kata_to_hira(source_reading),
         "pos": m.part_of_speech(),
     }
 

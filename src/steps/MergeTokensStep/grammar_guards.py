@@ -31,6 +31,102 @@ def _crosses_incompatible_grammar(tokens: list[dict], entry) -> bool:
                     for tag in tags)
     )
 
+
+def _is_inflected_verb_homograph(tokens, start, end, entries, dictionary=None) -> bool:
+    """Keep a verb て/で-form from being replaced by an unsupported exact match."""
+    if end - start != 2 or not entries:
+        return False
+    verb, connective = tokens[start:end]
+    if (verb['pos'][0] != '動詞' or len(verb['pos']) < 6
+            or verb['surface'] == verb['lemma']
+            or not verb['pos'][5].startswith('連用形')
+            or connective['surface'] not in {'て', 'で'}
+            or tuple(connective['pos'][:2]) != ('助詞', '接続助詞')):
+        return False
+
+    source_reading = ''.join(token.get('surface_reading', '') for token in (verb, connective))
+    if not source_reading:
+        return False
+
+    has_classified_entry = False
+    has_supported_verb = False
+    has_reading_match = False
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        tags = [tag.lower() for sense in entry.get('senses', []) for tag in sense.get('pos', [])]
+        if not tags:
+            continue
+        has_classified_entry = True
+        has_verb_sense = any(
+            'verb' in tag and not tag.startswith(('adverb', 'noun', 'auxiliary'))
+            for tag in tags
+        )
+        forms = {item.get('form') for item in entry.get('kanji', []) + entry.get('reading', [])}
+        if has_verb_sense and verb['lemma'] in forms:
+            has_supported_verb = True
+        if source_reading in {item.get('form') for item in entry.get('reading', [])}:
+            has_reading_match = True
+
+    contextual_adverb = _has_contextual_adverb_support(tokens, start, end)
+    case_marked_object = _has_case_marked_object(tokens, start)
+    if has_supported_verb and not (has_reading_match and contextual_adverb):
+        return True
+    if case_marked_object and has_classified_entry and not has_reading_match:
+        return True
+    if not has_classified_entry or has_reading_match:
+        return False
+    return not (contextual_adverb and not _source_verb_is_transitive(verb, dictionary))
+
+
+def _has_case_marked_object(tokens, start) -> bool:
+    previous = tokens[start - 1] if start else None
+    return bool(previous is not None and previous['surface'] == 'を'
+                and tuple(previous['pos'][:2]) == ('助詞', '格助詞'))
+
+
+def _source_verb_is_transitive(verb, dictionary) -> bool:
+    """Use a matching base-verb entry as extra evidence for omitted objects."""
+    lookup = getattr(dictionary, 'lookup_word', None)
+    if lookup is None:
+        return False
+    lemma_reading = verb.get('reading')
+    for entry in lookup(verb['lemma']):
+        if not isinstance(entry, dict):
+            continue
+        if (lemma_reading and not any(reading.get('form') == lemma_reading
+                                      for reading in entry.get('reading', []))):
+            continue
+        if any(tag.lower().startswith('transitive verb')
+               for sense in entry.get('senses', []) for tag in sense.get('pos', [])):
+            return True
+    return False
+
+
+def _has_contextual_adverb_support(tokens, start, end) -> bool:
+    """Keep a non-verb match when clause context supports an adverb reading."""
+    if _has_case_marked_object(tokens, start):
+        return False
+
+    previous = tokens[start - 1] if start else None
+
+    left_context = (
+        previous is None
+        or previous['pos'][0] in {'補助記号', '記号', '接続詞'}
+        or (previous['surface'] in {'は', 'が', 'も'}
+            and previous['pos'][0] == '助詞')
+    )
+    if not left_context:
+        return False
+
+    for following in tokens[end:min(len(tokens), end + 5)]:
+        if following['pos'][0] in {'補助記号', '記号'}:
+            break
+        if following['pos'][0] in {'動詞', '形容詞', '形状詞'}:
+            return True
+    return False
+
+
 def _is_past_predicate_misread_as_expression(tokens, start, end, entry):
     """Keep verb evidence when a past form only resembles an interjection."""
     if end - start != 2 or not isinstance(entry, dict):

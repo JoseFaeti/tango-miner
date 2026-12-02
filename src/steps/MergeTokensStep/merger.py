@@ -6,6 +6,7 @@ from src.TokenProvenance import token_components
 from .grammar_guards import (
     _crosses_incompatible_grammar,
     _is_auxiliary_oru_misread,
+    _is_inflected_verb_homograph,
     _is_inflection_misread_as_noun,
     _is_kigakawatta_predicate,
     _is_particle_boundary_misread,
@@ -292,6 +293,9 @@ def _merge_candidate(token_list, i, j, combined_text, offsets, jmdict, rejected)
                 and not (token_list[i].get('analysis_rule') == 'object_tsureru_motion'
                          and j - i >= 3))):
         reject("inflection_or_motion_boundary")
+        return None
+    if _is_inflected_verb_homograph(token_list, i, j, definitions, jmdict):
+        reject("inflected_verb_homograph")
         return None
     if _is_kigakawatta_predicate(token_list, i, j):
         reject("kigakawatta_predicate")

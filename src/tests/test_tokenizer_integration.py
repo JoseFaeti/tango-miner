@@ -36,6 +36,83 @@ class TokenizerIntegrationTests(unittest.TestCase):
         # These tests deliberately exercise the real Sudachi and JMdict data.
         cls.jmdict = get_jmdict()
 
+    def test_inflected_verb_surface_does_not_override_jmdict_homograph(self):
+        sentences = (
+            'ああ、またおまえと肩を並べて戦うことになりそうだな。',
+            'メシとプロテインを並べて食う野郎に言われたくねぇぜ。',
+            '魔法を通じてではなく、今度はしっかり、あなたと肩を並べて。',
+            '彼は並べて食べた。',
+            '本を並べてください。',
+            '名前を並べて書く。',
+        )
+        for text in sentences:
+            with self.subTest(text=text):
+                raw = tokenize_sentence(text)
+                verb = next(token for token in raw if token['surface'] == '並べ')
+                self.assertEqual(verb['lemma'], '並べる')
+                self.assertEqual(verb['reading'], 'ならべる')
+                self.assertEqual(verb['surface_reading'], 'ならべ')
+                self.assertEqual(verb['pos'][0], '動詞')
+                self.assertTrue(verb['pos'][5].startswith('連用形'))
+
+                rejected = []
+                merged = combine_tokens_jmdict(raw, self.jmdict, rejected=rejected)
+                lemmas = [token['lemma'] for token in merged]
+                self.assertNotIn('並べて', lemmas)
+                self.assertIn('並べる', lemmas)
+                self.assertTrue(any(
+                    event['surface'] == '並べて'
+                    and event['reason'] == 'inflected_verb_homograph'
+                    for event in rejected
+                ))
+
+                words, _ = build_word_stats([
+                    TokenizedSentence(text, 'fixture', Path('fixture.txt'), merged),
+                ])
+                self.assertIn('並べる', words)
+                self.assertEqual(words['並べる'].frequency, 1)
+                self.assertNotIn('並べて', words)
+                definition = self.jmdict.get_most_common_definition(
+                    '並べる', component_counts=words['並べる'].component_counts,
+                )
+                self.assertIsNotNone(definition)
+                self.assertNotIn('in general', definition)
+
+    def test_genuine_adverbial_matches_remain_available(self):
+        for text, candidate, expected_reading in (
+            ('なべて世は事もなし。', 'なべて', 'なべて'),
+            ('担当者が追って連絡します。', '追って', 'おって'),
+            ('反って良かった。', '反って', 'かえって'),
+            ('彼は過って大切な文書を消してしまった。', '過って', 'あやまって'),
+            ('彼は極まって遅れて来る。', '極まって', 'きまって'),
+        ):
+            with self.subTest(text=text):
+                raw = tokenize_sentence(text)
+                merged = combine_tokens_jmdict(raw, self.jmdict)
+                token = next(token for token in merged if token['surface'] == candidate)
+                self.assertEqual(token['reading'], expected_reading)
+                words, _ = build_word_stats([
+                    TokenizedSentence(text, 'fixture', Path('fixture.txt'), merged),
+                ])
+                self.assertIn(token['lemma'], words)
+                component_surfaces = {
+                    ''.join(component.surface for component in components)
+                    for components in words[token['lemma']].component_counts
+                }
+                self.assertIn(candidate, component_surfaces)
+                definition = self.jmdict.get_most_common_definition(
+                    token['lemma'], component_counts=words[token['lemma']].component_counts,
+                )
+                self.assertIsNotNone(definition)
+                if candidate == 'なべて':
+                    self.assertIn('in general', definition)
+
+        object_use = combine_tokens_jmdict(
+            tokenize_sentence('彼を追って連絡した。'), self.jmdict,
+        )
+        self.assertNotIn('追って', [token['lemma'] for token in object_use])
+        self.assertIn('追う', [token['lemma'] for token in object_use])
+
     def test_keru_constructions_and_kicking_controls(self):
         cases = (
             ('これからは仲良くやってけるに違いないわい。', 'ける', 'いける'),

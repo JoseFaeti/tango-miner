@@ -359,6 +359,11 @@ intervening adverbs such as `どんどん` are allowed. A `が`-marked subject
 alone is not enough: the exact JMdict adverb match remains eligible in
 `詳細は追って連絡します` and `担当者が追って連絡します`. Unmarked verb uses
 remain ambiguous under these cues.
+For verb continuative + て/で spans, surface-form matches also check the source
+lemma, source-surface reading, and dictionary POS. When those disagree with a
+non-verb entry, a case-marked object or a transitive source verb reinforces
+the verb analysis. Direct adverb analyses and context-supported matches with
+compatible readings remain eligible.
 
 
 ## Pipeline performance measurements
