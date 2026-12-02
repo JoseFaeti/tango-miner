@@ -43,6 +43,11 @@ and めい界 as 冥界, retaining analyzer components.
 The menu label ならびかえ before で, the potential form ならびかえられる,
 and the volitional form ならびかえよう are recovered as 並び替える, retaining
 the original analyzer components.
+In a menu instruction, は + なす before を選ぶ is recovered as はなす only
+when standalone tokenization and JMdict support a verb. A greeting's なしゃ～い
+is normalized as the なさい imperative, and なそ～ after a predicate irrealis is
+split as な + そう; both colloquial analyses are reserved from lexical extraction.
+Ordinary noun uses of なす remain eligible.
 Selected source contexts also recover kana きせき as 奇跡 and いせき as 遺跡
 when the analyzer splits off せき; ambiguous contexts retain the original analysis.
 In いまいちど力をつける, boundary repair recovers いまいちど and 力 from

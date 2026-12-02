@@ -5,6 +5,143 @@ from src.TokenProvenance import token_components
 from .helpers import is_dictionary_expression
 
 
+def _has_verb_sense(entries):
+    return any(
+        any('verb' in tag.lower()
+            and not tag.lower().startswith(('noun', 'adverb', 'auxiliary'))
+            for sense in entry.get('senses', ()) for tag in sense.get('pos', ()))
+        for entry in entries
+    )
+
+
+def _pos_is(token, *parts):
+    return tuple(token.get('pos', ())[:len(parts)]) == parts
+
+
+def _tokenize_source_form(text):
+    """Return source token records for a form when Sudachi has one exact analysis."""
+    from src.steps.TokenizeStep.index import (
+        TOKENIZER_MODE,
+        get_tokenizer,
+        sudachi_node_to_dict,
+    )
+
+    nodes = get_tokenizer().tokenize(text, TOKENIZER_MODE)
+    if not nodes or ''.join(node.surface() for node in nodes) != text:
+        return []
+    return [sudachi_node_to_dict(node) for node in nodes]
+
+
+def _repair_nasu_contexts(tokens, jmdict):
+    """Repair three context-supported analyses of kana forms mistaken for なす."""
+    result = []
+    i = 0
+    while i < len(tokens):
+        token = tokens[i]
+        following = tokens[i + 1:i + 4]
+
+        # A clipped negative + そう after a predicate irrealis is not a
+        # volitional form of 成す. Re-tokenize the supported canonical form.
+        previous = tokens[i - 1] if i else None
+        previous_pos = previous.get('pos', ()) if previous else ()
+        negative_stem = (
+            previous_pos and len(previous_pos) >= 6
+            and ((_pos_is(previous, '動詞') and previous_pos[5].startswith('未然形'))
+                 or (_pos_is(previous, '形容詞') and previous_pos[5].startswith('連用形')))
+        )
+        if (token.get('surface') == 'なそ' and token.get('lemma') == 'なす'
+                and _pos_is(token, '動詞')
+                and len(token.get('pos', ())) >= 6
+                and token['pos'][5] == '意志推量形'
+                and negative_stem and following
+                and following[0].get('surface') in {'～', '〜', 'ー', '~'}
+                and not any(part.get('grammar_reserved')
+                            for part in (previous, token, following[0]))):
+            canonical = _tokenize_source_form(previous['surface'] + 'なそう')
+            suffix = canonical[-2:]
+            if (len(suffix) == 2
+                    and [part['surface'] for part in suffix] == ['な', 'そう']
+                    and suffix[0]['lemma'] == 'ない'
+                    and suffix[0]['pos'][0] == '助動詞'
+                    and suffix[1]['lemma'] == 'そう'):
+                evidence = token_components(token)
+                result.extend({
+                    **part,
+                    'surface': source_surface,
+                    'components': evidence,
+                    'analysis_rule': 'negative_sou_colloquial',
+                    'grammar_reserved': True,
+                } for part, source_surface in zip(suffix, ('な', 'そ')))
+                i += 1
+                continue
+
+        # A greeting followed by なしゃ～い is a colloquial imperative なさい.
+        if (i > 0 and _pos_is(tokens[i - 1], '感動詞')
+                and token.get('surface') == 'なしゃ' and token.get('lemma') == 'なす'
+                and _pos_is(token, '動詞')
+                and len(token.get('pos', ())) >= 6
+                and token['pos'][5] == '仮定形-融合'
+                and len(following) >= 2
+                and following[0].get('surface') in {'～', '〜', 'ー', '~'}
+                and following[1].get('surface') == 'い'
+                and not any(part.get('grammar_reserved')
+                            for part in (tokens[i - 1], token, *following[:2]))):
+            canonical = _tokenize_source_form('なさい')
+            if (len(canonical) == 1 and canonical[0]['pos'][0] == '動詞'
+                    and canonical[0]['pos'][5] == '命令形'):
+                evidence = tuple(
+                    component for part in (token, *following[:2])
+                    for component in token_components(part)
+                )
+                result.append({
+                    **canonical[0],
+                    'surface': ''.join(part['surface'] for part in (token, *following[:2])),
+                    'components': evidence,
+                    'analysis_rule': 'nasai_colloquial_contraction',
+                    'grammar_reserved': True,
+                })
+                i += 3
+                continue
+
+        # In a verb menu label, a contrastive は + noun split can hide a
+        # dictionary-backed verb (押してはなすを選ぶ). Accept it only when
+        # the full source span independently tokenizes as one verb and JMdict
+        # confirms a verb sense.
+        if (i >= 2 and i + 4 <= len(tokens)
+                and previous and previous.get('surface') == 'て'
+                and _pos_is(previous, '助詞', '接続助詞')
+                and _pos_is(tokens[i - 2], '動詞')
+                and len(tokens[i - 2].get('pos', ())) >= 6
+                and tokens[i - 2]['pos'][5].startswith('連用形')
+                and token.get('surface') == token.get('lemma') == 'は'
+                and _pos_is(token, '助詞', '係助詞')
+                and _pos_is(tokens[i + 1], '名詞')
+                and tokens[i + 2].get('surface') == 'を'
+                and _pos_is(tokens[i + 2], '助詞', '格助詞')
+                and tokens[i + 3].get('lemma') == '選ぶ'
+                and _pos_is(tokens[i + 3], '動詞')
+                and not any(part.get('grammar_reserved') for part in tokens[i - 2:i + 4])):
+            surface = token['surface'] + tokens[i + 1]['surface']
+            parsed = _tokenize_source_form(surface)
+            if (len(parsed) == 1 and parsed[0]['pos'][0] == '動詞'
+                    and parsed[0]['lemma'] == surface
+                    and _has_verb_sense(jmdict.lookup_word(surface))):
+                parsed[0].update(
+                    components=tuple(
+                        component for part in tokens[i:i + 2]
+                        for component in token_components(part)
+                    ),
+                    analysis_rule='kana_verb_option_boundary',
+                )
+                result.append(parsed[0])
+                i += 2
+                continue
+
+        result.append(token)
+        i += 1
+    return result
+
+
 def _repair_keru_constructions(tokens):
     """Distinguish contracted ていける and dialectal けっども from kicking."""
     result = []
@@ -668,6 +805,7 @@ def _recover_flower_offering(tokens, jmdict):
 
 def prepare_tokens(token_list, jmdict):
     """Apply boundary and analysis repairs while preserving reserved tokens."""
+    token_list = _repair_nasu_contexts(token_list, jmdict)
     surfaces = {token['surface'] for token in token_list}
     if 'あい' in surfaces and 'つめ' in surfaces:
         repaired = []

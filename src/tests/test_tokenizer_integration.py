@@ -149,6 +149,77 @@ class TokenizerIntegrationTests(unittest.TestCase):
         merged = combine_tokens_jmdict(tokens, self.jmdict)
         self.assertNotIn('並び替える', [t['lemma'] for t in merged])
 
+    def test_nasu_false_positives_and_lexical_nasu_controls(self):
+        false_positive_sentences = (
+            '道中わからないことがあった時はXボタンを押してはなすを選びエマの話を聞くとよいじゃろう。',
+            'おかえりなしゃ～い',
+            '（ナナ）でも似合わなそ～',
+        )
+        positive_sentences = ('なすを食べる', 'なすの天ぷら')
+        sentences = []
+        merged_by_text = {}
+        raw_by_text = {}
+        origin = Path('fixture.txt')
+
+        for text in (*false_positive_sentences, *positive_sentences):
+            raw = tokenize_sentence(text)
+            raw_by_text[text] = raw
+            merged = combine_tokens_jmdict(raw, self.jmdict)
+            merged_by_text[text] = merged
+            sentences.append(TokenizedSentence(text, 'fixture', origin, merged))
+
+        self.assertIn(('なす', 'なす', ('名詞', '普通名詞')),
+                      [(token['surface'], token['lemma'], tuple(token['pos'][:2]))
+                       for token in raw_by_text[false_positive_sentences[0]]])
+        for text, surface in ((false_positive_sentences[1], 'なしゃ'),
+                              (false_positive_sentences[2], 'なそ')):
+            with self.subTest(raw_sentence=text):
+                original = next(token for token in raw_by_text[text]
+                                if token['surface'] == surface)
+                self.assertEqual(original['lemma'], 'なす')
+                self.assertEqual(original['pos'][0], '動詞')
+
+        words, segmented = build_word_stats(sentences)
+        for sentence in segmented[:len(false_positive_sentences)]:
+            with self.subTest(sentence=sentence.text):
+                self.assertNotIn('なす', sentence.lemma_occurrences)
+
+        option_verb = next(
+            token for token in merged_by_text[false_positive_sentences[0]]
+            if token.get('analysis_rule') == 'kana_verb_option_boundary'
+        )
+        self.assertEqual(option_verb['lemma'], 'はなす')
+        self.assertEqual([part.surface for part in option_verb['components']], ['は', 'なす'])
+        self.assertIn('はなす', words)
+        talk_entry = self.jmdict.select_definition_entry('はなす', words['はなす'].component_counts)
+        self.assertIn('話す', [form['form'] for form in talk_entry['kanji']])
+
+        nasai = next(
+            token for token in merged_by_text[false_positive_sentences[1]]
+            if token.get('analysis_rule') == 'nasai_colloquial_contraction'
+        )
+        self.assertEqual(nasai['lemma'], 'なさる')
+        self.assertTrue(nasai['grammar_reserved'])
+
+        sou_tokens = [
+            token for token in merged_by_text[false_positive_sentences[2]]
+            if token.get('analysis_rule') == 'negative_sou_colloquial'
+        ]
+        self.assertEqual([(token['surface'], token['lemma']) for token in sou_tokens],
+                         [('な', 'ない'), ('そ', 'そう')])
+        self.assertTrue(all(token['grammar_reserved'] for token in sou_tokens))
+
+        self.assertEqual(words['なす'].frequency, len(positive_sentences))
+        for index, text in enumerate(positive_sentences, start=len(false_positive_sentences)):
+            with self.subTest(sentence=text):
+                self.assertEqual(
+                    [item[0] for item in segmented[index].lemma_occurrences['なす']], ['なす']
+                )
+        eggplant_entry = self.jmdict.select_definition_entry(
+            'なす', words['なす'].component_counts
+        )
+        self.assertIn('茄子', [form['form'] for form in eggplant_entry['kanji']])
+
     def test_ojikeduku_preserves_source_and_components(self):
         for sentence, surface in (
             ('なんだよおじけづいたのか？', 'おじけづい'),
