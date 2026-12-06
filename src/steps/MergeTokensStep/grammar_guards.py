@@ -3,6 +3,20 @@
 from .helpers import has_kanji
 
 
+def _contains_auxiliary_masu_connective(tokens: list[dict]) -> bool:
+    """Detect a candidate consisting only of auxiliary ます + connective て."""
+    if len(tokens) != 2:
+        return False
+    auxiliary, particle = tokens
+    pos = auxiliary.get('pos', ())
+    return (auxiliary.get('lemma') == 'ます' and auxiliary.get('surface') != 'ます'
+            and len(pos) > 5 and pos[0] == '助動詞'
+            and pos[4].startswith('助動詞-マス')
+            and pos[5].startswith('連用形')
+            and particle.get('surface') == 'て'
+            and tuple(particle.get('pos', ())[:2]) == ('助詞', '接続助詞'))
+
+
 def _crosses_incompatible_grammar(tokens: list[dict], entry) -> bool:
     """Reject lexical readings contradicted by a clear Sudachi boundary."""
     if len(tokens) != 2 or not isinstance(entry, dict):

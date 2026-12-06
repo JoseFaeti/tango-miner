@@ -113,6 +113,59 @@ class TokenizerIntegrationTests(unittest.TestCase):
         self.assertNotIn('追って', [token['lemma'] for token in object_use])
         self.assertIn('追う', [token['lemma'] for token in object_use])
 
+    def test_polite_masu_connective_is_not_merged_as_mashite(self):
+        sentences = (
+            '外しておりまして', 'と思いまして', '聞きましてね',
+            'はじめまして', '申しまして', 'ありまして',
+        )
+        for text in sentences:
+            with self.subTest(text=text):
+                raw = tokenize_sentence(text)
+                auxiliary = next(token for token in raw if token['surface'] == 'まし')
+                self.assertEqual(auxiliary['lemma'], 'ます')
+                self.assertEqual(auxiliary['pos'][0], '助動詞')
+                self.assertTrue(auxiliary['pos'][4].startswith('助動詞-マス'))
+                self.assertTrue(auxiliary['pos'][5].startswith('連用形'))
+
+                rejected = []
+                merged = combine_tokens_jmdict(raw, self.jmdict, rejected=rejected)
+                self.assertNotIn('まして', [token['lemma'] for token in merged])
+                words, _ = build_word_stats([
+                    TokenizedSentence(text, 'fixture', Path('fixture.txt'), merged),
+                ])
+                self.assertNotIn('まして', words)
+                if text != 'はじめまして':
+                    self.assertTrue(any(
+                        event['surface'] == 'まして'
+                        and event['reason'] == 'auxiliary_masu_connective'
+                        for event in rejected
+                    ))
+
+    def test_mashite_adverb_and_fixed_expressions_remain_extractable(self):
+        cases = (
+            ('大人でも難しい。まして子供には無理だ。', 'まして'),
+            ('まして今の状況では不可能だ。', 'まして'),
+            ('彼でさえ知らないのだから、まして私が知るはずもない。', 'まして'),
+            ('はじめまして。', 'はじめまして'),
+            ('どういたしまして。', 'どういたしまして'),
+            ('契約につきましては、後日説明します。', 'つきましては'),
+            ('明けましておめでとうございます。', '明けましておめでとうございます'),
+            ('あけましておめでとうございます。', 'あけましておめでとうございます'),
+        )
+        for text, surface in cases:
+            with self.subTest(text=text):
+                merged = combine_tokens_jmdict(tokenize_sentence(text), self.jmdict)
+                candidate = next(token for token in merged if token['surface'] == surface)
+                words, _ = build_word_stats([
+                    TokenizedSentence(text, 'fixture', Path('fixture.txt'), merged),
+                ])
+                self.assertIn(candidate['lemma'], words)
+                component_surfaces = {
+                    ''.join(component.surface for component in components)
+                    for components in words[candidate['lemma']].component_counts
+                }
+                self.assertIn(surface, component_surfaces)
+
     def test_keru_constructions_and_kicking_controls(self):
         cases = (
             ('これからは仲良くやってけるに違いないわい。', 'ける', 'いける'),

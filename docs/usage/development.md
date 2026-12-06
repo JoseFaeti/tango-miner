@@ -77,6 +77,9 @@ in the equipment name みかわしきゃく.
 Inflected 目を覚ます is recognized in kanji and kana spellings, including
 the analyzer boundary がめ before をさます; original tokens remain as evidence.
 In めざめのこな, the noun 目覚め is recovered from the analyzer verb stem, retaining its original token as evidence.
+A dictionary match cannot turn the continuative form of auxiliary ます plus
+connective て into the adverb まして; a standalone adverb token remains
+available to the まして grammar rule.
 A continuative verb stem after genitive の is recovered as a noun when its
 exact kanji spelling has one single-reading, noun-only JMdict entry, as in
 世界の成り立ち. The recovered reading comes from that entry, and the original

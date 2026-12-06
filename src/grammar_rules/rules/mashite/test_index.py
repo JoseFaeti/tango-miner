@@ -18,9 +18,15 @@ class MashiteTests(unittest.TestCase):
             self.skipTest(f'Sudachi full dictionary unavailable: {exc}')
         cases = {
             '彼でさえ無理だ。まして私にはできない。': ['まして'],
+            '大人でも難しい。まして子供には無理だ。': ['まして'],
+            'まして今の状況では不可能だ。': ['まして'],
+            '彼でさえ知らないのだから、まして私が知るはずもない。': ['まして'],
             'ましてや子供には無理だ。': ['まして'],
             '増して難しい。': [], '初めまして。': [],
             'お話しまして、帰ります。': [],
+            '外しておりまして。': [], 'と思いまして。': [],
+            '聞きましてね。': [], 'はじめまして。': [],
+            '申しまして。': [], 'ありまして。': [],
         }
         for text, expected in cases.items():
             with self.subTest(text=text):

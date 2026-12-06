@@ -4,6 +4,7 @@ from src.JMDict import JMDict
 from src.TokenProvenance import token_components
 
 from .grammar_guards import (
+    _contains_auxiliary_masu_connective,
     _crosses_incompatible_grammar,
     _is_auxiliary_oru_misread,
     _is_inflected_verb_homograph,
@@ -173,6 +174,10 @@ def _merge_candidate(token_list, i, j, combined_text, offsets, jmdict, rejected,
         if rejected is not None:
             rejected.append({"surface": token_string, "start_token": i, "end_token": j,
                              "components": [t["surface"] for t in token_list[i:j]], "reason": reason})
+
+    if _contains_auxiliary_masu_connective(token_list[i:j]):
+        reject("auxiliary_masu_connective")
+        return None
 
     max_end = max_end if max_end is not None else len(token_list)
     if _overlaps_complete_kana_noun(token_list, i, j, max_end, jmdict):
