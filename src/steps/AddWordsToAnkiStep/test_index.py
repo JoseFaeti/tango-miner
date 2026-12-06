@@ -14,6 +14,7 @@ from src.steps.AddWordsToAnkiStep.index import (
     export_words_to_anki,
     word_to_anki_fields,
 )
+from src.steps.LexicalDeduplicationStep.index import deduplicate_lexical_candidates
 from src.WordStats import Sentence
 from tests.helpers import make_stats
 
@@ -259,6 +260,94 @@ class AddWordsToAnkiStepTests(unittest.TestCase):
         self.assertEqual(details[0]["delete"], [])
         self.assertEqual(details[0]["retained_absent"], [{"expression": "古い", "note_id": 1}])
         self.assertFalse(details[0]["prune"])
+
+    def test_single_lexical_alias_note_is_renamed_in_place(self):
+        existing = note(7, "途端に", tags=["source"], fields={"Meaning": "old"})
+        calls, plans = [], []
+        stats = make_stats(lemma="途端", reading="とたん", definition="the moment")
+        stats.identity_aliases = {"途端に"}
+
+        def fake(action, params=None):
+            calls.append((action, params or {}))
+            if action == "modelNames": return ["Custom"]
+            if action == "findNotes": return [] if "Expression:" in params["query"] else [7]
+            if action == "notesInfo": return [existing]
+            raise AssertionError(f"unexpected action: {action}")
+
+        with patch("src.steps.AddWordsToAnkiStep.index.anki_invoke", side_effect=fake):
+            export_words_to_anki("Deck", {"途端": stats}, "Custom", invoke=fake,
+                                 output_only=True, prune=True, details_handler=plans.append)
+
+        self.assertEqual(plans[0]["lexical_migrations"], [
+            {"expression": "途端", "old_expression": "途端に", "note_id": 7},
+        ])
+        self.assertEqual(plans[0]["modify"][0]["note_id"], 7)
+        self.assertEqual(plans[0]["modify"][0]["fields"]["Expression"],
+                         {"before": "途端に", "after": "途端"})
+        self.assertEqual(plans[0]["delete"], [])
+        self.assertNotIn("deleteNotes", [action for action, _ in calls])
+
+    def test_canonical_only_candidate_migrates_existing_alias_note_by_id(self):
+        existing = note(7, "途端に", tags=["source"], fields={"Meaning": "old"})
+        stats = make_stats(lemma="途端", reading="とたん", definition="the moment")
+        words = {"途端": stats}
+        deduplicate_lexical_candidates(words, [])
+        calls, plans = [], []
+
+        def fake(action, params=None):
+            calls.append((action, params or {}))
+            if action == "modelNames":
+                return ["Custom"]
+            if action == "findNotes":
+                return [7] if "Expression:" not in params["query"] else []
+            if action == "notesInfo":
+                return [existing]
+            if action == "multi":
+                return [None for _ in params["actions"]]
+            raise AssertionError(f"unexpected action: {action}")
+
+        with patch("builtins.input", return_value="y"), patch("builtins.print"):
+            result = export_words_to_anki(
+                "Deck", words, "Custom", invoke=fake, output_only=False, prune=True,
+                details_handler=plans.append,
+            )
+
+        self.assertEqual(result, (0, 1, 0))
+        self.assertEqual(plans[0]["lexical_migrations"], [
+            {"expression": "途端", "old_expression": "途端に", "note_id": 7},
+        ])
+        updates = [
+            action["params"]["note"]
+            for name, params in calls if name == "multi"
+            for action in params["actions"] if action["action"] == "updateNoteFields"
+        ]
+        self.assertEqual(len(updates), 1)
+        self.assertEqual(updates[0]["id"], 7)
+        self.assertEqual(updates[0]["fields"]["Expression"], "途端")
+        self.assertFalse(any(name in {"addNotes", "deleteNotes"} for name, _ in calls))
+
+    def test_two_existing_lexical_identities_are_protected_and_reported(self):
+        notes = [note(7, "途端"), note(8, "途端に")]
+        plans = []
+        stats = make_stats(lemma="途端", reading="とたん", definition="the moment")
+        stats.identity_aliases = {"途端に"}
+
+        def fake(action, params=None):
+            if action == "modelNames": return ["Custom"]
+            if action == "findNotes": return [7, 8]
+            if action == "notesInfo": return notes
+            raise AssertionError(f"unexpected action: {action}")
+
+        with patch("src.steps.AddWordsToAnkiStep.index.anki_invoke", side_effect=fake):
+            export_words_to_anki("Deck", {"途端": stats}, "Custom", invoke=fake,
+                                 output_only=True, prune=True, details_handler=plans.append)
+
+        self.assertEqual(plans[0]["delete"], [])
+        self.assertEqual(plans[0]["lexical_migration_conflicts"], [{
+            "expression": "途端",
+            "aliases": [{"expression": "途端に", "note_ids": [8]}],
+            "current_note_ids": [7],
+        }])
 
     def test_preview_and_confirmation_gate_all_mutations(self):
         words = {"犬": make_stats(index=1, frequency=2, score=123.45)}

@@ -38,6 +38,15 @@ def write_candidate_diagnostics(words, path):
                                                         if stats.definition_components is not None else None),
                    'other_occurrences': (sum(count for c, count in stats.component_counts.items() if c not in stats.definition_components)
                                          if stats.definition_components is not None else None)}
+            if stats.lexical_variants:
+                row.update({
+                    'lexical_variants': sorted(stats.lexical_variants),
+                    'recognized_surface_forms': sorted(stats.surface_forms or ()),
+                    'dictionary_entry_ids': sorted(stats.dictionary_entry_ids or ()),
+                    'variant_pos': stats.variant_pos,
+                })
+            if stats.identity_aliases:
+                row['identity_aliases'] = sorted(stats.identity_aliases)
             stream.write(json.dumps(row, ensure_ascii=False, separators=(',', ':')) + '\n')
     temporary.replace(path)
 

@@ -3,6 +3,7 @@ from dataclasses import replace
 from src.Artifact import Artifact
 from src.PipelineStep import PipelineStep
 from src.SegmentedSentence import SegmentedSentence
+from src.steps.LexicalDeduplicationStep.index import LEXICAL_SOURCE_FORMS
 from src.steps.ProcessingStep.index import ProcessingStep
 from src.steps.TokenizeStep.index import is_useless, kata_to_hira
 from src.TokenizedSentence import TokenizedSentence
@@ -123,6 +124,10 @@ def build_word_stats(
         for lemma, first_pos in lemma_first_pos_in_file.items():
             ws = word_data[lemma]
             file_norm_pos = first_pos / token_index
+            if lemma in LEXICAL_SOURCE_FORMS:
+                if ws.source_indexes is None:
+                    ws.source_indexes = {}
+                ws.source_indexes[current_origin] = file_norm_pos
             ws.index = (ws.index * ws.index_count + file_norm_pos) / (ws.index_count + 1)
             ws.index_count += 1
 
@@ -188,6 +193,10 @@ def build_word_stats(
                     lemma, token["pos"], invalid=False,
                 )
                 word_data[lemma] = ws
+            if lemma in LEXICAL_SOURCE_FORMS:
+                if ws.surface_forms is None:
+                    ws.surface_forms = set()
+                ws.surface_forms.add(surface)
 
             if token.get("dictionary_expression"):
                 ws.dictionary_expression_occurrences += 1

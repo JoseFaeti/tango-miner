@@ -59,3 +59,10 @@ class WordStats:
     expression_definition: str = ""
     expression_review: bool = False
     jmdict_verb_compound_occurrences: int = 0
+    source_indexes: dict | None = None
+    surface_forms: set[str] | None = None
+    lexical_variants: set[str] | None = None
+    identity_aliases: set[str] | None = None
+    variant_component_counts: dict | None = None
+    variant_pos: dict | None = None
+    dictionary_entry_ids: set[str] | None = None

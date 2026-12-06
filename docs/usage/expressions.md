@@ -2,6 +2,8 @@
 
 [Contents](../usage-reference.md)
 
+- [Lexical deduplication](#lexical-deduplication)
+
 The pipeline checks raw Sudachi tokens against the curated
 [`data/expressions.json`](../../data/expressions.json) inventory before grammar
 reservation. The initial entries were selected from the
@@ -76,3 +78,21 @@ retained for example selection. With occurrence diagnostics enabled,
 source span, omitted-particle flag, matching rule and raw components; the existing
 `occurrences.jsonl` describes the ordinary merged token stream. A count is a
 surface-pattern count, not an estimate of idiomatic precision.
+
+## Lexical deduplication
+
+The lexical deduplication step currently merges only 途端 and 途端に.
+In this construction, the に is optional, so both forms share the 途端
+learning identity. The merge runs before frequency filtering and combines
+occurrences, unique source positions and tags, examples, and component
+evidence. Overlapping matches at the same source position count once. Observed
+surface forms, the original lexical variants and their JMdict entry IDs remain
+available in candidate diagnostics; definitions from both variants are retained.
+
+If Anki contains only a 途端に note and the merged candidate is exportable,
+its Expression is renamed in place to 途端, preserving its note identity and
+review history. The configured alias remains attached to a 途端 candidate even
+when no 途端に candidate appears in the current corpus, so an existing alias
+note can still be protected and migrated. If both identities exist, multiple
+途端に notes exist, or the candidate needs review, the Anki plan reports a
+lexical migration conflict and leaves the existing notes untouched.

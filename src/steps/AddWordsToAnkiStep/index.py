@@ -157,10 +157,41 @@ def export_words_to_anki(
     exportable_words = {w for w in desired_words if not words[w].needs_review}
 
     existing_set = set(existing_words.keys())
-
     absent_words = existing_set - desired_words
+    lexical_migrations = {}
+    lexical_migration_conflicts = []
+    protected_aliases = set()
+    for word, stats in words.items():
+        aliases = sorted(alias for alias in (stats.identity_aliases or ())
+                         if alias != word and alias in existing_words)
+        if not aliases:
+            continue
+        protected_aliases.update(aliases)
+        current_ids = expression_note_ids.get(word, [])
+        alias_ids = [(alias, expression_note_ids.get(alias, [])) for alias in aliases]
+        if word not in exportable_words:
+            lexical_migration_conflicts.append({
+                "expression": word,
+                "aliases": [{"expression": alias, "note_ids": ids}
+                            for alias, ids in alias_ids],
+                "current_note_ids": current_ids,
+                "reason": "candidate_not_exportable",
+            })
+            continue
+        if not current_ids and len(aliases) == 1 and len(alias_ids[0][1]) == 1:
+            lexical_migrations[word] = aliases[0]
+        else:
+            lexical_migration_conflicts.append({
+                "expression": word,
+                "aliases": [{"expression": alias, "note_ids": ids}
+                            for alias, ids in alias_ids],
+                "current_note_ids": current_ids,
+            })
     # An opt-in grammar card may be absent in a later vocabulary-only run.
-    obsolete_words = (absent_words - GRAMMAR_EXPRESSIONS - LEGACY_GRAMMAR_EXPRESSIONS.keys()) if prune else set()
+    obsolete_words = (
+        absent_words - GRAMMAR_EXPRESSIONS - LEGACY_GRAMMAR_EXPRESSIONS.keys()
+        - protected_aliases
+    ) if prune else set()
     obsolete_note_ids = [
         existing_words[word]["noteId"]
         for word in obsolete_words
@@ -183,6 +214,26 @@ def export_words_to_anki(
         if i > 1:
             progress_handler(i - 1, len(words), "Comparing notes...")
         if word not in exportable_words:
+            continue
+
+        if word in lexical_migrations:
+            alias = lexical_migrations[word]
+            note = existing_words[alias]
+            new_fields = word_to_anki_fields(word, stats)
+            changed_fields = {
+                name: {"before": note["fields"][name]["value"], "after": value}
+                for name, value in new_fields.items()
+                if name in note["fields"] and note["fields"][name]["value"] != value
+            }
+            old_tags = set(note["tags"])
+            new_tags = set(stats.tags)
+            dirty_updates.add(word)
+            total_notes_to_update += 1
+            update_details.append({
+                "expression": word, "note_id": note["noteId"], "fields": changed_fields,
+                "tags_added": sorted(new_tags - old_tags),
+                "tags_removed": sorted(old_tags - new_tags),
+            })
             continue
 
         if word in GRAMMAR_EXPRESSIONS:
@@ -277,10 +328,16 @@ def export_words_to_anki(
             "delete": [{"expression": word, "note_id": existing_words[word]["noteId"]}
                        for word in sorted(obsolete_words)],
             "retained_absent": [{"expression": word, "note_id": existing_words[word]["noteId"]}
-                                for word in sorted(absent_words - obsolete_words)],
+                                for word in sorted(absent_words - obsolete_words - set(lexical_migrations.values()))],
             "retained_existing_grammar": [{"expression": word, "note_id": existing_words[word]["noteId"]}
                                           for word in sorted((GRAMMAR_EXPRESSIONS | LEGACY_GRAMMAR_EXPRESSIONS.keys()) & existing_set)],
             "grammar_migration_conflicts": grammar_migration_conflicts,
+            "lexical_migrations": [
+                {"expression": word, "old_expression": alias,
+                 "note_id": existing_words[alias]["noteId"]}
+                for word, alias in sorted(lexical_migrations.items())
+            ],
+            "lexical_migration_conflicts": lexical_migration_conflicts,
         })
     if preview_handler is not None:
         preview_handler((total_notes_to_add, total_notes_to_update, total_notes_to_delete,

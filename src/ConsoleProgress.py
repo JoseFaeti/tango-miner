@@ -21,6 +21,7 @@ _LABELS = {
     "GrammarPositionStep": "Calculating grammar positions",
     "BuildWordStatsStep": "Collecting tokens",
     "AddExpressionCandidatesStep": "Adding expression candidates",
+    "LexicalDeduplicationStep": "Merging equivalent expressions",
     "FilterFrequencyStep": "Filtering useful vocabulary",
     "AddDefinitionsStep": "Adding definitions",
     "AddGrammarCardsStep": "Adding grammar cards",

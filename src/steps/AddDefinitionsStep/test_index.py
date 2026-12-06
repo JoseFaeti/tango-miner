@@ -22,6 +22,44 @@ class FakeJMDict:
 
 
 class AddDefinitionsStepTests(unittest.TestCase):
+    def test_merged_variants_keep_distinct_definitions_and_dictionary_ids(self):
+        from src.TokenProvenance import TokenComponent
+
+        base_components = (TokenComponent("途端", "途端", "途端", "とたん", ("名詞",)),)
+        alias_components = (TokenComponent("途端に", "途端に", "途端に", "とたんに", ("名詞",)),)
+        base_entry = {"ent_seq": "100", "kanji": [{"form": "途端"}], "reading": []}
+        alias_entry = {"ent_seq": "200", "kanji": [{"form": "途端に"}], "reading": []}
+
+        class MergedDictionary:
+            def lookup_word(self, word):
+                return {"途端": [base_entry], "途端に": [alias_entry]}.get(word, [])
+
+            def select_contextual_entry(self, word, component_counts):
+                components = base_components if word == "途端" else alias_components
+                return {"ent_seq": word}, {components}
+
+            def select_definition_entry(self, word, component_counts):
+                return base_entry if word == "途端" else alias_entry
+
+            def get_most_common_definition(self, word, *, component_counts=None):
+                return {"途端": "the moment", "途端に": "as soon as"}.get(word)
+
+        stats = make_stats(lemma="途端", reading="とたん")
+        stats.lexical_variants = {"途端", "途端に"}
+        stats.variant_component_counts = {
+            "途端": {base_components: 1},
+            "途端に": {alias_components: 1},
+        }
+        with patch("src.steps.AddDefinitionsStep.index.get_jmdict", return_value=MergedDictionary()):
+            result, valid, invalid = add_and_filter_for_definitions(
+                {"途端": stats}, lambda *args: None, None, diagnostics=True
+            )
+
+        self.assertEqual((valid, invalid), (1, 0))
+        self.assertEqual(result["途端"].definition, "1. the moment<br>2. as soon as")
+        self.assertEqual(result["途端"].dictionary_entry_ids, {"100", "200"})
+        self.assertEqual(result["途端"].definition_components, {base_components, alias_components})
+
     def test_definition_step_uses_configured_dictionary(self):
         words = {"猫": make_stats()}
         with patch("src.steps.AddDefinitionsStep.index.get_jmdict", return_value=FakeJMDict("custom.xml")) as dictionary:

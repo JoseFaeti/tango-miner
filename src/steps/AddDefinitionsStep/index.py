@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 from src.Artifact import Artifact
@@ -43,13 +44,18 @@ def add_and_filter_for_definitions(input: dict, progress_handler, on_definition_
 
     for i, word in enumerate(input):
         stats = input[word]
-        selection = jmdict.select_contextual_entry(word, stats.component_counts) if hasattr(jmdict, "select_contextual_entry") else None
-        stats.definition_components = selection[1] if selection else None
-        entry = jmdict.select_definition_entry(word, stats.component_counts) if diagnostics and hasattr(jmdict, "select_definition_entry") else None
+        if stats.lexical_variants:
+            definition, entry = _definitions_for_merged_variants(
+                jmdict, word, stats, diagnostics=diagnostics
+            )
+        else:
+            selection = jmdict.select_contextual_entry(word, stats.component_counts) if hasattr(jmdict, "select_contextual_entry") else None
+            definition = jmdict.get_most_common_definition(word, component_counts=stats.component_counts)
+            entry = jmdict.select_definition_entry(word, stats.component_counts) if diagnostics and hasattr(jmdict, "select_definition_entry") else None
+            stats.definition_components = selection[1] if selection else None
         stats.selected_dictionary_entry = ({"ent_seq": entry.get("ent_seq"),
             "kanji": [k["form"] for k in entry.get("kanji", [])],
             "readings": [r["form"] for r in entry.get("reading", [])]} if isinstance(entry, dict) else None)
-        definition = jmdict.get_most_common_definition(word, component_counts=stats.component_counts)
         stats.jmdict_definition = bool(definition)
         if not definition:
             stats.selected_dictionary_entry = None
@@ -75,6 +81,54 @@ def add_and_filter_for_definitions(input: dict, progress_handler, on_definition_
         kept[word] = stats
 
     return kept, total_valid, total_invalid
+
+
+def _definitions_for_merged_variants(jmdict, word, stats, *, diagnostics):
+    forms = [word, *sorted(stats.lexical_variants - {word})]
+    definitions = []
+    supported_components = set()
+    has_contextual_selection = False
+    selected_entry = None
+    dictionary_ids = set(stats.dictionary_entry_ids or ())
+    for form in forms:
+        components = stats.variant_component_counts.get(form, {})
+        if hasattr(jmdict, "lookup_word"):
+            dictionary_ids.update(
+                str(entry["ent_seq"]) for entry in jmdict.lookup_word(form)
+                if entry.get("ent_seq") is not None
+            )
+        selection = (jmdict.select_contextual_entry(form, components)
+                     if hasattr(jmdict, "select_contextual_entry") else None)
+        if selection:
+            has_contextual_selection = True
+            supported_components.update(selection[1])
+        else:
+            supported_components.update(components)
+        entry = (jmdict.select_definition_entry(form, components)
+                 if diagnostics and hasattr(jmdict, "select_definition_entry") else None)
+        if selected_entry is None and isinstance(entry, dict):
+            selected_entry = entry
+        definition = jmdict.get_most_common_definition(form, component_counts=components)
+        if definition:
+            definitions.append(definition)
+
+    stats.dictionary_entry_ids = dictionary_ids
+    stats.definition_components = supported_components if has_contextual_selection else None
+    return _combine_dictionary_definitions(definitions), selected_entry
+
+
+def _combine_dictionary_definitions(definitions):
+    glosses = []
+    seen = set()
+    for definition in definitions:
+        for line in definition.split("<br>"):
+            line = re.sub(r"^\d+\.\s*", "", line.strip())
+            if line and line not in seen:
+                seen.add(line)
+                glosses.append(line)
+    if len(glosses) < 2:
+        return glosses[0] if glosses else None
+    return "<br>".join(f"{index}. {gloss}" for index, gloss in enumerate(glosses, 1))
 
 
 def dump_invalid_words(word_data: dict):

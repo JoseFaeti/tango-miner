@@ -45,6 +45,7 @@ from src.steps.debug.DumpSentences.index import DumpSentences
 from src.steps.ExtractSentencesStep.index import ExtractSentencesStep
 from src.steps.FilterFrequencyStep.index import FilterFrequencyStep
 from src.steps.GatherInputFilesStep.index import GatherInputFilesStep
+from src.steps.LexicalDeduplicationStep.index import LexicalDeduplicationStep
 from src.steps.MergeTokensStep.index import MergeTokensStep
 from src.steps.NormalizeSentences.index import NormalizeSentences
 from src.steps.OccurrenceDiagnosticsStep.index import OccurrenceDiagnosticsStep
@@ -202,6 +203,7 @@ def process_script(argv=None):
             BuildWordStatsStep(merge_potential_forms=config.merge.merge_potential_forms,
                                dictionary_path=config.dictionary.jmdict_path),
             AddExpressionCandidatesStep(expression_step),
+            LexicalDeduplicationStep(),
             FilterFrequencyStep(min_frequency, keep_percent=config.filter.keep_percent,
                                 min_frequency_per_source=config.filter.min_frequency_per_source),
             AddDefinitionsStep(debug=debug, dictionary_path=config.dictionary.jmdict_path, diagnostics=args.occurrence_diagnostics),

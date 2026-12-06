@@ -8,6 +8,7 @@ from pathlib import Path
 
 from src.grammar_rules.alignment import aligned_tokens
 from src.PipelineStep import PipelineStep
+from src.steps.LexicalDeduplicationStep.index import LEXICAL_SOURCE_FORMS
 from src.steps.ProcessingStep.index import ProcessingStep
 from src.steps.TokenizeStep.index import is_useless
 from src.TokenProvenance import token_components
@@ -353,6 +354,8 @@ class AddExpressionCandidatesStep(PipelineStep):
                                       len(positions), 0, 0.0, entry['reading'], '', set(), [],
                                       word, ('exp',), invalid=False,
                                       expression_definition=entry['meaning'], expression_review=True)
+                    if word in LEXICAL_SOURCE_FORMS:
+                        stats.source_indexes = dict(self.expression_step.positions.get(word, {}))
                     words[word] = stats
                 else:
                     stats.expression_definition = entry['meaning']
@@ -362,12 +365,20 @@ class AddExpressionCandidatesStep(PipelineStep):
                     if word in initial_words and sentence.origin not in sources and position is not None:
                         stats.index = (stats.index * stats.index_count + position) / (stats.index_count + 1)
                         stats.index_count += 1
+                        if word in LEXICAL_SOURCE_FORMS:
+                            if stats.source_indexes is None:
+                                stats.source_indexes = {}
+                            stats.source_indexes[sentence.origin] = position
                         sources.add(sentence.origin)
                 stats.frequency += 1
                 stats.component_counts[match.components] = stats.component_counts.get(match.components, 0) + 1
                 if sentence.tag:
                     stats.tags.add(sentence.tag)
                 surface = sentence.text[match.start:match.end]
+                if word in LEXICAL_SOURCE_FORMS:
+                    if stats.surface_forms is None:
+                        stats.surface_forms = set()
+                    stats.surface_forms.add(surface)
                 span = (match.start, match.end)
                 sentence.lemma_surfaces[word] = surface
                 sentence.lemma_spans[word] = span
