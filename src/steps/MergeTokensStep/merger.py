@@ -476,7 +476,8 @@ def _merge_mattou_suru(parts, jmdict):
 def _merge_me_wo_tsuburu(parts, jmdict):
     """Recover the expression when its final verb is inflected."""
     noun, particle, verb = parts
-    if not (noun['surface'] == noun['lemma'] == '目'
+    if not (noun['surface'] in ('目', 'め') and noun['lemma'] in ('目', 'め')
+            and noun['pos'][0] == '名詞'
             and particle['surface'] == 'を' and particle['pos'][0] == '助詞'
             and verb['lemma'] in ('つぶる', '瞑る') and verb['pos'][0] == '動詞'):
         return None

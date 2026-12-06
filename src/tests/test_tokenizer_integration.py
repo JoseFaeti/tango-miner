@@ -693,18 +693,21 @@ class TokenizerIntegrationTests(unittest.TestCase):
         self.assertNotIn('風邪を引く', [t['lemma'] for t in combine_tokens_jmdict(tokens, self.jmdict)])
 
     def test_me_wo_tsuburu_inflections_preserve_source_evidence(self):
-        for sentence in [
-            '私は、家を守るため帝国の横暴に目をつぶってきた。',
-            'テム：ぼくは目をつぶってグラスを一気にのみほした！',
-            'ここから先は目をつぶってるので手を引いて連れてってほしいでがす。',
+        for sentence, surface in [
+            ('私は、家を守るため帝国の横暴に目をつぶってきた。', '目をつぶっ'),
+            ('テム：ぼくは目をつぶってグラスを一気にのみほした！', '目をつぶっ'),
+            ('ここから先は目をつぶってるので手を引いて連れてってほしいでがす。',
+             '目をつぶっ'),
+            ('めをつぶってみますか？', 'めをつぶっ'),
         ]:
             with self.subTest(sentence=sentence):
                 merged = combine_tokens_jmdict(tokenize_sentence(sentence), self.jmdict)
                 expression = next(t for t in merged if t['lemma'] == '目をつぶる')
-                self.assertEqual(expression['surface'], '目をつぶっ')
-                self.assertEqual(''.join(c.surface for c in expression['components']), '目をつぶっ')
+                self.assertEqual(expression['surface'], surface)
+                self.assertEqual(''.join(c.surface for c in expression['components']), surface)
 
-        for sentence in ['目がつぶれた。', '目を大きく開いた。', '目を、つぶった。']:
+        for sentence in ['目がつぶれた。', '目を大きく開いた。', '目を、つぶった。',
+                         '芽をつぶった。']:
             with self.subTest(sentence=sentence):
                 merged = combine_tokens_jmdict(tokenize_sentence(sentence), self.jmdict)
                 self.assertNotIn('目をつぶる', [t['lemma'] for t in merged])
