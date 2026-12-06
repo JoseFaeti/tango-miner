@@ -86,6 +86,19 @@ Dictionary-backed adjectival nouns such as いわくありげ can also be recove
 when the analyzer splits the noun from あり and げ.
 The kana adjectival noun むこうみず is recovered from two noun tokens before な,
 with both analyzer tokens retained as evidence.
+Exact kana-only noun spans can replace embedded short noun fragments when the
+source components have lexical POS and a noun-only JMdict candidate contains a
+fragment whose standalone kana lookup is unsupported. Particles, auxiliaries,
+and other grammatical boundaries prevent reconstruction. Longer supported
+spans take precedence over overlapping dictionary matches, with source
+components retained as evidence. A short noun between an auxiliary and suffix
+is not collected independently. Definition fallback prefers a sole noun-only
+candidate only when the complete kana span consists of independent lexical
+tokens (nouns, shape nouns, or adverbs); prefixes and nominal suffixes do not
+resolve homophones and retain ordinary dictionary ranking. This selects 雪原 for
+せつげん and 左舷 for さげん while preserving priority choices for suffix-based
+homophones such as きんだん and しんじゅう. Other homophones with independent
+lexical components may still require semantic context beyond token POS.
 For example, past-tense occurrences of できる can be assigned to that verb,
 while the separate できた candidate can retain a supported prenominal or
 interjection meaning. Ambiguous occurrences can still inflate its frequency.

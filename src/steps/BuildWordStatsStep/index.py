@@ -12,6 +12,31 @@ from src.WordStats import WordStats
 PROGRESS_INTERVAL = 200
 
 
+def _is_short_kana_noun_inside_auxiliary_suffix(tokens, position, sentence, span):
+    """Reject a short noun-shaped kana fragment inside an auxiliary+suffix run."""
+    token = tokens[position]
+    surface = token.get("surface", "")
+    pos = token.get("pos", ())
+    if (not pos or pos[0] != "名詞"
+            or surface != (token.get("base_form") or token.get("lemma"))
+            or not 1 <= len(surface) <= 2
+            or not all("ぁ" <= char <= "ん" or "ァ" <= char <= "ン" or char == "ー"
+                       for char in surface)
+            or position == 0 or position + 1 >= len(tokens)
+            or span[0] < 0):
+        return False
+
+    previous, following = tokens[position - 1], tokens[position + 1]
+    previous_pos = previous.get("pos", ())
+    following_pos = following.get("pos", ())
+    return (
+        previous_pos and previous_pos[0] == "助動詞"
+        and following_pos and following_pos[0] == "接尾辞"
+        and sentence[:span[0]].endswith(previous.get("surface", ""))
+        and sentence[span[1]:].startswith(following.get("surface", ""))
+    )
+
+
 class PotentialFormResolver:
     """Resolve analyzer-supported potentials only when no independent entry exists."""
 
@@ -141,7 +166,8 @@ def build_word_stats(
             if useful is None:
                 useful = not is_useless(token)
                 usefulness_cache[key] = useful
-            if not useful:
+            if (not useful or _is_short_kana_noun_inside_auxiliary_suffix(
+                    tokenized_sentence.tokens, token_position, tokenized_sentence.text, span)):
                 continue
             if potential_resolver:
                 resolved = potential_resolver.resolve(token, lemma)

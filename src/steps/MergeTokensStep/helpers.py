@@ -1,5 +1,16 @@
 """Dictionary eligibility and token utilities for lexical merging."""
 
+from src.JMDict import has_only_noun_senses, should_skip_short_kana_noun
+
+MERGE_BOUNDARY_RULES = {
+    "desu_kitto_boundary",
+    "kara_sa_boundary",
+    "mi_kawashi_no_boundary",
+    "aitsume_boundary",
+}
+
+LEXICAL_NOUN_COMPONENT_POS = {"名詞", "形状詞", "副詞"}
+
 USEFUL_KANA_ONLY_POS = [
     "expression",
     "adverb (fukushi)",
@@ -59,6 +70,61 @@ def _is_split_kana_noun(tokens: list[dict], definitions: list) -> bool:
         for sense in _get_field(definition, "senses", [])
         for part in _get_field(sense, "pos", [])
     )
+
+
+def _complete_kana_noun_entry_with_short_fragment(
+    tokens: list[dict], definitions: list, jmdict,
+) -> dict | None:
+    """Find a noun-only entry for an exact, morphologically lexical kana span."""
+    if len(tokens) < 2 or not definitions:
+        return None
+    surface = "".join(token["surface"] for token in tokens)
+    if (not all("ぁ" <= char <= "ん" or "ァ" <= char <= "ン" or char == "ー"
+                for char in surface)
+            or any(token["surface"] != token["lemma"] or token.get("grammar_reserved")
+                   or token.get("analysis_rule") in MERGE_BOUNDARY_RULES
+                   for token in tokens)):
+        return None
+
+    for position, token in enumerate(tokens):
+        pos = token.get("pos", ())
+        if not pos or not (
+            pos[0] in LEXICAL_NOUN_COMPONENT_POS
+            or (position == 0 and pos[0] == "接頭辞")
+            or (position == len(tokens) - 1 and tuple(pos[:2]) == ("接尾辞", "名詞的"))
+        ):
+            return None
+
+    noun_entries = [entry for entry in definitions if has_only_noun_senses(entry)]
+    if not noun_entries:
+        return None
+
+    for token in tokens:
+        fragment = token["surface"]
+        if token["pos"][0] != "名詞" or len(fragment) > 2:
+            continue
+        if any(should_skip_short_kana_noun(fragment, entry)
+               for entry in jmdict.lookup_word(fragment)):
+            return noun_entries[0]
+    return None
+
+
+def _overlaps_complete_kana_noun(
+    tokens: list[dict], start: int, end: int, max_end: int, jmdict,
+) -> bool:
+    """Keep a shorter dictionary phrase from swallowing a longer noun span."""
+    for compound_start in range(start + 1, end):
+        for compound_end in range(end + 1, max_end + 1):
+            parts = tokens[compound_start:compound_end]
+            if any(token.get("grammar_reserved")
+                   or token.get("analysis_rule") in MERGE_BOUNDARY_RULES
+                   for token in parts):
+                break
+            surface = "".join(token["surface"] for token in parts)
+            if _complete_kana_noun_entry_with_short_fragment(
+                    parts, jmdict.lookup_word(surface), jmdict):
+                return True
+    return False
 
 def _is_contracted_kana_verb(tokens: list[dict], entry) -> bool:
     """Keep an attested abbreviated verb split into a verb and auxiliary."""

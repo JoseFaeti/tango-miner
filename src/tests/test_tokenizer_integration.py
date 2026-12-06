@@ -360,6 +360,7 @@ class TokenizerIntegrationTests(unittest.TestCase):
                 self.assertNotIn('めい', [t['lemma'] for t in merged])
         merged = combine_tokens_jmdict(tokenize_sentence('めいが遊びに来た。'), self.jmdict)
         self.assertIn('めい', [t['lemma'] for t in merged])
+        self.assertNotIn('めいが', [t['lemma'] for t in merged])
 
     def test_seki_split_nouns_and_ambiguous_controls(self):
         cases = [
@@ -1018,6 +1019,91 @@ class TokenizerIntegrationTests(unittest.TestCase):
         self.assertEqual(merged_tokens[0]["lemma"], "おまもり")
         self.assertEqual(merged_tokens[0]["reading"], "おまもり")
 
+    def test_prefers_complete_kana_nouns_over_embedded_short_nouns(self):
+        cases = (
+            ("このせつげんのさきに、ひょうへきのめいきゅうがあるんでちか。",
+             {"せつげん", "めいきゅう"},
+             {"このせつ", "げん", "めい", "きゅう"}),
+            ("今、さげんがいいですよ。", {"さげん"}, {"げん", "げんが"}),
+        )
+        for sentence, expected, fragments in cases:
+            with self.subTest(sentence=sentence):
+                merged = combine_tokens_jmdict(tokenize_sentence(sentence), self.jmdict)
+                lemmas = [token["lemma"] for token in merged]
+                self.assertTrue(expected.issubset(lemmas))
+                self.assertTrue(fragments.isdisjoint(lemmas))
+
+                words, _ = build_word_stats([
+                    TokenizedSentence(sentence, "fixture", Path("fixture.txt"), merged),
+                ])
+                self.assertTrue(expected.issubset(words))
+                self.assertTrue(fragments.isdisjoint(words))
+
+        saigen, _ = build_word_stats([
+            TokenizedSentence(
+                "今、さげんがいいですよ。", "fixture", Path("fixture.txt"),
+                combine_tokens_jmdict(tokenize_sentence("今、さげんがいいですよ。"), self.jmdict),
+            ),
+        ])
+        definition = self.jmdict.get_most_common_definition(
+            "さげん", component_counts=saigen["さげん"].component_counts,
+        )
+        self.assertIn("port (left side of vessel)", definition)
+
+        setugen = combine_tokens_jmdict(
+            tokenize_sentence("このせつげんのさきにある。"), self.jmdict,
+        )
+        setugen_words, _ = build_word_stats([
+            TokenizedSentence(
+                "このせつげんのさきにある。", "fixture", Path("fixture.txt"), setugen,
+            ),
+        ])
+        snowfield_definition = self.jmdict.get_most_common_definition(
+            "せつげん", component_counts=setugen_words["せつげん"].component_counts,
+        )
+        self.assertIn("snow field", snowfield_definition.lower())
+
+        for word, expected_definition in (
+            ("きんだん", "prohibition"),
+            ("しんじゅう", "double suicide"),
+        ):
+            with self.subTest(word=word):
+                merged = combine_tokens_jmdict(tokenize_sentence(word), self.jmdict)
+                words, _ = build_word_stats([
+                    TokenizedSentence(word, "fixture", Path("fixture.txt"), merged),
+                ])
+                self.assertIn(word, words)
+                definition = self.jmdict.get_most_common_definition(
+                    word, component_counts=words[word].component_counts,
+                )
+                self.assertIn(expected_definition, definition.lower())
+
+    def test_short_kana_noun_is_not_extracted_from_dialectal_auxiliary_suffix_run(self):
+        sentence = "だげんどもな、勉強を神様頼りにしてたら出来るものも出来なくなるっぺ。"
+        merged = combine_tokens_jmdict(tokenize_sentence(sentence), self.jmdict)
+        words, _ = build_word_stats([
+            TokenizedSentence(sentence, "fixture", Path("fixture.txt"), merged),
+        ])
+
+        self.assertNotIn("げん", words)
+        self.assertIn("勉強", words)
+
+    def test_short_kana_and_kanji_words_remain_when_supported_standalone(self):
+        kana_sentence = "げんを信じる。"
+        kana_merged = combine_tokens_jmdict(tokenize_sentence(kana_sentence), self.jmdict)
+        kana_words, _ = build_word_stats([
+            TokenizedSentence(kana_sentence, "fixture", Path("fixture.txt"), kana_merged),
+        ])
+        self.assertIn("げん", kana_words)
+
+        kanji_sentence = "彼の言を信じる。"
+        kanji_merged = combine_tokens_jmdict(tokenize_sentence(kanji_sentence), self.jmdict)
+        kanji_words, _ = build_word_stats([
+            TokenizedSentence(kanji_sentence, "fixture", Path("fixture.txt"), kanji_merged),
+        ])
+        self.assertIn("言", kanji_words)
+        self.assertNotIn("げん", kanji_words)
+
     def test_merges_a_mixed_script_compound_without_touching_grammar(self):
         raw_tokens = tokenize_sentence("機械じかけの扉。")
         merged_tokens = combine_tokens_jmdict(raw_tokens, self.jmdict)
@@ -1051,7 +1137,7 @@ class TokenizerIntegrationTests(unittest.TestCase):
             ("私のことを助けが必要なおばあちゃんと思ったかい？", "ばあちゃん", "ばあ"),
             ("言っには、おにい様あだけでなくみなさんの命もかかっていますの！", "みなさん", "みな"),
             ("なんだかあのおっさんにいいように使われてるでがすなあ。", "おっさん", "おっ"),
-            ("悪いやつらには、ないしょだよおじいちゃんは、お城の東にある、神殿にいるのさ。", "じいちゃん", "じい"),
+            ("悪いやつらには、ないしょだよおじいちゃんは、お城の東にある、神殿にいるのさ。", "おじいちゃん", "じい"),
             ("じょっじょうちゃん…ぼうは、ぼうはいかん！", "じょうちゃん", "じょう"),
             ("しかし…じょうちゃんはめつきが悪いぞそんなんじゃ男にもてんぞNAME:03", "じょうちゃん", "じょう"),
         ]

@@ -14,11 +14,14 @@ from .grammar_guards import (
     _is_prenominal_entry_in_past_predicate,
 )
 from .helpers import (
+    MERGE_BOUNDARY_RULES,
+    _complete_kana_noun_entry_with_short_fragment,
     _has_useful_kana_only_sense,
     _is_contracted_kana_verb,
     _is_noun_arige,
     _is_prefixed_kana_noun,
     _is_split_kana_noun,
+    _overlaps_complete_kana_noun,
     has_kanji,
     is_dictionary_expression,
 )
@@ -143,7 +146,8 @@ def _merge_verb_compound(parts, jmdict):
     }
 
 
-def _merge_candidate(token_list, i, j, combined_text, offsets, jmdict, rejected):
+def _merge_candidate(token_list, i, j, combined_text, offsets, jmdict, rejected,
+                     max_end=None):
     """Return a dictionary merge for a candidate span, if eligible."""
     n = len(token_list)
     combined_surface = combined_text[offsets[i]:offsets[j]]
@@ -170,12 +174,20 @@ def _merge_candidate(token_list, i, j, combined_text, offsets, jmdict, rejected)
             rejected.append({"surface": token_string, "start_token": i, "end_token": j,
                              "components": [t["surface"] for t in token_list[i:j]], "reason": reason})
 
+    max_end = max_end if max_end is not None else len(token_list)
+    if _overlaps_complete_kana_noun(token_list, i, j, max_end, jmdict):
+        reject("overlapped_by_complete_kana_noun")
+        return None
+
+    complete_kana_noun_entry = _complete_kana_noun_entry_with_short_fragment(
+        token_list[i:j], definitions, jmdict)
     match_word = None
     if (
         not has_kanji(token_string)
         and not _has_useful_kana_only_sense(definitions)
         and not _is_prefixed_kana_noun(token_list[i:j], definitions)
         and not _is_split_kana_noun(token_list[i:j], definitions)
+        and complete_kana_noun_entry is None
         and not _is_noun_arige(token_list[i:j], definitions)
         and not (token_string == 'むこうみず'
                  and [t['surface'] for t in token_list[i:j]] == ['むこう', 'みず']
@@ -193,7 +205,7 @@ def _merge_candidate(token_list, i, j, combined_text, offsets, jmdict, rejected)
             reject("kana_entry_not_eligible_for_merge")
             return None
     if match_word is None:
-        match_word = jmdict.get_best_entry(token_string)
+        match_word = complete_kana_noun_entry or jmdict.get_best_entry(token_string)
     if not match_word:
         reject("no_best_entry")
         return None
@@ -688,7 +700,7 @@ def combine_tokens_jmdict(
         token = token_list[index]
         if token.get('grammar_reserved'):
             reserved_boundary = merge_boundary = index
-        elif token.get('analysis_rule') in ('desu_kitto_boundary', 'kara_sa_boundary', 'mi_kawashi_no_boundary', 'aitsume_boundary'):
+        elif token.get('analysis_rule') in MERGE_BOUNDARY_RULES:
             merge_boundary = index
         next_reserved[index] = reserved_boundary
         next_merge_boundary[index] = merge_boundary
@@ -746,7 +758,10 @@ def combine_tokens_jmdict(
             continue
         match_found = False
         for j in range(min(n, i + max_lookahead, next_merge_boundary[i]), i + 1, -1):
-            candidate = _merge_candidate(token_list, i, j, combined_text, offsets, jmdict, rejected)
+            candidate = _merge_candidate(
+                token_list, i, j, combined_text, offsets, jmdict, rejected,
+                max_end=min(n, i + max_lookahead, next_merge_boundary[i]),
+            )
             if candidate is None:
                 continue
             merged_tokens.append(candidate)

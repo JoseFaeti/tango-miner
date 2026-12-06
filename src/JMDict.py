@@ -36,6 +36,24 @@ def is_noun_sense(sense: dict) -> bool:
     )
 
 
+def has_only_noun_senses(entry: dict) -> bool:
+    """Return whether every glossed sense in an entry is noun-only."""
+    inherited_pos = []
+    has_gloss = False
+    for sense in entry.get("senses", []):
+        if sense.get("pos"):
+            inherited_pos = sense["pos"]
+        if not sense.get("gloss"):
+            continue
+        if not inherited_pos or any(
+            not pos.lower().startswith("noun") or " or " in pos.lower()
+            for pos in inherited_pos
+        ):
+            return False
+        has_gloss = True
+    return has_gloss
+
+
 def should_skip_short_kana_noun(word: str, entry: dict) -> bool:
     """
     Skip 1-2 character kana-only words when every sense is a noun.
@@ -392,6 +410,25 @@ class JMDict:
         entries = self.lookup_word(word)
         if not entries:
             return None
+
+        if KANA_RE.fullmatch(word) and component_counts:
+            component_groups = [components for components, count in component_counts.items()
+                                if count > 0]
+            # Affixes can produce complete-looking homophones without identifying a sense.
+            lexical_pos = {"名詞", "形状詞", "副詞"}
+            if component_groups and all(
+                len(components) > 1
+                and all(
+                    component.pos and component.pos[0] in lexical_pos
+                    for component in components
+                )
+                for components in component_groups
+            ):
+                noun_only_entries = [candidate for candidate in entries
+                                     if has_only_noun_senses(candidate)]
+                if len(noun_only_entries) == 1:
+                    return noun_only_entries[0]
+
         categories = {"動詞": "verb", "形容詞": "adjective", "副詞": "adverb",
                       "名詞": "noun", "助動詞": "auxiliary", "連体詞": "pre-noun adjectival",
                       "接続詞": "conjunction", "感動詞": "interjection", "助詞": "particle"}

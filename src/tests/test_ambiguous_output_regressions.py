@@ -115,6 +115,16 @@ class AmbiguousOutputRegressionTests(unittest.TestCase):
             with self.subTest(word=word):
                 bad, _ = tokenize([fragment])
                 good, _ = tokenize([legitimate])
+                if word == 'ものの':
+                    # The complete noun うっかりもの ends before the genitive の;
+                    # do not manufacture a conjunction from its final two kana.
+                    self.assertIn('うっかりもの', bad)
+                    self.assertNotIn(word, bad)
+                    self.assertIn(word, good)
+                    self.assertIsNone(self.jmdict.select_contextual_entry(
+                        word, good[word].component_counts,
+                    ))
+                    continue
                 self.assertIn(word, bad)
                 self.assertIsNone(self.jmdict.select_contextual_entry(word, bad[word].component_counts))
                 # With the system dictionary, たら in the positive example
