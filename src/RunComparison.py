@@ -3,6 +3,7 @@
 import csv
 import html
 import json
+import os
 import re
 from itertools import zip_longest
 from pathlib import Path
@@ -14,6 +15,18 @@ ARCHIVE = re.compile(r"^(\d{4}-\d{2}-\d{2}_\d{4})_[^/]+?(?:_(\d+))?$")
 
 class ScoredExampleError(ValueError):
     """An archive uses the obsolete scored-example format."""
+
+
+def archive_runs(root=None):
+    """Find completed runs for an inspection command's automatic selection."""
+    root = Path(root if root is not None else os.environ.get('TANGO_MINER_RUNS_DIR') or 'runs')
+    guidance = 'Use --runs-dir or set TANGO_MINER_RUNS_DIR to an archive root.'
+    if not root.is_dir():
+        raise ValueError(f'Archive directory is unavailable: {root}. {guidance}')
+    runs = completed_runs(root)
+    if not runs:
+        raise ValueError(f'No completed runs in {root}. {guidance}')
+    return runs
 
 
 def load_json(path):

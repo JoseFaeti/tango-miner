@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 
-from src.RunComparison import build_change_report, completed_runs, load_json, load_run
+from src.RunComparison import archive_runs, build_change_report, completed_runs, load_json, load_run
 
 
 def _optional(path):
@@ -106,7 +106,7 @@ def main(argv=None):
     for name in ('summary', 'warnings', 'diff', 'anki', 'performance'):
         p = subs.add_parser(name)
         p.add_argument('--run', type=Path, help='run directory; defaults to latest completed run')
-        p.add_argument('--runs-dir', type=Path, default=Path('runs'), help='archive root for automatic selection')
+        p.add_argument('--runs-dir', type=Path, help='archive root for automatic selection')
         p.add_argument('--json', action='store_true', help='emit JSON')
         if name in ('warnings', 'performance', 'diff'):
             p.add_argument('--baseline', type=Path, help='baseline run directory; defaults to the recorded or preceding run')
@@ -124,9 +124,7 @@ def main(argv=None):
     if getattr(args, 'threshold', 0) < 0:
         parser.error('--threshold must be non-negative')
     try:
-        runs = completed_runs(args.runs_dir) if args.run is None else []
-        if args.run is None and not runs:
-            raise ValueError(f'No completed runs in {args.runs_dir}')
+        runs = archive_runs(args.runs_dir) if args.run is None else []
         run = (args.run or runs[-1]).resolve()
         result = query(args.command, run, getattr(args, 'baseline', None), getattr(args, 'regressions', False), getattr(args, 'threshold', 25.0), getattr(args, 'changes_only', False))
         if args.json:

@@ -6,7 +6,7 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from compare_runs import completed_runs, load_run, plain_examples
+from compare_runs import archive_runs, load_run, plain_examples
 
 
 def clip(value, width):
@@ -34,7 +34,7 @@ def summarize_occurrences(path, words, sample_limit, width):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('run', nargs='?', type=Path, help='run directory; defaults to latest completed')
-    parser.add_argument('--runs-dir', type=Path, default=Path('runs'))
+    parser.add_argument('--runs-dir', type=Path, help='archive root for automatic selection')
     parser.add_argument('--word', action='append', default=[], help='exact candidate; repeat as needed')
     parser.add_argument('--contains', help='substring to find in candidate names')
     parser.add_argument('--status', choices=('all', 'valid', 'review'), default='all', help='review includes invalid')
@@ -50,9 +50,7 @@ def main(argv=None):
         parser.error('--occurrences and --rejected-merges require at least one --word')
     try:
         if args.run is None:
-            runs = completed_runs(args.runs_dir)
-            if not runs:
-                raise ValueError(f'No completed runs in {args.runs_dir}')
+            runs = archive_runs(args.runs_dir)
             args.run = runs[-1]
         run = load_run(args.run)
         rows = run['rows']
