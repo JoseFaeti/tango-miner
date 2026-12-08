@@ -15,7 +15,11 @@ class KarashiteTests(unittest.TestCase):
         except (ImportError, OSError, RuntimeError) as exc:
             self.skipTest(f'Sudachi full dictionary unavailable: {exc}')
         cases = {
-            '名前からして怪しい。': True, '彼の態度からして違う。': True,
+            '雰囲気からして道具屋ではない。': True,
+            '身なりからしてただ者ではない。': True,
+            '名前からして怪しい。': True,
+            '彼は挨拶からしてなっていない。': True,
+            '彼の態度からして違う。': True,
             '私からして分からない。': True, '朝から仕事をしている。': False,
             '食べてからしている。': False, '名前から して怪しい。': False,
             '名前からした判断だ。': False,
@@ -23,7 +27,10 @@ class KarashiteTests(unittest.TestCase):
             '彼が来たことからして意外だ。': True,
             '先生からして規則を守らない。': True,
             'うんほいきた、剣をちょっとばかしあずからしてもらうよっ！': False,
+            '剣をちょっとばかしあずからしてもらうよ。': False,
             '剣を預からしてもらう。': False,
+            '荷物を預からしてもらう。': False,
+            '少し休ましてもらう。': False,
             '剣をあずからせてもらう。': False,
             'あずからして怪しい。': True,
         }
@@ -37,7 +44,9 @@ class KarashiteTests(unittest.TestCase):
                                  ['からして'] if expected else [])
 
     def test_complete_verb_token_is_not_a_particle_boundary(self):
-        for surface, lemma in [('預からし', '預からす'), ('あずからし', 'あずからす')]:
+        for surface, lemma in [('預からし', '預からす'),
+                               ('あずからし', 'あずからす'),
+                               ('休まし', '休ます')]:
             with self.subTest(surface=surface):
                 text = '剣を' + surface + 'てもらう。'
                 source = sentence(text, [

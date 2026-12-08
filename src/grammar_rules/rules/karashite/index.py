@@ -8,11 +8,12 @@ KARASHITE_EXPRESSION = '〜からして'
 def match_karashite(tokens):
     for index, (noun, kara, shi, te) in enumerate(
             zip(tokens, tokens[1:], tokens[2:], tokens[3:])):
-        # Sudachi misreads あずからしてもらう as a name plus particles.
+        # A proper-name reading before benefactive てもらう is a verbal
+        # continuation, not the grammar point からして.
         following = tokens[index + 4:index + 5]
-        if (noun['surface'] == 'あず' and following
+        if (noun['pos'][:2] == ['名詞', '固有名詞'] and following
                 and following[0]['lemma'] == 'もらう'
-                and following[0]['pos'][:1] == ['動詞']
+                and following[0]['pos'][:2] == ['動詞', '非自立可能']
                 and adjacent(te, following[0])):
             continue
         if (noun['pos'][:1] in (['名詞'], ['代名詞'])

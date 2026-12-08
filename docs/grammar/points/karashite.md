@@ -13,15 +13,19 @@ Judging from; even.
 - Matches a noun or pronoun followed by adjacent Sudachi split-mode C 格助詞
   から, する stem し and 接続助詞 て. The card spans からして and retains
   the preceding noun or pronoun as lexical evidence.
-- Rejects complete verb tokens such as 預からし rather than matching an
-  internal substring. Sudachi splits the reported あずからしてもらう into
-  the apparent name あず plus から・し・て・もらう; a narrow guard rejects
-  this sequence when もらう is an adjacent verb. Other analyzer errors remain
-  possible; this does not exclude proper nouns generally or repair lexical tokens.
-- Regressions retain judgment, emphatic 先生からして, and nominalized
-  彼が来たことからして, alongside the reported source and kanji controls.
-- Focused tests cover judgment and emphasis, spacing, unrelated forms, card
-  identity and token reservation. Dictionary expression precedence may suppress
-  the card. The same sequence can express a literal action starting from a
-  place or person; the matcher cannot distinguish that reading. Other
-  tokenizations and corpus-wide precision and recall remain unmeasured.
+- The reported あずからしてもらう is not a substring match: Sudachi labels
+  あず as a person-name noun and splits から・し・て・もらう into separate
+  tokens. When a proper noun is followed directly by non-independent verb
+  もらう after て, the matcher treats てもらう as the benefactive verb
+  continuation and rejects the candidate. This uses POS and continuation
+  evidence rather than a surface-word exclusion. Complete verb tokens such as
+  預からし and 休まし also fail the noun/particle boundary checks.
+- Regressions retain judgment, emphatic 先生からして, the supplied examples,
+  and nominalized 彼が来たことからして. Proper nouns remain eligible when
+  followed by a judgment or emphasis predicate.
+- Focused tests cover judgment and emphasis, colloquial verb forms, spacing,
+  unrelated forms, card identity and token reservation. Dictionary expression
+  precedence may suppress the card. Other structurally similar cases with a
+  literal source reading may remain ambiguous. Other tokenizations and
+  corpus-wide precision and recall remain unmeasured; the full corpus pipeline
+  is run separately.
