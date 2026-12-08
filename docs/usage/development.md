@@ -215,6 +215,17 @@ Query one part of an archive with `python tango_miner.py report summary`,
 `warnings`, `diff --previous`, `anki --changes-only`, or
 `performance --regressions`. Add `--run RUN` to select an archive,
 `--runs-dir DIR` to select an archive root, and `--json` for structured output.
+
+For automatic selection in `report`, `scripts/inspect_run.py`, and
+`scripts/compare_runs.py`, set `TANGO_MINER_RUNS_DIR` to an existing archive
+root accessible from the worktree. For example, use
+`export TANGO_MINER_RUNS_DIR=/path/to/runs` in a POSIX shell or
+`$env:TANGO_MINER_RUNS_DIR = 'path/to/runs'` in PowerShell. A relative path is
+resolved from the current working directory. `--runs-dir` overrides the
+environment variable; without either, the tools use `runs` in the current
+directory. Explicit run paths take precedence over automatic selection. This
+setting only locates existing archives; it does not add occurrence diagnostics
+or start a pipeline run.
 The diff uses the recorded CSV comparison baseline; performance and warnings
 use the preceding completed run or `--baseline RUN`, with `--threshold PERCENT`
 (default 25). Timings are single-run signals, not sustained regressions; compare
