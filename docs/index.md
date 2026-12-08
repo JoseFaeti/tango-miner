@@ -9,6 +9,7 @@
 
 - [Usage reference](usage-reference.md): running, configuration, development,
   unresolved definitions, and expression matching.
+- [Agent workflow](agent-workflow.md): bounded output, CI monitoring, and measurement.
 - [Agent command reference](../agent_commands/README.md): tools for inspecting
   and evaluating pipeline results.
 - [Grammar documentation](grammar/README.md): coverage and implementation guidance.

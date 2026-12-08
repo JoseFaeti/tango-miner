@@ -39,6 +39,8 @@ tests determine actual behavior when documentation is stale.
   behavior or priorities change.
 - For performance optimization, follow the measurement and follow-up guidance
   in `docs/usage/development.md`.
+- For bounded command output, file transfers, CI monitoring, and measurement,
+  follow [agent workflow guidance](docs/agent-workflow.md).
 - Work pragmatically and conserve time, compute, and context. Reuse existing
   code and scripts where practical; create focused reusable helpers or bounded
   outputs when they reduce repeated work. Prefer targeted archive queries and
