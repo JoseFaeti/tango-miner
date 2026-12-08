@@ -36,6 +36,31 @@ class TokenizerIntegrationTests(unittest.TestCase):
         # These tests deliberately exercise the real Sudachi and JMdict data.
         cls.jmdict = get_jmdict()
 
+    def test_nakushite_verb_is_not_dictionary_expression(self):
+        for text in ('川に落ちたときになくしてしまった。',
+                     'やる気をなくして寝てばかり。',
+                     '大切な帽子をなくしてしまった。',
+                     '財布をなくしては困る。'):
+            with self.subTest(text=text):
+                raw = tokenize_sentence(text)
+                verb = next(t for t in raw if t['lemma'] == 'なくす')
+                self.assertEqual(verb['pos'][0], '動詞')
+                self.assertTrue(verb['pos'][5].startswith('連用形'))
+                merged = combine_tokens_jmdict(raw, self.jmdict)
+                words, _ = build_word_stats([TokenizedSentence(text, 'fixture', Path('fixture.txt'), merged)])
+                self.assertIn('なくす', words)
+                self.assertNotIn('なくして', words)
+                self.assertNotIn('なくしては', words)
+
+        for lemma in ('なくす', '無くす', '失くす'):
+            with self.subTest(lemma=lemma):
+                raw = tokenize_sentence('財布をなくしては困る。')
+                next(t for t in raw if t['lemma'] == 'なくす')['lemma'] = lemma
+                merged = combine_tokens_jmdict(raw, self.jmdict)
+                self.assertIn(lemma, [t['lemma'] for t in merged])
+                self.assertNotIn('なくして', [t['lemma'] for t in merged])
+                self.assertNotIn('なくしては', [t['lemma'] for t in merged])
+
     def test_inflected_verb_surface_does_not_override_jmdict_homograph(self):
         sentences = (
             'ああ、またおまえと肩を並べて戦うことになりそうだな。',

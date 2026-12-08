@@ -17,6 +17,7 @@ class NakushitehaTests(unittest.TestCase):
             self.skipTest(f'Sudachi full dictionary unavailable: {exc}')
         cases = {
             '彼の協力なくしては成功しない。': True,
+            '彼の協力なくしては実現できない。': True,
             '努力なくしては実現できない。': True,
             '努力なくして成功はない。': False,
             '財布をなくしては困る。': False,
