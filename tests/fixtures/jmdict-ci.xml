@@ -3720,6 +3720,26 @@
     </sense>
   </entry>
   <entry>
+    <ent_seq>1227340</ent_seq>
+    <k_ele>
+      <keb>久しい</keb>
+      <ke_pri>ichi1</ke_pri>
+      <ke_pri>news2</ke_pri>
+      <ke_pri>nf32</ke_pri>
+    </k_ele>
+    <r_ele>
+      <reb>ひさしい</reb>
+      <re_pri>ichi1</re_pri>
+      <re_pri>news2</re_pri>
+      <re_pri>nf32</re_pri>
+    </r_ele>
+    <sense>
+      <pos>adjective (keiyoushi)</pos>
+      <gloss xml:lang="eng">long (time that has passed)</gloss>
+      <gloss xml:lang="eng">old (story)</gloss>
+    </sense>
+  </entry>
+  <entry>
     <ent_seq>1233580</ent_seq>
     <k_ele>
       <keb>供える</keb>
@@ -4623,6 +4643,27 @@
       <gloss xml:lang="eng">foolhardy</gloss>
       <gloss xml:lang="eng">daredevil</gloss>
       <gloss xml:lang="eng">daring</gloss>
+    </sense>
+  </entry>
+  <entry>
+    <ent_seq>1277490</ent_seq>
+    <k_ele>
+      <keb>好ましい</keb>
+      <ke_pri>ichi1</ke_pri>
+      <ke_pri>news1</ke_pri>
+      <ke_pri>nf11</ke_pri>
+    </k_ele>
+    <r_ele>
+      <reb>このましい</reb>
+      <re_pri>ichi1</re_pri>
+      <re_pri>news1</re_pri>
+      <re_pri>nf11</re_pri>
+    </r_ele>
+    <sense>
+      <pos>adjective (keiyoushi)</pos>
+      <gloss xml:lang="eng">nice</gloss>
+      <gloss xml:lang="eng">likeable</gloss>
+      <gloss xml:lang="eng">desirable</gloss>
     </sense>
   </entry>
   <entry>

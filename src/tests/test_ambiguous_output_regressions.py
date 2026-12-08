@@ -30,6 +30,33 @@ class AmbiguousOutputRegressionTests(unittest.TestCase):
     def setUpClass(cls):
         cls.jmdict = get_jmdict()
 
+    def test_classical_adjectives_do_not_create_shikaru(self):
+        cases = (('くくっ、驕れる者も久しからずってやつだ。', '久しい'),
+                 ('美しからず。', '美し'), ('正しからず。', '正し'),
+                 ('好ましからぬ。', '好ましい'))
+        for text, adjective in cases:
+            with self.subTest(text=text):
+                words, _ = tokenize([text])
+                self.assertNotIn('しかる', words)
+                self.assertNotIn('叱る', words)
+                self.assertIn(adjective, words)
+
+        for text in ('久しからず', '好ましからぬ'):
+            raw = raw_tokens(text)
+            merged = combine_tokens_jmdict(raw, self.jmdict)
+            self.assertEqual(merged[0]['analysis_rule'], 'classical_adjective_boundary')
+            self.assertEqual([c.surface for c in merged[0]['components']],
+                             [raw[0]['surface'], 'しから'])
+            self.assertEqual(merged[1]['surface'], raw[2]['surface'])
+
+        for text, verb in (('帰ってきたら、お母さんにすっごくしかられたよ。', 'しかる'),
+                           ('最近お腹がだらしないって王妃さまにしかられていたもんな！', 'しかる'),
+                           ('先生に叱られた。', '叱る'), ('子供をしかる。', 'しかる'),
+                           ('先生は子供をしからずに諭した。', 'しかる')):
+            with self.subTest(text=text):
+                words, _ = tokenize([text])
+                self.assertIn(verb, words)
+
     def test_mattou_suru_inflections_and_adjective(self):
         for text in ('…しかしI_NAMEはキミたちに託されその役目をまっとうした。',
                      'まっとうしてみせます。', '使命を全うする。'):

@@ -32,6 +32,37 @@ def _tokenize_source_form(text):
     return [sudachi_node_to_dict(node) for node in nodes]
 
 
+def _recover_classical_adjective(tokens, jmdict):
+    result = []
+    i = 0
+    while i < len(tokens):
+        parts = tokens[i:i + 3]
+        if (len(parts) == 3 and not any(t.get('grammar_reserved') for t in parts[:2])
+                and parts[0].get('pos', (None,))[0] in ('形容詞', '動詞')
+                and parts[1].get('surface') == 'しから'
+                and parts[1].get('lemma') == 'しかる'
+                and _pos_is(parts[1], '動詞')
+                and parts[2].get('surface') in ('ず', 'ぬ')
+                and _pos_is(parts[2], '助動詞')):
+            word = parts[0]['surface'] + 'しい'
+            entries = jmdict.lookup_word(word)
+            if any('adjective (keiyoushi)' in sense.get('pos', ())
+                   for entry in entries for sense in entry.get('senses', ())):
+                canonical = _tokenize_source_form(word)
+                if (len(canonical) == 1 and canonical[0]['lemma'] == word
+                        and _pos_is(canonical[0], '形容詞')):
+                    result.append({**canonical[0],
+                                   'surface': parts[0]['surface'] + parts[1]['surface'],
+                                   'pos': ('形容詞', '一般', '*', '*', '文語形容詞-シク', '未然形-補助'),
+                                   'components': tuple(c for t in parts[:2] for c in token_components(t)),
+                                   'analysis_rule': 'classical_adjective_boundary'})
+                    i += 2
+                    continue
+        result.append(tokens[i])
+        i += 1
+    return result
+
+
 def _repair_nasu_contexts(tokens, jmdict):
     """Repair three context-supported analyses of kana forms mistaken for なす."""
     result = []
@@ -920,6 +951,8 @@ def prepare_tokens(token_list, jmdict):
     # The reserved ending remains context for this repair, but is never changed.
     if '気が変' in surfaces:
         token_list = _repair_kigahen_boundaries(token_list, jmdict)
+    if 'しから' in surfaces:
+        token_list = _recover_classical_adjective(token_list, jmdict)
     # Boundary repairs operate on lexical runs, while the merge guards below
     # can still inspect adjacent reserved tokens as context. Refresh the
     # surfaces after a repair so later repairs can see any new tokens.
