@@ -16,6 +16,8 @@ Matches an adjacent noun or pronoun followed by the separate Sudachi tokens
 なく (ない adjective), し (する), て and は. The span is なくしては;
 the noun remains lexical evidence. Tests cover Sudachi forms, lexical and
 boundary controls, reservation, card identity and overlap with 〜なくして.
+The shared matcher excludes the verbal なくす analysis; dictionary merging also
+preserves that verb before connective て.
 
 ## Limitations
 

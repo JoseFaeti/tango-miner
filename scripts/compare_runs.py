@@ -14,6 +14,7 @@ if __package__ in (None, ""):
 from src.ReportCLI import query
 from src.RunComparison import (
     build_change_report,
+    archive_runs,
     completed_runs,
     load_run,
     write_change_report,
@@ -118,7 +119,7 @@ def main(argv=None):
     parser.add_argument("before", nargs="?", type=Path, help="older run directory")
     parser.add_argument("after", nargs="?", type=Path, help="newer run directory")
     parser.add_argument("--baseline", type=Path, help="baseline run directory")
-    parser.add_argument("--runs-dir", type=Path, default=Path("runs"), help="archive root for automatic selection")
+    parser.add_argument("--runs-dir", type=Path, help="archive root for automatic selection")
     parser.add_argument("--word", action="append", default=[], help="inspect a candidate; repeat as needed")
     parser.add_argument("--limit", type=int, default=20, help="maximum entries displayed per summary list")
     parser.add_argument("--compact", action="store_true", help="bounded summary without definitions or examples")
@@ -133,14 +134,12 @@ def main(argv=None):
         parser.error("--limit must be non-negative")
     try:
         if args.baseline:
-            runs = completed_runs(args.runs_dir) if args.before is None else []
-            if args.before is None and not runs:
-                raise ValueError(f"No completed runs in {args.runs_dir}")
+            runs = archive_runs(args.runs_dir) if args.before is None else []
             args.before, args.after = args.baseline, args.before or runs[-1]
         if args.before is None:
-            runs = completed_runs(args.runs_dir)
+            runs = archive_runs(args.runs_dir)
             if len(runs) < 2:
-                raise ValueError(f"Fewer than two completed runs in {args.runs_dir}")
+                raise ValueError(f"Fewer than two completed runs in {runs[0].parent}; provide two run directories or select another archive root with --runs-dir or TANGO_MINER_RUNS_DIR")
             args.before, args.after = runs[-2:]
         before, after = load_run(args.before), load_run(args.after)
         if args.json_output:

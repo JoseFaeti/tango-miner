@@ -1,6 +1,7 @@
 import contextlib
 import io
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -17,6 +18,71 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class RunInspectionTests(unittest.TestCase):
+    def test_archive_discovery_and_explicit_path_precedence(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            configured = root / 'configured'
+            explicit = root / 'explicit'
+            configured.mkdir()
+            explicit.mkdir()
+            make_run(configured, '2026-10-27_1200_abc', [('configured', 1)])
+            make_run(configured, '2026-10-28_1200_abc', [('configured', 2)])
+            run = make_run(explicit, '2026-10-29_1200_abc', [('explicit', 3)])
+            env = {**os.environ, 'TANGO_MINER_RUNS_DIR': str(configured)}
+            commands = [
+                [str(ROOT / 'scripts' / 'inspect_run.py')],
+                [str(ROOT / 'scripts' / 'compare_runs.py'), '--compact'],
+                [str(ROOT / 'tango_miner.py'), 'report', 'summary'],
+            ]
+            for command in commands:
+                with self.subTest(command=command):
+                    result = subprocess.run([sys.executable, '-X', 'utf8', *command], cwd=root, env=env,
+                                            capture_output=True, text=True, encoding='utf8')
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertIn('2026-10-28_1200_abc', result.stdout)
+            for extra in (['--runs-dir', str(explicit)], [str(run)]):
+                result = subprocess.run([sys.executable, '-X', 'utf8', *commands[0], *extra], cwd=root, env=env,
+                                        capture_output=True, text=True, encoding='utf8')
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn('explicit | valid', result.stdout)
+            result = subprocess.run([sys.executable, '-X', 'utf8', *commands[2], '--run', str(run)], cwd=root, env=env,
+                                    capture_output=True, text=True, encoding='utf8')
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn(run.name, result.stdout)
+            result = subprocess.run([sys.executable, '-X', 'utf8', *commands[1], str(run), str(run)], cwd=root, env=env,
+                                    capture_output=True, text=True, encoding='utf8')
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn(str(run), result.stdout)
+
+    def test_default_archive_is_relative_to_current_directory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'runs').mkdir()
+            make_run(root / 'runs', '2026-10-27_1200_abc', [('default', 1)])
+            env = os.environ.copy()
+            env.pop('TANGO_MINER_RUNS_DIR', None)
+            result = subprocess.run([sys.executable, '-X', 'utf8', str(ROOT / 'scripts' / 'inspect_run.py')],
+                                    cwd=root, env=env, capture_output=True, text=True, encoding='utf8')
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn('default | valid', result.stdout)
+
+    def test_missing_and_empty_archive_guidance(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for archive, message in ((root / 'missing', 'Archive directory is unavailable'),
+                                     (root, 'No completed runs')):
+                env = {**os.environ, 'TANGO_MINER_RUNS_DIR': str(archive)}
+                for command in ([str(ROOT / 'scripts' / 'inspect_run.py')],
+                                [str(ROOT / 'scripts' / 'compare_runs.py')],
+                                [str(ROOT / 'tango_miner.py'), 'report', 'summary']):
+                    with self.subTest(archive=archive, command=command):
+                        result = subprocess.run([sys.executable, '-X', 'utf8', *command], cwd=root, env=env,
+                                                capture_output=True, text=True, encoding='utf8')
+                        self.assertEqual(result.returncode, 1)
+                        self.assertIn(message, result.stderr)
+                        self.assertIn('--runs-dir', result.stderr)
+                        self.assertIn('TANGO_MINER_RUNS_DIR', result.stderr)
+
     def test_inspect_latest_limits_output_and_handles_missing_words(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

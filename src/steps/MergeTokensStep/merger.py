@@ -311,6 +311,13 @@ def _merge_candidate(token_list, i, j, combined_text, offsets, jmdict, rejected,
                          and j - i >= 3))):
         reject("inflection_or_motion_boundary")
         return None
+    if (token_string in {'なくして', 'なくしては'} and j - i in (2, 3)
+            and token_list[i]['lemma'] in {'なくす', '無くす', '失くす'}
+            and token_list[i]['pos'][0] == '動詞'
+            and token_list[i + 1]['surface'] == 'て'
+            and tuple(token_list[i + 1]['pos'][:2]) == ('助詞', '接続助詞')):
+        reject('nakusu_verb_connective')
+        return None
     if _is_inflected_verb_homograph(token_list, i, j, definitions, jmdict):
         reject("inflected_verb_homograph")
         return None

@@ -834,8 +834,43 @@ def _recover_flower_offering(tokens, jmdict):
     return result
 
 
+def _recover_particle_initial_object_nouns(tokens, jmdict):
+    """Recover an exact noun where a spurious initial particle splits its object."""
+    result = []
+    i = 0
+    while i < len(tokens):
+        parts = tokens[i:i + 2]
+        following = tokens[i + 2] if i + 2 < len(tokens) else None
+        previous = tokens[i - 1] if i else None
+        before_previous = tokens[i - 2] if i > 1 else None
+        noun_context = (i == 0 or (previous and before_previous
+                        and previous['surface'] == '\u306e'
+                        and previous['pos'][0] == '\u52a9\u8a5e'
+                        and before_previous['pos'][0] == '\u540d\u8a5e'))
+        if (len(parts) == 2 and noun_context and following
+                and following['surface'] == '\u3092' and following['pos'][0] == '\u52a9\u8a5e'
+                and parts[0]['pos'][:2] == ('\u52a9\u8a5e', '\u526f\u52a9\u8a5e')
+                and parts[1]['pos'][:2] == ('\u540d\u8a5e', '\u666e\u901a\u540d\u8a5e')
+                and not any(t.get('grammar_reserved') or t.get('components') for t in parts)
+                and all(t['surface'] and all('\u3041' <= c <= '\u3093' for c in t['surface']) for t in parts)):
+            surface = ''.join(t['surface'] for t in parts)
+            entries = jmdict.lookup_word(surface)
+            tags = [tag.lower() for entry in entries for sense in entry['senses'] for tag in sense['pos']]
+            if tags and all(tag.startswith('noun') for tag in tags):
+                result.append({**parts[1], 'surface': surface, 'lemma': surface,
+                               'base_form': surface, 'reading': surface,
+                               'components': tuple(c for t in parts for c in token_components(t)),
+                               'analysis_rule': 'particle_initial_object_noun'})
+                i += 2
+                continue
+        result.append(tokens[i])
+        i += 1
+    return result
+
+
 def prepare_tokens(token_list, jmdict):
     """Apply boundary and analysis repairs while preserving reserved tokens."""
+    token_list = _recover_particle_initial_object_nouns(token_list, jmdict)
     token_list = _repair_nasu_contexts(token_list, jmdict)
     surfaces = {token['surface'] for token in token_list}
     if 'あい' in surfaces and 'つめ' in surfaces:

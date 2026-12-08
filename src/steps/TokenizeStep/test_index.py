@@ -89,6 +89,25 @@ class TokenizeStepTests(unittest.TestCase):
         self.assertIn("帰る", result.data)
         self.assertEqual(len(result.sentences), 1)
 
+    def test_recovers_particle_initial_object_noun_without_losing_waterfall(self):
+        texts = [
+            "\u304b\u305f\u304d\u3092\u3068\u3063\u305f\u3053\u3068\u3092\u30ac\u30f3\u30db\u30fc\u306b\u6559\u3048\u3066\u3084\u3089\u3093\u3068\u306a\u3002",
+            "\u304b\u306a\u3057\u3044\u3051\u3069\u3001\u30d2\u30fc\u30b9\u306e\u304b\u305f\u304d\u3092\u3046\u3061\u306b\u3044\u304f\u3067\u3061\uff01",
+            "\u3053\u3093\u3069\u306f\u3001\u305f\u304d\u306e\u3069\u3046\u304f\u3064\u306b\u3044\u305f\u3082\u3093\u3059\u305f\u30fc\u3067\u3061\uff01",
+        ]
+        words, sentences = tokenize(texts)
+        self.assertEqual(words["\u304b\u305f\u304d"].frequency, 2)
+        self.assertEqual(words["\u305f\u304d"].frequency, 1)
+        self.assertNotIn("\u305f\u304d", sentences[0].lemma_surfaces)
+        self.assertNotIn("\u305f\u304d", sentences[1].lemma_surfaces)
+        self.assertIn("\u305f\u304d", sentences[2].lemma_surfaces)
+        self.assertEqual([c.surface for c in sentences[0].lemma_components["\u304b\u305f\u304d"]], ["\u304b", "\u305f\u304d"])
+
+    def test_particle_initial_recovery_preserves_noun_after_particle(self):
+        words, sentences = tokenize(["\u3042\u306e\u5c71\u304b\u3089\u305f\u304d\u3092\u898b\u305f\u3002"])
+        self.assertIn("\u305f\u304d", words)
+        self.assertIn("\u305f\u304d", sentences[0].lemma_surfaces)
+
     def test_keeps_kana_only_candidates_from_suspended_examples(self):
         """Ambiguous kana remains available for recall-first mining."""
         words, _ = tokenize([
