@@ -146,6 +146,16 @@ a different edition. Users may choose another edition; evaluate resulting
 test failures and behavioral differences before updating this baseline.
 Run archives record the actual dictionary hash.
 
+GitHub Actions runs the full suite with `tests/fixtures/jmdict-ci.xml`, a compact
+subset of the tested snapshot containing entries exercised by the suite. This
+makes CI reproducible without downloading the full dictionary; it does not
+replace full-dictionary integration checks. If a new test requires entries,
+run `python scripts/update_ci_jmdict.py PATH_TO_JMDICT FORM [FORM ...]` with
+the tested snapshot, then run the full suite against both dictionaries. The
+fixture is an extract of JMdict, copyright James William Breen and the
+Electronic Dictionary Research and Development Group, distributed under the
+[CC BY-SA 4.0 licence](https://www.edrdg.org/edrdg/licence.html).
+
 ## Performance optimization
 
 After each optimization, analyze the remaining bottlenecks and propose the

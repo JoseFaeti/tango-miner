@@ -24,15 +24,8 @@ jobs:
           cache: pip
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
-      - name: Download JMdict
-        run: |
-          curl --fail --location --retry 3 https://ftp.edrdg.org/pub/Nihongo/JMdict_e.gz --output "$RUNNER_TEMP/JMdict_e.gz"
-          gzip -dc "$RUNNER_TEMP/JMdict_e.gz" > "$HOME/JMdict_e.xml"
-      - name: Report dictionary baseline
-        run: |
-          if ! python scripts/check_jmdict.py; then
-            echo '::warning::JMdict differs from the tested baseline; test results may change with the dictionary.'
-          fi
+      - name: Use the CI dictionary fixture
+        run: cp tests/fixtures/jmdict-ci.xml "$HOME/JMdict_e.xml"
       - name: Run tests
         run: python scripts/run_tests.py
 
