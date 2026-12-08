@@ -437,4 +437,3 @@ Use `python scripts/report_performance.py RUN_DIR [RUN_DIR ...]` to combine
 named timings with stage and cache records. Compare runs only after checking
 inputs, configuration, revision, dependencies, cache state and measurement
 settings. Timer overhead has not yet been quantified.
-
