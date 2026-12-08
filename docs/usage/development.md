@@ -4,6 +4,7 @@
 
 ## Contents
 
+- [Worker GitHub authentication](worker-github-auth.md)
 - [JMdict test baseline](#jmdict-test-baseline)
 - [Performance optimization](#performance-optimization)
 - [Agent command modules](#agent-command-modules)
