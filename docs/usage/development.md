@@ -90,6 +90,10 @@ Dictionary-backed adjectival nouns such as いわくありげ can also be recove
 when the analyzer splits the noun from あり and げ.
 The kana adjectival noun むこうみず is recovered from two noun tokens before な,
 with both analyzer tokens retained as evidence.
+In direct-object contexts at the start of a sentence or after a noun and genitive
+particle, an exact kana noun can be recovered from a split adverbial particle
+and common noun when every matching JMdict sense is nominal. Original token
+components remain available as evidence; other contexts remain ambiguous.
 Exact kana-only noun spans can replace embedded short noun fragments when the
 source components have lexical POS and a noun-only JMdict candidate contains a
 fragment whose standalone kana lookup is unsupported. Particles, auxiliaries,
