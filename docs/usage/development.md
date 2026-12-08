@@ -33,6 +33,9 @@ The あわせて expression remains available for totals; after a case-marked �
 Source-boundary repairs also distinguish the colloquial ズラかろう and selected
 からさ contexts from analyzer misreadings of からい. Other ambiguous からさ
 occurrences retain the analyzer's adjective analysis for review.
+Classical adjective stems split as しから plus ず or ぬ are recovered when
+the reconstructed adjective has both Sudachi and JMdict support; original
+components remain available as evidence. Other analyses remain unchanged.
 Token repair distinguishes contracted やってける (auxiliary いける) and
 predicate-attached けっども (けれども) from the verb ける (蹴る), retaining
 original components. Verb-supported kicking inflections remain eligible.
