@@ -213,18 +213,48 @@ Dictionary-dependent tests use `[dictionary].jmdict_path` from `config.toml` in
 the current directory. If there is no configuration file, they use the default
 `~/JMdict_e.xml`. Install the Sudachi full dictionary as described in the README.
 
-Run the test suite from the repository root:
+From the repository root, use focused checks during edits by passing a full
+unittest module name such as `src.tests.test_run_report`, or discovery arguments,
+to `python scripts/run_tests.py`. Step tests live alongside their implementations;
+core and script tests live in their respective `tests` folders, grammar tests in
+each rule folder, and cross-component tests and shared helpers in the top-level
+`tests` folder.
+
+For pipeline changes, finish the edits and focused checks first, then run the
+required full suite against that state:
 
 ```sh
 python scripts/run_tests.py
 ```
 
-The runner emits failure details only and returns a nonzero exit status on failure.
-Step tests live alongside their implementations in each step folder; core module and script tests live in `tests` folders alongside those areas; grammar rule tests live in each rule folder; cross-component tests and shared helpers remain in the
-top-level `tests` folder. Pass a full unittest module name such as
-`src.tests.test_run_report`, or discovery arguments, for focused runs. On failure,
-the runner also reports a missing or mismatched JMdict baseline; it does not
-require the baseline for ordinary use or otherwise passing tests.
+The runner is quiet on success and returns a nonzero exit status with failure
+details on failure. Wait for the process to finish and record its exit status;
+silence, a running process, or an interrupted run is not a pass. If later changes
+can affect the results, rerun the affected checks, including the full suite when
+required. Investigate and fix failures rather than accepting them as a baseline.
+
+For a long run, retain the failure output in a temporary log and capture the
+status immediately after the command. For example, in a POSIX shell:
+
+```sh
+python scripts/run_tests.py > "${TMPDIR:-/tmp}/tango-miner-tests.log" 2>&1
+status=$?
+printf 'Test exit status: %s\n' "$status"
+```
+
+In PowerShell, using `cmd` for native output redirection:
+
+```powershell
+cmd /c 'python scripts/run_tests.py > "%TEMP%\tango-miner-tests.log" 2>&1'
+$testExit = $LASTEXITCODE
+Write-Host "Test exit status: $testExit"
+```
+
+Inspect the log if the exit status is nonzero and retain it until failures are
+resolved. If running in the background, track the process or job to completion
+and collect its exit status and log; do not infer success from an empty log.
+On failure, the runner also reports a missing or mismatched JMdict baseline; it
+does not require the baseline for ordinary use or otherwise passing tests.
 
 Query one part of an archive with `python tango_miner.py report summary`,
 `warnings`, `diff --previous`, `anki --changes-only`, or
