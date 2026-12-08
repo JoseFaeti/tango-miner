@@ -6106,6 +6106,47 @@
     </sense>
   </entry>
   <entry>
+    <ent_seq>1354600</ent_seq>
+    <k_ele>
+      <keb>丈</keb>
+      <ke_pri>news1</ke_pri>
+      <ke_pri>nf08</ke_pri>
+    </k_ele>
+    <k_ele>
+      <keb>長</keb>
+      <ke_inf>word containing out-dated kanji or kanji usage</ke_inf>
+    </k_ele>
+    <r_ele>
+      <reb>たけ</reb>
+      <re_pri>news1</re_pri>
+      <re_pri>nf08</re_pri>
+    </r_ele>
+    <r_ele>
+      <reb>たき</reb>
+      <re_inf>out-dated or obsolete kana usage</re_inf>
+    </r_ele>
+    <sense>
+      <pos>noun (common) (futsuumeishi)</pos>
+      <gloss xml:lang="eng">height</gloss>
+      <gloss xml:lang="eng">stature</gloss>
+    </sense>
+    <sense>
+      <pos>noun (common) (futsuumeishi)</pos>
+      <gloss xml:lang="eng">length (esp. of clothing)</gloss>
+    </sense>
+    <sense>
+      <pos>noun (common) (futsuumeishi)</pos>
+      <xref>思いのたけ</xref>
+      <xref>心のたけ</xref>
+      <gloss xml:lang="eng">all (one has)</gloss>
+      <gloss xml:lang="eng">everything</gloss>
+    </sense>
+    <sense>
+      <pos>noun (common) (futsuumeishi)</pos>
+      <gloss xml:lang="eng">magnificence (of a waka poem, etc.)</gloss>
+    </sense>
+  </entry>
+  <entry>
     <ent_seq>1357420</ent_seq>
     <k_ele>
       <keb>織る</keb>
@@ -7374,6 +7415,28 @@
     </sense>
   </entry>
   <entry>
+    <ent_seq>1407530</ent_seq>
+    <k_ele>
+      <keb>多岐</keb>
+      <ke_pri>news1</ke_pri>
+      <ke_pri>nf16</ke_pri>
+    </k_ele>
+    <r_ele>
+      <reb>たき</reb>
+      <re_pri>news1</re_pri>
+      <re_pri>nf16</re_pri>
+    </r_ele>
+    <sense>
+      <pos>nouns which may take the genitive case particle 'no'</pos>
+      <pos>adjectival nouns or quasi-adjectives (keiyodoshi)</pos>
+      <pos>noun (common) (futsuumeishi)</pos>
+      <xref>多岐にわたる</xref>
+      <gloss xml:lang="eng">diverse</gloss>
+      <gloss xml:lang="eng">various</gloss>
+      <gloss xml:lang="eng">wide-ranging</gloss>
+    </sense>
+  </entry>
+  <entry>
     <ent_seq>1407860</ent_seq>
     <k_ele>
       <keb>多数</keb>
@@ -7546,6 +7609,34 @@
       <misc>word usually written using kana alone</misc>
       <gloss xml:lang="eng">hawk</gloss>
       <gloss xml:lang="eng">falcon</gloss>
+    </sense>
+  </entry>
+  <entry>
+    <ent_seq>1415520</ent_seq>
+    <k_ele>
+      <keb>滝</keb>
+      <ke_pri>ichi1</ke_pri>
+      <ke_pri>news1</ke_pri>
+      <ke_pri>nf10</ke_pri>
+    </k_ele>
+    <k_ele>
+      <keb>瀧</keb>
+      <ke_inf>word containing out-dated kanji or kanji usage</ke_inf>
+    </k_ele>
+    <r_ele>
+      <reb>たき</reb>
+      <re_pri>ichi1</re_pri>
+      <re_pri>news1</re_pri>
+      <re_pri>nf10</re_pri>
+    </r_ele>
+    <sense>
+      <pos>noun (common) (futsuumeishi)</pos>
+      <gloss xml:lang="eng">waterfall</gloss>
+    </sense>
+    <sense>
+      <pos>noun (common) (futsuumeishi)</pos>
+      <misc>archaic</misc>
+      <gloss xml:lang="eng">rapids</gloss>
     </sense>
   </entry>
   <entry>
@@ -11214,6 +11305,40 @@
       <gloss xml:lang="eng">regrettably</gloss>
       <gloss xml:lang="eng">to my great regret</gloss>
       <gloss xml:lang="eng">tragically</gloss>
+    </sense>
+  </entry>
+  <entry>
+    <ent_seq>1577915</ent_seq>
+    <k_ele>
+      <keb>敵</keb>
+    </k_ele>
+    <k_ele>
+      <keb>仇</keb>
+    </k_ele>
+    <r_ele>
+      <reb>かたき</reb>
+    </r_ele>
+    <sense>
+      <pos>noun, used as a suffix</pos>
+      <pos>noun (common) (futsuumeishi)</pos>
+      <xref>仇・あだ・1</xref>
+      <xref>敵・てき・1</xref>
+      <s_inf>usu. pronounced がたき when used as a suffix</s_inf>
+      <gloss xml:lang="eng">rival</gloss>
+      <gloss xml:lang="eng">opponent</gloss>
+      <gloss xml:lang="eng">adversary</gloss>
+      <gloss xml:lang="eng">competitor</gloss>
+      <gloss xml:lang="eng">enemy (esp. one with which there is longstanding enmity)</gloss>
+      <gloss xml:lang="eng">foe</gloss>
+    </sense>
+    <sense>
+      <pos>noun (common) (futsuumeishi)</pos>
+      <gloss xml:lang="eng">revenge</gloss>
+    </sense>
+    <sense>
+      <pos>noun (common) (futsuumeishi)</pos>
+      <misc>archaic</misc>
+      <gloss xml:lang="eng">spouse</gloss>
     </sense>
   </entry>
   <entry>
@@ -20901,6 +21026,21 @@
       <pos>expressions (phrases, clauses, etc.)</pos>
       <gloss xml:lang="eng">per capita</gloss>
       <gloss xml:lang="eng">per person</gloss>
+    </sense>
+  </entry>
+  <entry>
+    <ent_seq>2793630</ent_seq>
+    <k_ele>
+      <keb>難き</keb>
+    </k_ele>
+    <r_ele>
+      <reb>かたき</reb>
+    </r_ele>
+    <sense>
+      <pos>noun (common) (futsuumeishi)</pos>
+      <ant>易き</ant>
+      <gloss xml:lang="eng">difficulty</gloss>
+      <gloss xml:lang="eng">trouble</gloss>
     </sense>
   </entry>
   <entry>
