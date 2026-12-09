@@ -13,7 +13,7 @@ class AgentCommandTests(unittest.TestCase):
     def test_all_commands_support_help_and_silent(self):
         commands = sorted(p.stem for p in (ROOT / 'agent_commands').glob('*.py')
                           if p.stem != 'runner')
-        self.assertEqual(len(commands), 14)
+        self.assertEqual(len(commands), 16)
         for command in commands:
             with self.subTest(command=command):
                 base = [sys.executable, '-m', f'tango_miner.{command}']

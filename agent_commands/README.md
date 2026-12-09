@@ -25,6 +25,8 @@ through this interface.
 | `replay_grammar` | Replay a registered grammar rule against a historical aligned-token archive. |
 | `profile_grammar_rules` | Profile grammar rules on a bounded historical aligned-token sample. |
 | `inspect_run` | Inspect a completed run with bounded output. |
+| `compare_archives` | Write a JSON comparison of two completed archives. |
+| `summarize_comparison` | Summarize a JSON comparison for review. |
 | `compare_runs` | Compare archived mining results without rerunning mining or contacting Anki. |
 | `query_jsonl` | Search JSONL diagnostics without loading the whole file into memory. |
 | `inspect_anki_plan` | Summarize changes in an archived Anki preview. |
@@ -38,3 +40,16 @@ through this interface.
 See the [development guide](../docs/usage/development.md) for examples and
 limitations of individual tools. `runner.py` is an internal helper, not an
 exposed command.
+
+To produce a machine-readable comparison and bounded review summary:
+
+```sh
+python -m tango_miner.compare_archives BASELINE CURRENT --output comparison.json
+python -m tango_miner.summarize_comparison comparison.json --threshold 20
+```
+
+The first command requires completed run directories and writes the full
+comparison JSON. The second prints JSON with original counts, per-field counts,
+and deterministic bounded samples. Score-only changes at or below the absolute
+threshold are excluded from samples; the default is 20. Both commands return a
+nonzero status on invalid input.
