@@ -8,6 +8,7 @@ from src.ReviewComparison import summarize_review_comparison
 
 
 def main():
+    sys.stdout.reconfigure(encoding='utf-8')
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('comparison', type=Path)
     parser.add_argument('--threshold', type=float, default=20)
