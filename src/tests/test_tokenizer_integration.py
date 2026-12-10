@@ -1346,6 +1346,47 @@ class TokenizerIntegrationTests(unittest.TestCase):
                 token = next(t for t in merged if t["lemma"] == expected)
                 self.assertEqual("".join(c.surface for c in token["components"]), expected)
 
+    def test_interrogative_itsu_ni_before_naru_forms_is_not_merged_as_ichi_ni(self):
+        cases = (
+            "いつになるのかわからない。",
+            "いつになろうと師匠からは学ぶことがあるよ。",
+            "いつになるかわからない。",
+            "いつになったか分からない。",
+            "いつになれば会えるのだろう。",
+        )
+        for sentence in cases:
+            with self.subTest(sentence=sentence):
+                raw = tokenize_sentence(sentence)
+                start = next(i for i, token in enumerate(raw) if token["surface"] == "いつ")
+                self.assertEqual(raw[start]["pos"][0], "代名詞")
+                self.assertEqual(raw[start + 1]["surface"], "に")
+                self.assertEqual(tuple(raw[start + 1]["pos"][:2]), ("助詞", "格助詞"))
+                self.assertEqual(raw[start + 2]["lemma"], "なる")
+                self.assertEqual(raw[start + 2]["pos"][0], "動詞")
+
+                rejected = []
+                merged = combine_tokens_jmdict(raw, self.jmdict, rejected=rejected)
+                self.assertNotIn("いつに", [token["lemma"] for token in merged])
+                self.assertTrue(any(
+                    event["surface"] == "いつに"
+                    and event["reason"] == "interrogative_ni_before_naru"
+                    for event in rejected
+                ))
+
+    def test_legitimate_ichi_ni_and_other_interrogative_particle_entries_remain(self):
+        sentence = "成功は一に努力にかかっている。"
+        merged = combine_tokens_jmdict(tokenize_sentence(sentence), self.jmdict)
+        ichi_ni = next(token for token in merged if token["surface"] == "一に")
+        self.assertEqual("".join(component.surface for component in ichi_ni["components"]), "一に")
+        words, _ = build_word_stats([
+            TokenizedSentence(sentence, "fixture", Path("fixture.txt"), merged),
+        ])
+        self.assertIn("一に", words)
+
+        sentence = "いつから始まるのか。"
+        merged = combine_tokens_jmdict(tokenize_sentence(sentence), self.jmdict)
+        self.assertIn("いつから", [token["lemma"] for token in merged])
+
     def test_neighboring_grammar_and_standalone_words_remain(self):
         cases = [
             ("そんなことしてみろ。", "こと", "ことし"),

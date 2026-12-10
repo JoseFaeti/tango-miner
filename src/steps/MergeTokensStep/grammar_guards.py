@@ -213,6 +213,23 @@ def _is_particle_boundary_misread(tokens, start, end):
             and start > 0 and tokens[start - 1]['lemma'] == 'た'
             and tokens[start - 1]['pos'][0] == '助動詞')
 
+
+def _is_interrogative_ni_before_naru(tokens, start, end):
+    """Keep interrogative いつ + case に separate before any form of なる."""
+    if end - start != 2 or end >= len(tokens):
+        return False
+    interrogative, particle = tokens[start:end]
+    following = tokens[end]
+    return (
+        interrogative.get('lemma') == 'いつ'
+        and interrogative.get('pos', (None,))[0] == '代名詞'
+        and particle.get('surface') == 'に'
+        and tuple(particle.get('pos', ())[:2]) == ('助詞', '格助詞')
+        and following.get('lemma') == 'なる'
+        and following.get('pos', (None,))[0] == '動詞'
+    )
+
+
 def _is_inflection_misread_as_noun(tokens, start, end, entry):
     """Keep a verb and passive auxiliary when a following inflection confirms it."""
     if end - start != 2 or end >= len(tokens) or not isinstance(entry, dict):

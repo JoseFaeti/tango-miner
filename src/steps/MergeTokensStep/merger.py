@@ -9,6 +9,7 @@ from .grammar_guards import (
     _is_auxiliary_oru_misread,
     _is_inflected_verb_homograph,
     _is_inflection_misread_as_noun,
+    _is_interrogative_ni_before_naru,
     _is_kigakawatta_predicate,
     _is_particle_boundary_misread,
     _is_past_predicate_misread_as_expression,
@@ -213,6 +214,9 @@ def _merge_candidate(token_list, i, j, combined_text, offsets, jmdict, rejected,
         match_word = complete_kana_noun_entry or jmdict.get_best_entry(token_string)
     if not match_word:
         reject("no_best_entry")
+        return None
+    if _is_interrogative_ni_before_naru(token_list, i, j):
+        reject("interrogative_ni_before_naru")
         return None
     if any(not token["surface"] for token in token_list[i:j]):
         visible_tokens = [token for token in token_list[i:j] if token["surface"]]

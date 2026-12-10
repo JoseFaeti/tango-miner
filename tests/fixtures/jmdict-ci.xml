@@ -2027,6 +2027,32 @@
     </sense>
   </entry>
   <entry>
+    <ent_seq>1160930</ent_seq>
+    <k_ele>
+      <keb>一に</keb>
+      <ke_pri>news2</ke_pri>
+      <ke_pri>nf34</ke_pri>
+    </k_ele>
+    <r_ele>
+      <reb>いつに</reb>
+      <re_pri>news2</re_pri>
+      <re_pri>nf34</re_pri>
+    </r_ele>
+    <sense>
+      <pos>adverb (fukushi)</pos>
+      <gloss xml:lang="eng">solely</gloss>
+      <gloss xml:lang="eng">entirely</gloss>
+      <gloss xml:lang="eng">only</gloss>
+      <gloss xml:lang="eng">or</gloss>
+    </sense>
+    <sense>
+      <pos>adverb (fukushi)</pos>
+      <s_inf>usu. as 〜を一にする</s_inf>
+      <gloss xml:lang="eng">sharing</gloss>
+      <gloss xml:lang="eng">together</gloss>
+    </sense>
+  </entry>
+  <entry>
     <ent_seq>1161730</ent_seq>
     <k_ele>
       <keb>一気に</keb>
@@ -2574,6 +2600,22 @@
       <gloss xml:lang="eng">(not) in the least</gloss>
       <gloss xml:lang="eng">(not) especially</gloss>
       <gloss xml:lang="eng">(not) to that extent</gloss>
+    </sense>
+  </entry>
+  <entry>
+    <ent_seq>1188800</ent_seq>
+    <k_ele>
+      <keb>何時から</keb>
+    </k_ele>
+    <r_ele>
+      <reb>いつから</reb>
+    </r_ele>
+    <sense>
+      <pos>expressions (phrases, clauses, etc.)</pos>
+      <misc>word usually written using kana alone</misc>
+      <gloss xml:lang="eng">since when</gloss>
+      <gloss xml:lang="eng">from when</gloss>
+      <gloss xml:lang="eng">how long</gloss>
     </sense>
   </entry>
   <entry>
