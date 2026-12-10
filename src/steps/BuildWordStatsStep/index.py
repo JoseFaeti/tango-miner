@@ -1,6 +1,7 @@
 from dataclasses import replace
 
 from src.Artifact import Artifact
+from src.JMDict import is_noun_sense
 from src.PipelineStep import PipelineStep
 from src.SegmentedSentence import SegmentedSentence
 from src.steps.LexicalDeduplicationStep.index import LEXICAL_SOURCE_FORMS
@@ -11,6 +12,120 @@ from src.TokenProvenance import token_components
 from src.WordStats import WordStats
 
 PROGRESS_INTERVAL = 200
+
+
+def _is_candidate_from_nonstandard_desu_ka_ending(tokens, position, sentence, span):
+    """Reject candidates crossing the token-supported final でちか boundary."""
+    token = tokens[position]
+
+    def is_chika_adverb(candidate):
+        pos = candidate.get("pos", ())
+        return (candidate.get("surface") == candidate.get("lemma") == "ちか"
+                and pos and pos[0] == "副詞")
+
+    if is_chika_adverb(token):
+        chika_position = position
+    elif position + 1 < len(tokens) and is_chika_adverb(tokens[position + 1]):
+        chika_position = position + 1
+    else:
+        return False
+
+    chika = tokens[chika_position]
+
+    def is_ending_or_punctuation(part):
+        pos = part.get("pos") or ()
+        return (bool(pos) and pos[0] in {"補助記号", "記号"}
+                or len(pos) > 1 and pos[0] == "助詞" and pos[1] == "終助詞")
+
+    def is_clause_boundary_punctuation(part):
+        pos = part.get("pos") or ()
+        return (len(pos) > 1 and pos[0] in {"補助記号", "記号"}
+                and pos[1] in {"句点", "読点"})
+
+    if chika_position == 0:
+        return False
+    previous = tokens[chika_position - 1]
+    components = token_components(previous)
+    if (not components or "".join(part.surface for part in components) != previous.get("surface")
+            or components[-1].surface != "で" or not components[-1].pos):
+        return False
+    last_pos = components[-1].pos[0]
+    grammatical_de = last_pos in {"助詞", "助動詞"}
+    isolated_conjunction_de = (
+        chika_position == position
+        and len(components) == 1
+        and previous.get("surface") == "で"
+        and last_pos == "接続詞"
+    )
+    if not (grammatical_de or isolated_conjunction_de):
+        return False
+
+    if span[0] < 0:
+        return False
+    if chika_position == position:
+        if sentence[span[0]:span[1]] != chika["surface"]:
+            return False
+        chika_end = span[1]
+    else:
+        if sentence[span[0]:span[1]] != token.get("surface"):
+            return False
+        suffix = sentence[span[1]:]
+        leading_space = len(suffix) - len(suffix.lstrip())
+        chika_start = span[1] + leading_space
+        if not sentence[chika_start:].startswith(chika["surface"]):
+            return False
+        chika_end = chika_start + len(chika["surface"])
+
+    clause_boundary = False
+    cursor = chika_end
+    for part in tokens[chika_position + 1:]:
+        if not is_ending_or_punctuation(part):
+            return clause_boundary
+        surface = part.get("surface", "")
+        if surface:
+            suffix = sentence[cursor:]
+            leading_space = len(suffix) - len(suffix.lstrip())
+            part_start = cursor + leading_space
+            if not sentence[part_start:].startswith(surface):
+                return False
+            cursor = part_start + len(surface)
+        if is_clause_boundary_punctuation(part):
+            clause_boundary = True
+
+    return True
+
+
+def _is_case_marked_jmdict_noun(token, tokens, position, sentence, span, dictionary, noun_cache):
+    """Allow dictionary-backed common nouns that Sudachi labels as proper nouns in context."""
+    pos = token.get("pos", ())
+    if (not dictionary or len(pos) < 2 or (pos[0], pos[1]) != ("名詞", "固有名詞")
+            or position + 2 >= len(tokens) or span[0] < 0
+            or sentence[span[0]:span[1]] != token.get("surface")):
+        return False
+
+    following = tokens[position + 1]
+    following_pos = following.get("pos", ())
+    following_surface = following.get("surface", "")
+    predicate = tokens[position + 2]
+    predicate_pos = predicate.get("pos", ())
+    predicate_surface = predicate.get("surface", "")
+    if (len(following_pos) < 2 or tuple(following_pos[:2]) != ("助詞", "格助詞")
+            or following_surface != "を" or not predicate_pos or predicate_pos[0] != "動詞"
+            or not predicate_surface
+            or not sentence[span[1]:].lstrip().startswith(following_surface)):
+        return False
+    after_particle = sentence[span[1] + len(following_surface):]
+    if not after_particle.lstrip().startswith(predicate_surface):
+        return False
+
+    lemma = token.get("base_form") or token.get("lemma")
+    if lemma not in noun_cache:
+        noun_cache[lemma] = any(
+            sense.get("gloss") and is_noun_sense(sense)
+            for entry in dictionary.lookup_word(lemma)
+            for sense in entry.get("senses", ())
+        )
+    return noun_cache[lemma]
 
 
 def _is_short_kana_noun_inside_auxiliary_suffix(tokens, position, sentence, span):
@@ -84,16 +199,26 @@ class BuildWordStatsStep(PipelineStep):
         self._processing_step = ProcessingStep.WORD_COLLECTION
 
     def process(self, artifact: Artifact) -> Artifact:
+        needs_dictionary = self.merge_potential_forms or any(
+            tuple(token.get("pos", ())[:2]) == ("名詞", "固有名詞")
+            for sentence in artifact.data
+            for token in sentence.tokens
+        )
+        dictionary = None
+        if needs_dictionary:
+            from src.steps.MergeTokensStep.index import get_jmdict
+            dictionary = get_jmdict(self.dictionary_path)
+
         resolver = None
         if self.merge_potential_forms:
-            from src.steps.MergeTokensStep.index import get_jmdict
             from src.steps.TokenizeStep.index import get_tokenizer
-            resolver = PotentialFormResolver(get_jmdict(self.dictionary_path), get_tokenizer())
+            resolver = PotentialFormResolver(dictionary, get_tokenizer())
         word_data, segmented_sentences = build_word_stats(
             artifact.data,
             potential_resolver=resolver,
             progress_handler=self.progress,
             progress_interval=PROGRESS_INTERVAL,
+            noun_dictionary=dictionary,
         )
         self.done(
             f"{len(word_data)} tokens and {len(segmented_sentences)} sentences collected."
@@ -108,6 +233,7 @@ def build_word_stats(
     segmented_sentences=None,
     progress_interval: int = 200,
     potential_resolver=None,
+    noun_dictionary=None,
 ):
     """Aggregate merged tokens while retaining per-source index positions."""
     word_data = word_data or {}
@@ -117,6 +243,7 @@ def build_word_stats(
     token_index = 0
     reassigned_occurrences = {}
     usefulness_cache = {}
+    dictionary_noun_cache = {}
 
     def update_source_indexes():
         if token_index == 0:
@@ -166,13 +293,20 @@ def build_word_stats(
             if not lemma or not reading or token.get("grammar_reserved"):
                 continue
             # Eligibility depends on these fields, not on source position or surface.
-            key = (lemma, tuple(token["pos"]), token.get("analysis_rule"))
+            allow_dictionary_noun = _is_case_marked_jmdict_noun(
+                token, tokenized_sentence.tokens, token_position,
+                tokenized_sentence.text, span, noun_dictionary, dictionary_noun_cache,
+            )
+            key = (lemma, tuple(token["pos"]), token.get("analysis_rule"), allow_dictionary_noun)
             useful = usefulness_cache.get(key)
             if useful is None:
-                useful = not is_useless(token)
+                useful = not is_useless(token, allow_dictionary_noun=allow_dictionary_noun)
                 usefulness_cache[key] = useful
             if (not useful or _is_short_kana_noun_inside_auxiliary_suffix(
                     tokenized_sentence.tokens, token_position, tokenized_sentence.text, span)):
+                continue
+            if _is_candidate_from_nonstandard_desu_ka_ending(
+                    tokenized_sentence.tokens, token_position, tokenized_sentence.text, span):
                 continue
             if potential_resolver:
                 resolved = potential_resolver.resolve(token, lemma)

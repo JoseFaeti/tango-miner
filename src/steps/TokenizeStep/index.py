@@ -298,7 +298,7 @@ def kata_to_hira(text: str) -> str:
     return "".join(result)
 
 
-def is_useless(token: dict) -> bool:
+def is_useless(token: dict, *, allow_dictionary_noun: bool = False) -> bool:
     if token.get("grammar_reserved"):
         return True
     lemma = token["base_form"] or token["lemma"]
@@ -323,7 +323,10 @@ def is_useless(token: dict) -> bool:
     if pos1 in SKIP_POS1 and not (lemma == 'こら' and pos1 == '感動詞'):
         return True
 
-    if (pos1, pos2) in SKIP_POS1_POS2 and token.get('analysis_rule') != 'rise_name_boundary':
+    dictionary_noun_context = allow_dictionary_noun and (pos1, pos2) == ('名詞', '固有名詞')
+    if ((pos1, pos2) in SKIP_POS1_POS2
+            and token.get('analysis_rule') != 'rise_name_boundary'
+            and not dictionary_noun_context):
         return True
 
     if RE_SMALL_KANA_END.search(lemma):

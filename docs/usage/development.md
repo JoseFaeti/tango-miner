@@ -111,6 +111,19 @@ resolve homophones and retain ordinary dictionary ranking. This selects 雪原 f
 せつげん and 左舷 for さげん while preserving priority choices for suffix-based
 homophones such as きんだん and しんじゅう. Other homophones with independent
 lexical components may still require semantic context beyond token POS.
+For a sentence-final でちか, Sudachi can analyze ちか as an adverb after で,
+although the source uses childlike でち plus interrogative か. The collector
+omits that adverb and adjacent dictionary merges ending in grammatical で when
+only sentence-ending particles and punctuation follow, or when clause-ending
+punctuation precedes later material; it also handles the isolated で token
+Sudachi labels as a conjunction when its source alignment places it directly
+before final ちか. Ordinary ちか, なんで, and んで remain
+eligible in other contexts. A JMdict common noun that Sudachi labels as a
+proper noun can be collected when it is marked by を immediately before a
+verb; standalone proper nouns remain filtered. This retains 地下活動 in
+地下活動を続ける without enabling all proper-noun tokens. The separate いせる
+analysis in いせきっていうんでちか remains unresolved: Sudachi splits いせき as
+いせ + き, which does not match the existing せき boundary repair.
 For example, past-tense occurrences of できる can be assigned to that verb,
 while the separate できた candidate can retain a supported prenominal or
 interjection meaning. Ambiguous occurrences can still inflate its frequency.

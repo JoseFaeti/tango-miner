@@ -1,9 +1,15 @@
 """Small end-to-end expectations for the production tokenizer configuration."""
 
+import csv
+import tempfile
 import unittest
 from pathlib import Path
 
-from src.steps.BuildWordStatsStep.index import build_word_stats
+from src.Artifact import Artifact
+from src.Pipeline import Pipeline
+from src.steps.AttachSentencesStep.index import AttachSentencesStep
+from src.steps.BuildWordStatsStep.index import BuildWordStatsStep, build_word_stats
+from src.steps.FilterFrequencyStep.index import FilterFrequencyStep
 from src.steps.TokenizeStep.index import (
     TOKENIZER_MODE,
     combine_tokens_jmdict,
@@ -11,6 +17,7 @@ from src.steps.TokenizeStep.index import (
     get_tokenizer,
     sudachi_node_to_dict,
 )
+from src.steps.WriteOutputStep.index import WriteOutputStep
 from src.TokenizedSentence import TokenizedSentence
 
 
@@ -1158,6 +1165,115 @@ class TokenizerIntegrationTests(unittest.TestCase):
                     word, component_counts=words[word].component_counts,
                 )
                 self.assertIn(expected_definition, definition.lower())
+
+    def test_suppresses_candidates_crossing_a_nonstandard_desu_ka_ending(self):
+        cases = (
+            ("だめでちか？", {"ちか"}),
+            ("なんでちか？", {"ちか", "なんで"}),
+            ("どうするんでちか？", {"ちか", "んで"}),
+            ("ほんとうでちか？", {"ちか"}),
+            ("さきにすすまなきゃだめでちか？", {"ちか"}),
+            ("ここはあすとりあでちか？", {"ちか"}),
+            ("だいじょうぶなんでちかね…？", {"ちか", "なんで"}),
+            ("でも、いったいどういうしくみでくるくるしてるんでちかねぇ？", {"ちか", "んで"}),
+            ("へんなたてものでち…いせきっていうんでちか？", {"ちか", "んで"}),
+            ("またもしせめてきたら、どうするんでちか？", {"ちか", "んで"}),
+            ("ぼーきゃくのしまでちか…、ずいぶんちっこいしまでちね？", {"ちか"}),
+            ("なんでちか、このでっかいモグラしゃんは！", {"ちか", "なんで"}),
+        )
+        for sentence, excluded in cases:
+            with self.subTest(sentence=sentence):
+                raw = tokenize_sentence(sentence)
+                chika = next(token for token in raw if token["surface"] == "ちか")
+                self.assertEqual(chika["pos"][0], "副詞")
+
+                merged = combine_tokens_jmdict(raw, self.jmdict)
+                for lemma in excluded - {"ちか"}:
+                    self.assertIn(lemma, [token["lemma"] for token in merged])
+                words, _ = build_word_stats([
+                    TokenizedSentence(sentence, "fixture", Path("fixture.txt"), merged),
+                ])
+                self.assertTrue(excluded.isdisjoint(words))
+
+    def test_nonstandard_ending_filter_keeps_ordinary_chika_and_de_merges(self):
+        for sentence, expected in (
+            ("ちかにあるどうくつ", "ちか"),
+            ("ちかへおりる", "ちか"),
+            ("地下に隠された宝物", "地下"),
+        ):
+            with self.subTest(sentence=sentence):
+                merged = combine_tokens_jmdict(tokenize_sentence(sentence), self.jmdict)
+                words, _ = build_word_stats([
+                    TokenizedSentence(sentence, "fixture", Path("fixture.txt"), merged),
+                ])
+                self.assertIn(expected, words)
+
+        for sentence, expected in (
+            ("なんであたしなんかに親切にしてくれるの？", "なんで"),
+            ("あとでネジしめとくんで、気にしないでください！", "んで"),
+        ):
+            with self.subTest(sentence=sentence):
+                merged = combine_tokens_jmdict(tokenize_sentence(sentence), self.jmdict)
+                words, _ = build_word_stats([
+                    TokenizedSentence(sentence, "fixture", Path("fixture.txt"), merged),
+                ])
+                self.assertIn(expected, words)
+
+    def test_exported_candidates_keep_dictionary_noun_and_exclude_false_ending_examples(self):
+        texts = (
+            "ここはあすとりあでちか？",
+            "だいじょうぶなんでちかね…？",
+            "でも、いったいどういうしくみでくるくるしてるんでちかねぇ？",
+            "ぼーきゃくのしまでちか…、ずいぶんちっこいしまでちね？",
+            "なんでちか、このでっかいモグラしゃんは！",
+            "ちかにあるどうくつ",
+            "ちかへおりる",
+            "地下に隠された宝物",
+            "地下活動を続ける",
+            "東京へ行く",
+        )
+        source = Path("fixture.txt")
+        tokenized = [
+            TokenizedSentence(text, "fixture", source,
+                              combine_tokens_jmdict(tokenize_sentence(text), self.jmdict))
+            for text in texts
+        ]
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            output_path = Path(temporary_directory) / "candidates.csv"
+            artifact = Pipeline([
+                BuildWordStatsStep(dictionary_path=self.jmdict.xml_path),
+                FilterFrequencyStep(
+                    min_frequency=1, keep_percent=100, min_frequency_per_source=1.0,
+                ),
+                AttachSentencesStep(),
+                WriteOutputStep(output_path),
+            ]).run(Artifact(tokenized))
+            with output_path.open(encoding="utf-8", newline="") as stream:
+                rows = list(csv.reader(stream))
+
+        self.assertIn("ちか", artifact.data)
+        self.assertIn("地下活動", artifact.data)
+        self.assertNotIn("東京", artifact.data)
+        self.assertEqual(
+            {sentence.text for sentence in artifact.data["ちか"].sentences},
+            {"ちかにあるどうくつ", "ちかへおりる"},
+        )
+        self.assertEqual(
+            [sentence.text for sentence in artifact.data["地下活動"].sentences],
+            ["地下活動を続ける"],
+        )
+
+        exported = {row[1]: row for row in rows}
+        self.assertIn("地下活動", exported)
+        self.assertIn("<span class='highlight'>地下活動</span>を続ける", exported["地下活動"][8])
+        self.assertIn("ちか", exported)
+        self.assertIn("<span class='highlight'>ちか</span>にあるどうくつ", exported["ちか"][8])
+        self.assertIn("<span class='highlight'>ちか</span>へおりる", exported["ちか"][8])
+        self.assertNotIn("ここはあすとりあでちか？", exported["ちか"][8])
+        self.assertNotIn("だいじょうぶなんでちかね", exported["ちか"][8])
+        self.assertNotIn("どういうしくみでくるくるしてるんでちかねぇ", exported["ちか"][8])
+        self.assertNotIn("ぼーきゃくのしまでちか", exported["ちか"][8])
+        self.assertNotIn("なんでちか、このでっかいモグラしゃんは", exported["ちか"][8])
 
     def test_short_kana_noun_is_not_extracted_from_dialectal_auxiliary_suffix_run(self):
         sentence = "だげんどもな、勉強を神様頼りにしてたら出来るものも出来なくなるっぺ。"

@@ -33,6 +33,12 @@ class TokenizeHelperTests(unittest.TestCase):
         self.assertFalse(is_useless(token("おもいで")))
         self.assertFalse(is_useless(token("言葉")))
 
+    def test_dictionary_common_noun_context_can_override_proper_noun_pos_filter(self):
+        candidate = token("地下活動", pos=("名詞", "固有名詞", "一般", "*"))
+
+        self.assertTrue(is_useless(candidate))
+        self.assertFalse(is_useless(candidate, allow_dictionary_noun=True))
+
     def test_japanese_script_helpers_distinguish_supported_characters(self):
         self.assertTrue(contains_japanese_script("美鶴"))
         self.assertFalse(contains_japanese_script("F4 AD 01"))
