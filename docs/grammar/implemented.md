@@ -7,6 +7,7 @@
 - [x] [〜なしで済む](points/nashidesumu.md)
 - [x] [〜ないで済む](points/naidesumu-32d3efc4.md)
 - [x] [〜ないですむ (alias)](points/naidesumu.md)
+- [x] [ただでは済まない](points/tadadehasumanai.md)
 
 - [x] [〜をものともせずに](points/omonotomosezuni.md)
 - [x] [〜を振り切って](points/ofurikitsute.md)

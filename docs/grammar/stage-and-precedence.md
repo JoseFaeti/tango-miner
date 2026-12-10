@@ -70,6 +70,11 @@ useful lexical analysis when the rule is wrong; unmatched uses remain eligible.
 
 Dictionary expressions can also take precedence when their span partially overlaps a grammar span, as with ではなさそう + だ, 命に代えて + も, and てから + からというもの. This preserves lexical components but suppresses the overlapping grammar occurrence; the effect on other expressions remains unmeasured.
 
+The fixed ただでは済まない idiom is an exception: when JMdict matches only
+the shorter, ambiguous ただでは prefix, the complete idiom takes precedence
+and reserves its matched tokens. Literal uses that do not continue with a
+supported 済む form retain the dictionary candidate.
+
 For negative copulas, a partial ところでは dictionary match does not suppress
 ではない or ではありません. Other dictionary expression precedence remains
 in effect; the preceding ところ remains available to lexical processing.

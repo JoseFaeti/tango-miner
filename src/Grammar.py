@@ -150,12 +150,17 @@ class GrammarStep(PipelineStep):
                 # A dictionary expression may end inside the grammar span.
                 # ところでは is only a partial expression when the following
                 # negative completes a copula; retain the nominal predicate.
-                if any((a <= start and end <= b and (a < start or end < b)
+                # The fixed idiom owns its complete span when JMdict only
+                # matched the ambiguous ただでは prefix.
+                if any(not (rule.id == 'tadadehasumanai' and a == start and b < end
+                            and sentence.text[a:b] == 'ただでは'
+                            and sentence.text[start:end].startswith('ただでは'))
+                       and ((a <= start and end <= b and (a < start or end < b)
                         and a not in copular_starts)
                        # An expression may also begin inside the grammar span,
                        # as in てから overlapping からというもの.
                        or (is_expression and start < a < end < b)
-                       or (is_expression and a < start < b < end)
+                       or (is_expression and a < start < b < end))
                        for a, b, is_expression in expression_spans
                        if not (rule.id == 'dokorodehanai'
                                and sentence.text[a:b] == 'それどころ'

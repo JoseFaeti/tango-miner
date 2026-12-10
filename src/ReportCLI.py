@@ -5,7 +5,13 @@ import json
 import sys
 from pathlib import Path
 
-from src.RunComparison import archive_runs, build_change_report, completed_runs, load_json, load_run
+from src.RunComparison import (
+    archive_runs,
+    build_change_report,
+    completed_runs,
+    load_json,
+    load_run,
+)
 
 
 def _optional(path):

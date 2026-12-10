@@ -13,12 +13,14 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.ReportCLI import query
 from src.RunComparison import (
-    build_change_report,
     archive_runs,
+    build_change_report,
     completed_runs,
     load_run,
     write_change_report,
 )
+
+__all__ = ['completed_runs']
 
 
 def describe(candidate):

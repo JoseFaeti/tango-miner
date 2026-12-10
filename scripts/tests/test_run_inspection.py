@@ -37,20 +37,20 @@ class RunInspectionTests(unittest.TestCase):
             for command in commands:
                 with self.subTest(command=command):
                     result = subprocess.run([sys.executable, '-X', 'utf8', *command], cwd=root, env=env,
-                                            capture_output=True, text=True, encoding='utf8')
+                                            capture_output=True, text=True, encoding='utf8', check=False)
                     self.assertEqual(result.returncode, 0, result.stderr)
                     self.assertIn('2026-10-28_1200_abc', result.stdout)
             for extra in (['--runs-dir', str(explicit)], [str(run)]):
                 result = subprocess.run([sys.executable, '-X', 'utf8', *commands[0], *extra], cwd=root, env=env,
-                                        capture_output=True, text=True, encoding='utf8')
+                                        capture_output=True, text=True, encoding='utf8', check=False)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertIn('explicit | valid', result.stdout)
             result = subprocess.run([sys.executable, '-X', 'utf8', *commands[2], '--run', str(run)], cwd=root, env=env,
-                                    capture_output=True, text=True, encoding='utf8')
+                                    capture_output=True, text=True, encoding='utf8', check=False)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertIn(run.name, result.stdout)
             result = subprocess.run([sys.executable, '-X', 'utf8', *commands[1], str(run), str(run)], cwd=root, env=env,
-                                    capture_output=True, text=True, encoding='utf8')
+                                    capture_output=True, text=True, encoding='utf8', check=False)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertIn(str(run), result.stdout)
 
@@ -62,7 +62,7 @@ class RunInspectionTests(unittest.TestCase):
             env = os.environ.copy()
             env.pop('TANGO_MINER_RUNS_DIR', None)
             result = subprocess.run([sys.executable, '-X', 'utf8', str(ROOT / 'scripts' / 'inspect_run.py')],
-                                    cwd=root, env=env, capture_output=True, text=True, encoding='utf8')
+                                    cwd=root, env=env, capture_output=True, text=True, encoding='utf8', check=False)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertIn('default | valid', result.stdout)
 
@@ -77,7 +77,7 @@ class RunInspectionTests(unittest.TestCase):
                                 [str(ROOT / 'tango_miner.py'), 'report', 'summary']):
                     with self.subTest(archive=archive, command=command):
                         result = subprocess.run([sys.executable, '-X', 'utf8', *command], cwd=root, env=env,
-                                                capture_output=True, text=True, encoding='utf8')
+                                                capture_output=True, text=True, encoding='utf8', check=False)
                         self.assertEqual(result.returncode, 1)
                         self.assertIn(message, result.stderr)
                         self.assertIn('--runs-dir', result.stderr)

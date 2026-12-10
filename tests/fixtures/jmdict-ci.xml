@@ -16587,6 +16587,32 @@
     </sense>
   </entry>
   <entry>
+    <ent_seq>2097310</ent_seq>
+    <r_ele>
+      <reb>ただでは</reb>
+    </r_ele>
+    <r_ele>
+      <reb>タダでは</reb>
+    </r_ele>
+    <sense>
+      <pos>expressions (phrases, clauses, etc.)</pos>
+      <misc>abbreviation</misc>
+      <s_inf>abbr. of ～すまない or ～おかない</s_inf>
+      <gloss xml:lang="eng">having serious consequences</gloss>
+      <gloss xml:lang="eng">costing dearly</gloss>
+      <gloss xml:lang="eng">cannot get away with it</gloss>
+      <gloss xml:lang="eng">will not go unpunished</gloss>
+    </sense>
+    <sense>
+      <pos>expressions (phrases, clauses, etc.)</pos>
+      <s_inf>usu. followed by a negative verb</s_inf>
+      <gloss xml:lang="eng">for free</gloss>
+      <gloss xml:lang="eng">for nothing</gloss>
+      <gloss xml:lang="eng">easily</gloss>
+      <gloss xml:lang="eng">without charge</gloss>
+    </sense>
+  </entry>
+  <entry>
     <ent_seq>2098160</ent_seq>
     <k_ele>
       <keb>無くては</keb>
