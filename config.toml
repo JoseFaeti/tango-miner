@@ -36,6 +36,9 @@ dictionary = "full"
 # JMdict XML used for both compound merging and definitions. ~ means home;
 # relative paths are resolved from the current working directory.
 jmdict_path = "~/JMdict_e.xml"
+# Full source-token windows for matching written counterparts of ambiguous kana.
+context_tokens_before = 4
+context_tokens_after = 3
 
 [merge]
 # Maximum number of adjacent raw tokens considered for a dictionary compound.

@@ -146,3 +146,34 @@ Anki unchanged. Absent notes are retained by default and listed in the plan as `
 Set `[anki] prune = true` to include absent notes in the deletion plan; approving
 such a plan can remove notes when the corpus is partial.
 
+Dictionary meanings share a note when they share the exact Anki Expression.
+Different written Expressions keep separate notes even when they share a reading.
+Meaning groups list their spellings and are ordered by verified occurrences.
+Example highlights identify their meaning group in the Anki Sentence field.
+Unresolved occurrences still count toward total vocabulary frequency.
+
+When a kana occurrence has multiple compatible entries, the resolver may use a
+verified written counterpart in the same source file. Set
+`[dictionary] context_tokens_before` and `context_tokens_after` to configure the
+required matching token windows. The defaults are four tokens before and three
+after. A match needs a content token on each side and agreement among written
+counterparts. Tokenizer-inferred kanji alone cannot verify a spelling.
+
+An ambiguous candidate with confirmed meanings can create a note containing
+those meanings and their verified examples. A candidate with zero confirmed
+meanings goes to review. Its existing note, if any, is retained. For an existing
+note with partial resolution, the export can add confirmed meanings while
+retaining previous meanings and examples. A proposed removal or replacement
+appears in `anki-plan.json` with the old and proposed fields and coverage. It can
+apply through the normal confirmation flow when every occurrence meets the
+evidence requirements, no conflicts remain, and the previous meaning lacks
+support in the current input.
+
+The run report summarizes unresolved occurrences, attempts and confirmations
+by strategy, and potentially destructive Anki updates. With occurrence
+diagnostics enabled, `candidate-diagnostics.jsonl` records
+confirmed, unconfirmed, and excluded entries, per-strategy attempts and
+confirmations, and example associations. Coverage describes the share of counted
+occurrences that the rules resolved. The verified counts can favor forms that
+are easier to disambiguate.
+

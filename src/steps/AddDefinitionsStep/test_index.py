@@ -77,7 +77,7 @@ class AddDefinitionsStepTests(unittest.TestCase):
         self.assertTrue(stats.coverage_review)
         self.assertTrue(stats.jmdict_definition)
 
-    def test_ambiguous_dictionary_match_is_not_sent_to_review(self):
+    def test_ambiguous_dictionary_match_without_verified_occurrences_is_sent_to_review(self):
         from src.JMDict import JMDict
         from src.TokenProvenance import TokenComponent
         xml = """<JMdict>
@@ -92,9 +92,10 @@ class AddDefinitionsStepTests(unittest.TestCase):
             stats.component_counts = {token: 2}
             with patch('src.steps.AddDefinitionsStep.index.get_jmdict', return_value=JMDict(path)):
                 Pipeline([AddDefinitionsStep()]).run(Artifact({'そば': stats}))
-            self.assertEqual(stats.definition, 'nearby')
-            self.assertFalse(stats.needs_review)
+            self.assertEqual(stats.definition, '')
+            self.assertTrue(stats.needs_review)
             self.assertIsNone(stats.definition_components)
+            self.assertEqual(stats.dictionary_resolution.unresolved, stats.frequency)
 
     def test_archived_expression_with_jmdict_definition_is_kept_despite_coverage(self):
         stats = make_stats(lemma='それもそうだ')

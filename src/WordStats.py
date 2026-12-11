@@ -3,6 +3,7 @@ import re
 from dataclasses import dataclass, field
 from html import escape
 
+from src.MeaningGroups import CardResolution
 from src.TokenProvenance import TokenComponent
 
 
@@ -13,11 +14,24 @@ class Sentence:
     origin: str
     surface_form: str
     span: tuple[int, int] | None = None
+    meaning_spans: tuple[tuple[int, tuple[int, int]], ...] = ()
 
     def __str__(self) -> str:
         return f'{self.text}'#' [{self.tag}][{self.origin}][{self.surface_form}]'
 
-    def to_html(self) -> str:
+    def to_html(self, *, include_meanings=False) -> str:
+        if include_meanings and self.meaning_spans:
+            chunks = []
+            end = 0
+            for number, (start, stop) in sorted(self.meaning_spans, key=lambda match: match[1]):
+                if end <= start < stop <= len(self.text):
+                    chunks.append(escape(self.text[end:start]))
+                    chunks.append(f"<span class='highlight' title='Meaning {number}'>"
+                                  f"{escape(self.text[start:stop])}</span>"
+                                  f"<sup class='meaning-reference'>{number}</sup>")
+                    end = stop
+            chunks.append(escape(self.text[end:]))
+            return f"{''.join(chunks)}<br><span class='tag sentence-tag'>{escape(self.tag)}</span>"
         if self.span is not None:
             start, end = self.span
             if 0 <= start <= end <= len(self.text) and self.text[start:end] == self.surface_form:
@@ -66,3 +80,4 @@ class WordStats:
     variant_component_counts: dict | None = None
     variant_pos: dict | None = None
     dictionary_entry_ids: set[str] | None = None
+    dictionary_resolution: CardResolution | None = None

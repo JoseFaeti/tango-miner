@@ -1,15 +1,23 @@
 import re
+from contextlib import nullcontext
 from pathlib import Path
 
 from src.Artifact import Artifact
 from src.CachePaths import CACHE_DIR
 from src.PipelineStep import PipelineStep
+from src.ResolveDictionaryOccurrences import resolve_cards
+from src.RunConfig import DictionaryConfig
 from src.steps.MergeTokensStep.index import get_jmdict
 from src.steps.ProcessingStep.index import ProcessingStep
 
+DEFAULT_DICTIONARY = DictionaryConfig()
+
 
 class AddDefinitionsStep(PipelineStep):
-    def __init__(self, on_definition_processed=None, debug=False, dictionary_path: str | Path | None = None, diagnostics=False):
+    def __init__(self, on_definition_processed=None, debug=False, dictionary_path: str | Path | None = None, diagnostics=False, context_tokens_before=DEFAULT_DICTIONARY.context_tokens_before,
+                 context_tokens_after=DEFAULT_DICTIONARY.context_tokens_after):
+        self.context_tokens_before = context_tokens_before
+        self.context_tokens_after = context_tokens_after
         self.diagnostics = diagnostics
         self._processing_step = ProcessingStep.DEFINITIONS
         self.on_definition_processed = on_definition_processed
@@ -18,7 +26,12 @@ class AddDefinitionsStep(PipelineStep):
 
 
     def process(self, artifact: Artifact, debug=False) -> Artifact:
-        data, total_valid, total_invalid = add_and_filter_for_definitions(artifact.data, self.progress, self.on_definition_processed, dictionary_path=self.dictionary_path, diagnostics=self.diagnostics)
+        data, total_valid, total_invalid = add_and_filter_for_definitions(
+            artifact.data, self.progress, self.on_definition_processed, dictionary_path=self.dictionary_path,
+            diagnostics=self.diagnostics, sentences=artifact.sentences, tokenized=artifact.tokenized_sentences,
+            context_tokens_before=self.context_tokens_before, context_tokens_after=self.context_tokens_after,
+            profile=self.performance_phase,
+        )
 
         self.done(f'{total_valid} definitions found; {total_invalid} have no definition.')
 
@@ -28,7 +41,12 @@ class AddDefinitionsStep(PipelineStep):
         return Artifact(data, sentences=artifact.sentences)
 
 
-def add_and_filter_for_definitions(input: dict, progress_handler, on_definition_processed, dictionary_path: str | Path | None = None, diagnostics=False):
+def add_and_filter_for_definitions(
+    input: dict, progress_handler, on_definition_processed, dictionary_path: str | Path | None = None,
+    diagnostics=False, *, sentences=(), tokenized=None,
+    context_tokens_before=DEFAULT_DICTIONARY.context_tokens_before,
+    context_tokens_after=DEFAULT_DICTIONARY.context_tokens_after, profile=None,
+):
     total = len(input)
     kept = {}
     total_valid = 0
@@ -38,12 +56,29 @@ def add_and_filter_for_definitions(input: dict, progress_handler, on_definition_
     
     jmdict = get_jmdict(dictionary_path)
 
-    # print(f'total words to process: {total}')
-    # print(f'total words to look up: {len(words_to_lookup)}')
-    # print(f'total cached words: {len(cached_results)}')
+    with profile('occurrence_resolution') if profile else nullcontext():
+        resolutions = resolve_cards(jmdict, input, sentences, tokenized, context_tokens_before,
+                                    context_tokens_after, diagnostics=diagnostics)
 
     for i, word in enumerate(input):
         stats = input[word]
+        resolution = resolutions.get(word)
+        stats.dictionary_resolution = resolution
+        if resolution is not None:
+            stats.frequency = resolution.total
+            stats.definition = resolution.definition
+            stats.jmdict_definition = bool(resolution.groups)
+            stats.needs_review = not resolution.groups
+            stats.definition_components = None
+            stats.selected_dictionary_entry = None
+            stats.dictionary_entry_ids = {key for key, counts in resolution.entries.items() if counts['confirmed']}
+            total_valid += int(bool(resolution.groups))
+            total_invalid += int(not resolution.groups)
+            if on_definition_processed:
+                on_definition_processed(word, stats.definition)
+            progress_handler(i, total, f'{i}/{total} {total_valid} definitions found')
+            kept[word] = stats
+            continue
         if stats.lexical_variants:
             definition, entry = _definitions_for_merged_variants(
                 jmdict, word, stats, diagnostics=diagnostics

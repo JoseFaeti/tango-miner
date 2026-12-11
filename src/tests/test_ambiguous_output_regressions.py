@@ -179,9 +179,9 @@ class AmbiguousOutputRegressionTests(unittest.TestCase):
         stats = words['しかし']
         self.assertEqual(stats.frequency, 2)
         self.assertEqual({c[0].context for c in stats.component_counts}, {'', 'initial_shikashi_comma'})
-        add_and_filter_for_definitions({'しかし': stats}, lambda *args: None, None)
+        add_and_filter_for_definitions({'しかし': stats}, lambda *args: None, None, sentences=sentences)
         self.assertIn('however', stats.definition)
-        self.assertEqual(sum(stats.component_counts[c] for c in stats.definition_components), 1)
+        self.assertEqual(stats.dictionary_resolution.confirmed, 1)
         stats.score = 100
         attach_sentences({'しかし': stats}, sentences)
         self.assertEqual([s.text for s in stats.sentences], [supported])
@@ -200,11 +200,12 @@ class AmbiguousOutputRegressionTests(unittest.TestCase):
         self.assertEqual(stats.frequency, 2)
         self.assertEqual({c[0].context for c in stats.component_counts},
                          {'predicate_hazu_expectation', ''})
-        add_and_filter_for_definitions({'はず': stats}, lambda *args: None, None, diagnostics=True)
+        add_and_filter_for_definitions({'はず': stats}, lambda *args: None, None,
+                                       diagnostics=True, sentences=sentences)
         self.assertIn('expected', stats.definition)
         self.assertNotIn('nock', stats.definition)
-        self.assertEqual(stats.selected_dictionary_entry['ent_seq'], '1476430')
-        self.assertEqual(sum(stats.component_counts[c] for c in stats.definition_components), 1)
+        self.assertEqual(stats.dictionary_entry_ids, {'1476430'})
+        self.assertEqual(stats.dictionary_resolution.confirmed, 1)
         stats.score = 100
         attach_sentences({'はず': stats}, sentences)
         self.assertEqual([s.text for s in stats.sentences], [supported])
@@ -567,13 +568,11 @@ class AmbiguousOutputRegressionTests(unittest.TestCase):
         words, segments = tokenize(sentences, tag='fixture')
         self.assertIn('んだ', words)
         stats = words['んだ']
-        add_and_filter_for_definitions({'んだ': stats}, lambda *args: None, None)
+        add_and_filter_for_definitions({'んだ': stats}, lambda *args: None, None, sentences=segments)
         self.assertFalse(stats.needs_review)
         self.assertIn('reason', stats.definition)
-        self.assertIsNotNone(stats.definition_components)
-        self.assertTrue(all(len(c) == 2 for c in stats.definition_components))
-        self.assertGreater(sum(count for c, count in stats.component_counts.items()
-                               if c not in stats.definition_components), 0)
+        self.assertEqual(stats.dictionary_resolution.confirmed, 1)
+        self.assertGreater(stats.dictionary_resolution.unresolved, 0)
         stats.score = 500
         attach_sentences({'んだ': stats}, segments)
         self.assertEqual([s.text for s in stats.sentences], ['ここに入ってたんだ。'])
@@ -696,7 +695,7 @@ class AmbiguousOutputRegressionTests(unittest.TestCase):
         text = 'すぐそこにできた穴から神殿へ行ける。'
         words, sentences = tokenize([text, '彼はできた人だ。', 'できた！'])
         verb = words['できる']
-        add_and_filter_for_definitions({'できる': verb}, lambda *args: None, None)
+        add_and_filter_for_definitions({'できる': verb}, lambda *args: None, None, sentences=sentences)
         attach_sentences({'できる': verb}, sentences)
         self.assertIn('to be able', verb.definition)
         self.assertEqual([example.text for example in verb.sentences], [text])

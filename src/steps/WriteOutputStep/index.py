@@ -38,6 +38,8 @@ def write_candidate_diagnostics(words, path):
                                                         if stats.definition_components is not None else None),
                    'other_occurrences': (sum(count for c, count in stats.component_counts.items() if c not in stats.definition_components)
                                          if stats.definition_components is not None else None)}
+            if stats.dictionary_resolution is not None:
+                row['dictionary_resolution'] = stats.dictionary_resolution.diagnostics(stats.sentences)
             if stats.lexical_variants:
                 row.update({
                     'lexical_variants': sorted(stats.lexical_variants),
@@ -56,8 +58,7 @@ def write_final_file(input, output_file, progress_handler=None):
 
     sorted_items = sorted(
         input.items(),
-        key=lambda item: item[1].score,  # sort by score
-        reverse=True                  # highest score first
+        key=lambda item: (-item[1].score, item[0]),
     )
 
     sorted_words_by_score = dict(sorted_items)

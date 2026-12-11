@@ -223,7 +223,7 @@ class BuildWordStatsStep(PipelineStep):
         self.done(
             f"{len(word_data)} tokens and {len(segmented_sentences)} sentences collected."
         )
-        return Artifact(word_data, sentences=segmented_sentences)
+        return Artifact(word_data, sentences=segmented_sentences, tokenized_sentences=artifact.data)
 
 
 def build_word_stats(

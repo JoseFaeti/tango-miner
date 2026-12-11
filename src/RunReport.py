@@ -18,6 +18,18 @@ def render_report(summary):
     for key, label in (("valid_candidates", "Valid"), ("review_candidates", "Needs review"), ("invalid_candidates", "Invalid")):
         if key in definitions:
             lines.append(f"- {label}: {definitions[key]:,} (at definition stage)")
+    resolution = definitions.get('dictionary_resolution')
+    if resolution:
+        total, confirmed = resolution['total'], resolution['confirmed']
+        coverage = f' ({confirmed / total:.1%})' if total else ''
+        lines.append(f"- Dictionary resolution for {resolution['cards']:,} screened cards. "
+                     f"{confirmed:,}/{total:,} confirmed{coverage}, {resolution['unresolved']:,} unresolved, "
+                     f"{resolution['conflicting']:,} conflicting.")
+        for strategy, counts in sorted(resolution['strategies'].items()):
+            attempted = counts['attempted']
+            rate = f" ({counts['confirmed'] / attempted:.1%})" if attempted else ''
+            lines.append(f"  - {strategy.replace('_', ' ').capitalize()} resolved "
+                         f"{counts['confirmed']:,}/{attempted:,} attempts{rate}.")
     comparison = by_name.get("CompareOutputStep", {}).get("comparison", {})
     if comparison.get("status") == "compared":
         counts = comparison.get("counts", {})
@@ -54,6 +66,9 @@ def render_report(summary):
     plan = anki.get("plan")
     if isinstance(plan, dict):
         lines.append("- Planned: " + ", ".join(f"{key} {plan.get(key, 0):,}" for key in ("add", "modify", "delete")))
+    if anki.get('meaning_changes'):
+        lines.append('- Potential meaning losses: ' + ', '.join(
+            f'{key} {count:,}' for key, count in sorted(anki['meaning_changes'].items())))
     lines += ["", "## Performance"]
     timed = [stage for stage in stages if isinstance(stage, dict) and isinstance(stage.get("duration_seconds"), (int, float))]
     for stage in sorted(timed, key=lambda item: item["duration_seconds"], reverse=True)[:5]:

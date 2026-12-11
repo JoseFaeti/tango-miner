@@ -47,8 +47,11 @@ def _restore(step, data, sentences):
     for key, group in groups.items():
         if type(group['count']) is not int or group['count'] < 0:
             raise ValueError('Invalid cached count')
-        examples = [Sentence(**{**example, 'span': tuple(example['span']) if example['span'] is not None else None})
-                    for example in group['examples']]
+        examples = [Sentence(**{
+            **example,
+            'span': tuple(example['span']) if example['span'] is not None else None,
+            'meaning_spans': tuple((number, tuple(span)) for number, span in example.get('meaning_spans', ())),
+        }) for example in group['examples']]
         occurrences[key] = GrammarOccurrences(count=group['count'], tags=set(group['tags']),
                                                examples=examples, example_texts={e.text for e in examples})
     spans = {}

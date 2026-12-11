@@ -4,6 +4,7 @@ from collections import defaultdict
 from itertools import count
 
 from src.Artifact import Artifact
+from src.MeaningGroups import sentence_key
 from src.PipelineStep import PipelineStep
 from src.RunConfig import SentencesConfig
 from src.SegmentedSentence import SegmentedSentence as SegmentedSentence  # noqa: PLC0414 - compatibility export
@@ -90,6 +91,7 @@ def attach_sentences(word_data, segmented_sentences, progress_handler=None, conf
     max_score = max(ws.score for ws in word_data.values())
 
     candidates = defaultdict(dict)
+    meaning_examples = defaultdict(dict)
     counter = count()
 
     word_get = word_data.get
@@ -153,10 +155,19 @@ def attach_sentences(word_data, segmented_sentences, progress_handler=None, conf
             ws = word_get(lemma)
             if ws is None:
                 continue
-            occurrence = _supported_occurrence(seg, lemma, ws)
-            if occurrence is None:
-                continue
-            surface, span = occurrence
+            resolution = ws.dictionary_resolution
+            if resolution is not None:
+                meanings = resolution.example_assignments.get(sentence_key(seg, i), ())
+                if not meanings:
+                    continue
+                span = meanings[0][0]
+                surface = text[slice(*span)]
+            else:
+                meanings = ()
+                occurrence = _supported_occurrence(seg, lemma, ws)
+                if occurrence is None:
+                    continue
+                surface, span = occurrence
 
             # Fraction of sentence words that score harder than this word [0, 1]
             too_hard = len(sorted_scores) - bisect_right(sorted_scores, ws.score)
@@ -175,10 +186,20 @@ def attach_sentences(word_data, segmented_sentences, progress_handler=None, conf
                 tag = seg.tag,
                 origin = seg.origin,
                 surface_form = surface,
-                span = span
+                span = span,
+                meaning_spans=tuple((number, placement) for placement, number in meanings),
             )
 
             key = _sentence_dedupe_key_fast(text)
+            if meanings:
+                bucket = meaning_examples[lemma]
+                item = ((low_quality, fitness, sentence.text, str(sentence.origin), sentence.meaning_spans), sentence)
+                for number in {number for _placement, number in meanings}:
+                    best_by_text = bucket.setdefault(number, {})
+                    previous = best_by_text.get(key)
+                    if previous is None or item[0] < previous[0]:
+                        best_by_text[key] = item
+                continue
             bucket = candidates[lemma]
 
             existing = bucket.get(key)
@@ -199,6 +220,10 @@ def attach_sentences(word_data, segmented_sentences, progress_handler=None, conf
         ws.sentences = [b[2] for b in best]
 
     # ------------------------------------------------------------
+    for lemma, ws in word_data.items():
+        if ws.dictionary_resolution is not None:
+            ws.sentences = select_meaning_examples(meaning_examples.get(lemma, {}), config.max_sentences)
+
     # FALLBACK — fill the configured limit when distinct examples exist.
     # Prefer examples compatible with the selected definition, then use
     # component-conflicting examples as a last resort and flag them for review.
@@ -206,7 +231,7 @@ def attach_sentences(word_data, segmented_sentences, progress_handler=None, conf
     words_needing_fallback = {
         lemma
         for lemma, ws in word_data.items()
-        if len(ws.sentences) < config.max_sentences
+        if ws.dictionary_resolution is None and len(ws.sentences) < config.max_sentences
     }
 
     if words_needing_fallback:
@@ -283,7 +308,7 @@ def attach_sentences(word_data, segmented_sentences, progress_handler=None, conf
     # Keep one source-backed review example when no compatible example exists,
     # even if the source does not contain enough distinct lines to fill the limit.
     missing = {lemma for lemma, ws in word_data.items()
-               if not ws.sentences and ws.definition_components is not None}
+               if not ws.sentences and ws.definition_components is not None and ws.dictionary_resolution is None}
     if missing:
         for seg in segmented_sentences:
             for lemma in missing.intersection(seg.lemma_surfaces):
@@ -306,6 +331,29 @@ def attach_sentences(word_data, segmented_sentences, progress_handler=None, conf
 # ---------------------------------------------------------------------------
 # Penalties
 # ---------------------------------------------------------------------------
+
+def select_meaning_examples(groups, limit):
+    selected = {}
+    represented = set()
+    for number, bucket in sorted(groups.items()):
+        if number in represented:
+            continue
+        choices = ((rank, key, sentence) for key, (rank, sentence) in bucket.items() if key not in selected)
+        best = min(choices, default=None)
+        if best:
+            _rank, key, sentence = best
+            selected[key] = sentence
+            represented.update(group for group, _span in sentence.meaning_spans)
+        if len(selected) == limit:
+            return list(selected.values())
+    remaining = sorted(((rank, key, sentence) for bucket in groups.values()
+                        for key, (rank, sentence) in bucket.items()), key=lambda item: item[:2])
+    for _rank, key, sentence in remaining:
+        selected.setdefault(key, sentence)
+        if len(selected) == limit:
+            break
+    return list(selected.values())
+
 
 def _sentence_penalty_fast(text, scores, unknown_count, variance, config: SentencesConfig | None = None):
     config = config if config is not None else SentencesConfig()

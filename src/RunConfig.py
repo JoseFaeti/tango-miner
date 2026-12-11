@@ -24,6 +24,8 @@ class TokenizerConfig:
 @dataclass(frozen=True)
 class DictionaryConfig:
     jmdict_path: str = "~/JMdict_e.xml"
+    context_tokens_before: int = 4
+    context_tokens_after: int = 3
 
 
 @dataclass(frozen=True)
@@ -153,6 +155,8 @@ def resolve_config(path=None, overrides=None) -> RunConfig:
         raise ValueError("tokenizer.config_path and tokenizer.dictionary must not be empty")
     if not config.dictionary.jmdict_path.strip():
         raise ValueError("dictionary.jmdict_path must not be empty")
+    if min(config.dictionary.context_tokens_before, config.dictionary.context_tokens_after) < 1:
+        raise ValueError("dictionary context windows must be positive")
     if not 1 <= config.parallel.workers <= 61:
         raise ValueError("parallel.workers must be between 1 and 61")
     if config.merge.max_lookahead < 2:
@@ -202,7 +206,7 @@ def _update_section(name, section, values):
              "tokenizer": {"config_path": (str,), "dictionary": (str,)},
              "merge": {"max_lookahead": (int,), "merge_potential_forms": (bool,)},
              "parallel": {"workers": (int,)},
-             "dictionary": {"jmdict_path": (str,)},
+             "dictionary": {"jmdict_path": (str,), "context_tokens_before": (int,), "context_tokens_after": (int,)},
              "filter": {"min_frequency": (int,), "keep_percent": (int,), "min_frequency_per_source": (int, float)}, "output": {"path": (str, type(None))},
              "scoring": {"frequency_weight": (int, float), "position_weight": (int, float),
                          "position_exponent": (int, float), "tag_saturation": (int,),

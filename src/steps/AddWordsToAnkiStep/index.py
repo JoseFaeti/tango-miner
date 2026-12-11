@@ -1,6 +1,7 @@
 import json
 import time
 import urllib.request
+from collections import Counter
 from functools import partial
 from pathlib import Path
 from typing import Any
@@ -10,6 +11,8 @@ from src.GrammarConstants import GRAMMAR_EXPRESSIONS, LEGACY_GRAMMAR_EXPRESSIONS
 from src.PipelineStep import PipelineStep, ProgressEvent
 from src.RunConfig import AnkiConfig
 from src.steps.ProcessingStep.index import ProcessingStep
+
+from .meaning_updates import protect_meaning_fields
 
 ANKI_CONNECT_URL = AnkiConfig().endpoint
 DECK_NAME = AnkiConfig().deck
@@ -47,6 +50,8 @@ class AddWordsToAnkiStep(PipelineStep):
         def record_wait(seconds):
             self.wait_seconds += seconds
         def save_details(details):
+            if details.get('meaning_changes'):
+                self.outcome['meaning_changes'] = dict(Counter(item['status'] for item in details['meaning_changes']))
             if self.plan_path is not None:
                 self.plan_path.write_text(json.dumps(details, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -139,7 +144,9 @@ def export_words_to_anki(
 
         for note in notes:
             jp_field = note["fields"]["Expression"]["value"]
-            existing_words[jp_field] = note
+            previous = existing_words.get(jp_field)
+            if previous is None or note['noteId'] < previous['noteId']:
+                existing_words[jp_field] = note
             expression_note_ids.setdefault(jp_field, []).append(note["noteId"])
 
         progress_handler(min(i + len(batch_ids), len(all_note_ids)), len(all_note_ids),
@@ -158,6 +165,10 @@ def export_words_to_anki(
 
     existing_set = set(existing_words.keys())
     absent_words = existing_set - desired_words
+    for ids in expression_note_ids.values():
+        ids.sort()
+    duplicate_ids = {word: ids for word, ids in expression_note_ids.items() if len(ids) > 1}
+    meaning_changes = []
     lexical_migrations = {}
     lexical_migration_conflicts = []
     protected_aliases = set()
@@ -190,11 +201,11 @@ def export_words_to_anki(
     # An opt-in grammar card may be absent in a later vocabulary-only run.
     obsolete_words = (
         absent_words - GRAMMAR_EXPRESSIONS - LEGACY_GRAMMAR_EXPRESSIONS.keys()
-        - protected_aliases
+        - protected_aliases - duplicate_ids.keys()
     ) if prune else set()
     obsolete_note_ids = [
         existing_words[word]["noteId"]
-        for word in obsolete_words
+        for word in sorted(obsolete_words)
     ]
 
     total_notes_to_delete = len(obsolete_note_ids)
@@ -205,7 +216,6 @@ def export_words_to_anki(
     # --------------------------------------------------
     additions = []
     update_details = []
-    dirty_updates = set()
     total_notes_to_update = 0
     grammar_migration_conflicts = []
 
@@ -213,13 +223,27 @@ def export_words_to_anki(
     for i, (word, stats) in enumerate(words.items(), start=1):
         if i > 1:
             progress_handler(i - 1, len(words), "Comparing notes...")
+        if word in duplicate_ids and word not in GRAMMAR_EXPRESSIONS:
+            continue
         if word not in exportable_words:
+            if word in existing_words and stats.dictionary_resolution is not None:
+                existing = existing_words[word]
+                _fields, audit = protect_meaning_fields(word, existing, word_to_anki_fields(word, stats),
+                                                        stats.dictionary_resolution)
+                if audit:
+                    meaning_changes.append(audit)
             continue
 
         if word in lexical_migrations:
             alias = lexical_migrations[word]
             note = existing_words[alias]
-            new_fields = word_to_anki_fields(word, stats)
+            new_fields, audit = protect_meaning_fields(word, note, word_to_anki_fields(word, stats),
+                                                       stats.dictionary_resolution)
+            if audit:
+                meaning_changes.append(audit)
+            if audit and audit['status'] == 'held':
+                lexical_migrations.pop(word)
+                new_fields['Expression'] = alias
             changed_fields = {
                 name: {"before": note["fields"][name]["value"], "after": value}
                 for name, value in new_fields.items()
@@ -227,7 +251,8 @@ def export_words_to_anki(
             }
             old_tags = set(note["tags"])
             new_tags = set(stats.tags)
-            dirty_updates.add(word)
+            if not changed_fields and old_tags == new_tags:
+                continue
             total_notes_to_update += 1
             update_details.append({
                 "expression": word, "note_id": note["noteId"], "fields": changed_fields,
@@ -280,7 +305,10 @@ def export_words_to_anki(
             note = existing_words[word]
             note_id = note["noteId"]
 
-            dirty = anki_fields_differ_from_stats(note, stats)
+            new_fields, audit = protect_meaning_fields(word, note, word_to_anki_fields(word, stats),
+                                                       stats.dictionary_resolution)
+            if audit:
+                meaning_changes.append(audit)
 
             old_tags = set(note["tags"])
             new_tags = set(stats.tags)
@@ -291,16 +319,13 @@ def export_words_to_anki(
                 if t not in new_tags
             }
 
-            if dirty or to_add or to_remove:
-                if dirty:
-                    dirty_updates.add(word)
+            changed_fields = {
+                name: {"before": note["fields"][name]["value"], "after": value}
+                for name, value in new_fields.items()
+                if name in note["fields"] and note["fields"][name]["value"] != value
+            }
+            if changed_fields or to_add or to_remove:
                 total_notes_to_update += 1
-                new_fields = word_to_anki_fields(word, stats)
-                changed_fields = {
-                    name: {"before": note["fields"][name]["value"], "after": value}
-                    for name, value in new_fields.items()
-                    if dirty and name in note["fields"] and note["fields"][name]["value"] != value
-                }
                 update_details.append({"expression": word, "note_id": note_id,
                                        "fields": changed_fields,
                                        "tags_added": sorted(to_add), "tags_removed": sorted(to_remove)})
@@ -319,9 +344,8 @@ def export_words_to_anki(
     progress_handler(max(len(words), 1), max(len(words), 1), "Comparing notes...")
 
     total_notes_to_add = len(additions)
-    if details_handler is not None:
-        details_handler({
-            "version": 2, "deck": deck_name, "model": model_name, "prune": prune,
+    details = {
+            "version": 3, "deck": deck_name, "model": model_name, "prune": prune,
             "create_model": not model_exists and bool(total_notes_to_add),
             "add": additions,
             "modify": update_details,
@@ -338,7 +362,12 @@ def export_words_to_anki(
                 for word, alias in sorted(lexical_migrations.items())
             ],
             "lexical_migration_conflicts": lexical_migration_conflicts,
-        })
+            "duplicate_expression_conflicts": [{"expression": word, "note_ids": ids}
+                                               for word, ids in sorted(duplicate_ids.items())],
+            "meaning_changes": meaning_changes,
+    }
+    if details_handler is not None:
+        details_handler(details)
     if preview_handler is not None:
         preview_handler((total_notes_to_add, total_notes_to_update, total_notes_to_delete,
                          not model_exists and bool(total_notes_to_add)))
@@ -370,7 +399,7 @@ def export_words_to_anki(
     if status_handler: status_handler("applying")
     progress_handler(0, 1, "Preparing actions...")
     notes_to_add, update_actions = build_mutation_actions(
-        deck_name, model_name, additions, update_details, dirty_updates, words)
+        deck_name, model_name, additions, update_details)
     progress_handler(1, 1, "Preparing actions...")
     if not model_exists and total_notes_to_add:
         ensure_model_exists(model_name, invoke=invoke)
@@ -386,10 +415,25 @@ def export_words_to_anki(
     # --------------------------------------------------
     # 4. Batch update existing notes
     # --------------------------------------------------
+    audited_by_id = {row['note_id']: row for row in meaning_changes if row['status'] == 'planned'}
     for i in range(0, len(update_actions), batch_size):
-        invoke("multi", {
-            "actions": update_actions[i:i + batch_size]
-        })
+        batch = update_actions[i:i + batch_size]
+        results = invoke("multi", {"actions": batch})
+        changed_audit = False
+        for index, action in enumerate(batch):
+            params = action['params'].get('note', {})
+            if 'Meaning' not in params.get('fields', {}) or params['id'] not in audited_by_id:
+                continue
+            result = results[index] if isinstance(results, list) and index < len(results) else None
+            audit = audited_by_id[params['id']]
+            if isinstance(result, dict) and result.get('error'):
+                audit['status'] = 'failed'
+                audit['error'] = result['error']
+            else:
+                audit['status'] = 'applied'
+            changed_audit = True
+        if changed_audit and details_handler is not None:
+            details_handler(details)
 
         processed += len(update_actions[i:i + batch_size])
         progress_handler(processed, max(total, 1), "Applying changes...")
@@ -415,17 +459,14 @@ def export_words_to_anki(
     return total_notes_to_add, total_notes_to_update, total_notes_to_delete
 
 
-def build_mutation_actions(deck_name, model_name, additions, update_details, dirty_updates, words):
+def build_mutation_actions(deck_name, model_name, additions, update_details):
     notes_to_add = [{"deckName": deck_name, "modelName": model_name,
                      "fields": item["fields"], "tags": item["tags"]}
                     for item in additions]
     update_actions = []
     for item in update_details:
         note_id = item["note_id"]
-        if item["expression"] in dirty_updates:
-            update_actions.append({"action": "updateNoteFields", "params": {"note": {
-                "id": note_id, "fields": word_to_anki_fields(item["expression"], words[item["expression"]])}}})
-        elif item['fields']:
+        if item['fields']:
             update_actions.append({"action": "updateNoteFields", "params": {"note": {
                 "id": note_id, "fields": {name: change['after'] for name, change in item['fields'].items()}}}})
         for action, tags in (("addTags", item["tags_added"]), ("removeTags", item["tags_removed"])):
@@ -452,7 +493,7 @@ def word_to_anki_fields(word: str, stats):
         "Score": str(stats.score),
         "Meaning": stats.definition,
         "Sentence": "<br><br>".join(
-            s.to_html() for s in stats.sentences
+            s.to_html(include_meanings=True) for s in stats.sentences
         ) if stats.sentences else ""
     }
 
@@ -480,7 +521,7 @@ def anki_fields_differ_from_stats(note, stats) -> bool:
     # Handle sentence separately
     note_sentence = note_fields["Sentence"]["value"]
     stats_sentence = "<br><br>".join(
-        s.to_html() for s in stats.sentences
+        s.to_html(include_meanings=True) for s in stats.sentences
     ) if stats.sentences else ""
     
     return stats_sentence != note_sentence

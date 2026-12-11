@@ -97,7 +97,9 @@ class JMDict:
         for r_ele in entry.findall("r_ele"):
             reb = r_ele.findtext("reb")
             pri_tags = [p.text for p in r_ele.findall("re_pri")]
-            r_list.append({"form": reb, "pri": pri_tags})
+            r_list.append({"form": reb, "pri": pri_tags,
+                           "restricted_to": [r.text for r in r_ele.findall("re_restr")],
+                           "no_kanji": r_ele.find("re_nokanji") is not None})
 
         senses = []
         for sense in entry.findall("sense"):

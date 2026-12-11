@@ -72,6 +72,10 @@ class Pipeline:
                         record["valid_candidates"] = sum(not stats.invalid and not stats.needs_review for stats in data.data.values())
                         record["review_candidates"] = sum(stats.needs_review and not stats.invalid for stats in data.data.values())
                         record["invalid_candidates"] = sum(stats.invalid for stats in data.data.values())
+                        from src.MeaningGroups import summarize_resolutions
+                        resolution = summarize_resolutions(data.data)
+                        if resolution is not None:
+                            record['dictionary_resolution'] = resolution
                 except BaseException as exc:
                     record["status"] = "failed"
                     record["error"] = f"{type(exc).__name__}: {exc}"

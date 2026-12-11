@@ -1,5 +1,6 @@
 import re
 from collections import OrderedDict
+from dataclasses import replace
 
 from src.Artifact import Artifact
 from src.Column import Column as Column  # noqa: PLC0414 - compatibility export
@@ -16,7 +17,7 @@ class FilterFrequencyStep(PipelineStep):
 
     def process(self, artifact: Artifact) -> Artifact:
         data = filter_useful_words(artifact.data, min_frequency=self.min_frequency, keep_percent=self.keep_percent, progress_handler=self.progress, min_frequency_per_source=self.min_frequency_per_source)
-        return Artifact(data, sentences=artifact.sentences)
+        return replace(artifact, data=data)
 
 
 # Pure vocal imitations only; ordinary lexical onomatopoeia and words such as
