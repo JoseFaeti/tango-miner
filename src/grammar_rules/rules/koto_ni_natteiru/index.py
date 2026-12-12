@@ -11,7 +11,8 @@ def match_koto_ni_natteiru(tokens):
     for i in range(1, len(tokens) - 3):
         koto = tokens[i]
         if (koto['surface'] != 'こと' or koto['lemma'] != 'こと'
-                or koto['pos'][:1] != ['名詞'] or not has_verbal_predicate(tokens, i)
+                or koto['pos'][:1] != ['名詞']
+                or not has_verbal_predicate(tokens, i, allow_auxiliary=True)
                 or not next_matches(tokens, i, 'に', '助詞', 'に')
                 or not next_matches(tokens, i + 1, 'なる', '動詞')):
             continue
