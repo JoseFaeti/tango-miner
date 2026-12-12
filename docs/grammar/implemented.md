@@ -15,3 +15,5 @@
 - [x] [〜を抜きにしても](points/onukinishitemo.md)
 - [x] [〜を抜きにしては](points/onukinishiteha.md)
 - [x] [〜抜きでは](points/nukideha.md)
+
+- [x] [だだをこねる](points/dada-o-koneru.md)
