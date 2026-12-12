@@ -12,6 +12,7 @@ class TokenComponent:
     reading: str
     pos: tuple[str, ...]
     context: str = ""
+    normalized_form: str = ""
 
 
 def token_components(token: dict) -> tuple[TokenComponent, ...]:
@@ -21,5 +22,6 @@ def token_components(token: dict) -> tuple[TokenComponent, ...]:
     return (TokenComponent(
         surface=token["surface"], lemma=token["lemma"],
         base_form=token["base_form"], reading=token["reading"],
-        pos=tuple(token["pos"]),
+        pos=tuple(token["pos"]), context=token.get("context", ""),
+        normalized_form=token.get("normalized_form", ""),
     ),)

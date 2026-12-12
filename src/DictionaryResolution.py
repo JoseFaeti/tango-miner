@@ -23,6 +23,14 @@ POS_PREFIXES = {
     "助動詞": "auxiliary",
     "助詞": "particle",
 }
+ADJECTIVAL_SENSE_PREFIXES = (
+    "adjectival nouns", "archaic/formal form of na-adjective", "na-adjective",
+)
+PLACE_GLOSS_TERMS = (
+    "region", "place", "area", "location", "district", "site", "land", "territory",
+    "country", "mountain", "recess", "valley", "island", "city", "town", "village",
+    "river", "lake", "sea",
+)
 
 
 def spelling_characters(text):
@@ -153,11 +161,12 @@ class DirectResolver:
     """Apply source filters and existing contextual evidence without priority ranking."""
 
     name = 'direct'
+    source_context_name = 'source_context'
 
     def __init__(self, dictionary):
         self.dictionary = dictionary
 
-    def resolve(self, word, entries, surface, components, *, aligned):
+    def resolve(self, word, entries, surface, components, *, aligned, source_context=None):
         if not aligned or not components:
             return Resolution(tuple(EntryMatch(key, ()) for key in entries))
         single = components[0] if len(components) == 1 else None
@@ -194,11 +203,103 @@ class DirectResolver:
                 eligible.append(EntryMatch(key, senses))
             else:
                 excluded.append((key, reason))
+        if not spelling and source_context:
+            contextual = self._select_source_context_entry(entries, eligible, components, source_context)
+            if contextual:
+                excluded.extend((key, "source_context") for key in entries if key != contextual.entry_id)
+                return Resolution((contextual,), tuple(sorted(excluded)), contextual,
+                                  self.source_context_name, source_spelling=spelling)
         # A multi-token kana lookup with no compatible analysis or reading is
         # only a possibility, even if its spellings leave one dictionary row.
         confirmed = eligible[0] if len(eligible) == 1 and (spelling or reading) else None
         return Resolution(tuple(eligible), tuple(sorted(excluded)), confirmed, self.name if confirmed else None,
                           source_spelling=spelling)
+
+    def _select_source_context_entry(self, entries, eligible, components, source_context):
+        if len(components) != 1 or len(eligible) < 2:
+            return None
+        left, right = source_context
+        if self._is_place_object_context(left, right):
+            places = [self._place_match(match) for match in eligible]
+            places = [match for match in places if match]
+            if len(places) == 1:
+                return places[0]
+        if self._is_adjectival_context(left, right, components[0]):
+            adjectival = [self._adjectival_match(match) for match in eligible]
+            adjectival = [match for match in adjectival if match]
+            if len(adjectival) == 1:
+                return adjectival[0]
+            normalized_form = components[0].normalized_form
+            normalized = [match for match in adjectival if normalized_form and any(
+                form["form"] == normalized_form for form in entries[match.entry_id].get("kanji", ()))]
+            if len(normalized) == 1:
+                return normalized[0]
+        return None
+
+    @staticmethod
+    def _is_adjectival_context(left, right, target):
+        if not DirectResolver._has_adjectival_token_analysis(target.pos):
+            return False
+        if len(right) >= 2 and right[0].surface == "な" and right[1].pos[:1] == ("名詞",):
+            # A bare verb-to-noun boundary can hide another construction, as
+            # in 見るかってなもん.  The na-adjective reading needs its own
+            # phrase boundary before な can decide the entry.
+            return not (left and left[-1].pos[:1] == ("動詞",))
+        if not right or right[0].surface != "だ" or not right[0].pos or right[0].pos[0] != "助動詞":
+            return False
+        if not any(token.pos and token.pos[0] == "動詞" for token in left):
+            return False
+        nominalized_clause = (len(left) >= 2 and left[-2].surface == "の" and left[-1].surface == "は"
+                              and any(token.pos and token.pos[0] == "動詞" for token in left[:-2]))
+        contracted_clause = (left[-1].surface in {"ちゃ", "て", "で"}
+                             and any(token.pos and token.pos[0] == "動詞" for token in left[:-1]))
+        return nominalized_clause or contracted_clause
+
+    @staticmethod
+    def _has_adjectival_token_analysis(pos):
+        return bool(pos) and (pos[0] in {"形容詞", "形状詞"}
+                              or pos[0] == "名詞" and "形状詞可能" in pos)
+
+    def _is_place_object_context(self, left, right):
+        if not right or right[0].surface != "を":
+            return False
+        following = right[1:]
+        if not following:
+            return False
+        first = following[0]
+        glosses = self._glosses(first.lemma or first.base_form)
+        if first.pos and first.pos[0] == "動詞" and any("visit" in gloss.lower() for gloss in glosses):
+            return self._has_locative_modifier(left)
+        return (len(following) > 1 and any("explor" in gloss.lower() for gloss in glosses)
+                and following[1].surface == "する")
+
+    def _has_locative_modifier(self, left):
+        if len(left) < 2 or left[-1].surface != "の":
+            return False
+        glosses = self._glosses(left[-2].lemma or left[-2].base_form)
+        return self._has_place_gloss(glosses)
+
+    @staticmethod
+    def _adjectival_match(match):
+        senses = tuple(sense for sense in match.senses if sense.qualifiers
+                       and any(tag.lower().startswith(ADJECTIVAL_SENSE_PREFIXES)
+                               for tag in sense.qualifiers[0]))
+        return replace(match, senses=senses) if senses else None
+
+    @staticmethod
+    def _place_match(match):
+        senses = tuple(sense for sense in match.senses if sense.qualifiers
+                       and any(tag.lower().startswith("noun") for tag in sense.qualifiers[0])
+                       and any(DirectResolver._has_place_gloss((gloss,)) for gloss in sense.glosses))
+        return replace(match, senses=senses) if senses else None
+
+    @staticmethod
+    def _has_place_gloss(glosses):
+        return any(any(term in gloss.lower() for term in PLACE_GLOSS_TERMS) for gloss in glosses)
+
+    def _glosses(self, word):
+        return [gloss for entry in self.dictionary.lookup_word(word)
+                for sense in entry.get("senses", ()) for gloss in sense.get("gloss", ())]
 
 
 class CounterpartResolver:
@@ -281,6 +382,17 @@ class SourceContext:
         if left is None or right is None:
             return None
         return self.origin, kata_to_hira(target.reading), target.pos[:1], target.pos[4:6], left, right
+
+    def window(self, span, components, before, after):
+        if self.origin is None or not span or len(components) != 1:
+            return None
+        start = self.starts.get(span[0], -1)
+        end = self.ends.get(span[1], -1)
+        if start < 0 or end != start + 1 or self.tokens[start].surface != components[0].surface:
+            return None
+        left = tuple(self.tokens[max(0, start - before):start])
+        right = tuple(self.tokens[end:min(len(self.tokens), end + after)])
+        return left, right
 
     @staticmethod
     def normalized_window(tokens):

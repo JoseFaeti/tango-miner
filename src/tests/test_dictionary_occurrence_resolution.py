@@ -7,6 +7,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from src.Artifact import Artifact
+from src.DictionaryResolution import DirectResolver
 from src.JMDict import JMDict
 from src.Pipeline import Pipeline
 from src.steps.AddDefinitionsStep.index import AddDefinitionsStep
@@ -19,6 +20,7 @@ from src.steps.MergeTokensStep.merger import combine_tokens_jmdict
 from src.steps.TokenizeStep.index import tokenize_raw_sentences
 from src.TokenCache import TokenCache
 from src.TokenizedSentence import TokenizedSentence
+from src.TokenProvenance import token_components
 
 VERB_POS = ("動詞", "一般", "*", "*", "五段-ラ行", "終止形-一般")
 ARCHIVED_KANA = "前の車両に順々にうつっていけばやりすごせるわ！"
@@ -132,6 +134,93 @@ class DictionaryOccurrenceTests(unittest.TestCase):
         self.assertEqual(inferred.confirmed, 0)
         self.assertTrue(stats["移る"].needs_review)
         self.assertEqual(stats["写る"].definition, "be photographed")
+
+    def test_hikyou_senses_use_occurrence_context_and_keep_ambiguous_predicates_unresolved(self):
+        entries = [
+            """<entry><ent_seq>1482710</ent_seq><k_ele><keb>卑怯</keb></k_ele>
+            <r_ele><reb>ひきょう</reb></r_ele><sense>
+            <pos>adjectival nouns or quasi-adjectives (keiyodoshi)</pos>
+            <pos>noun (common) (futsuumeishi)</pos><gloss>cowardly</gloss><gloss>unfair</gloss>
+            </sense></entry>""",
+            """<entry><ent_seq>1484020</ent_seq><k_ele><keb>秘境</keb></k_ele>
+            <r_ele><reb>ひきょう</reb></r_ele><sense><pos>noun (common) (futsuumeishi)</pos>
+            <gloss>unexplored region</gloss><gloss>secluded region</gloss><gloss>place off the beaten track</gloss>
+            </sense></entry>""",
+            """<entry><ent_seq>2837179</ent_seq><k_ele><keb>比興</keb></k_ele>
+            <r_ele><reb>ひきょう</reb></r_ele><sense><pos>noun (common) (futsuumeishi)</pos>
+            <gloss>comparison</gloss></sense><sense><pos>noun (common) (futsuumeishi)</pos>
+            <pos>archaic/formal form of na-adjective</pos><gloss>cowardly</gloss></sense></entry>""",
+            entry(1518080, "訪れる", "おとずれる", "Ichidan verb", "to visit", "to call on"),
+            entry(1302750, "山奥", "やまおく", "noun (common) (futsuumeishi)", "mountain recesses"),
+            entry(1527770, "未知", "みち", "noun (common) (futsuumeishi)", "unknown"),
+            entry(1527780, "探検", "たんけん", "noun (common) (futsuumeishi)", "exploration", "expedition"),
+        ]
+        self.path.write_text("<JMdict>" + "".join(entries) + "</JMdict>", encoding="utf-8")
+        self.dictionary = JMDict(self.path)
+        texts = [
+            "１人で逃げちゃひきょうだもんよ！",
+            "でもこのまま逃げるのはひきょうだと思わないか",
+            "とちゅうでにげるのはひきょうだぞ！",
+            "ひきょうな手を使う。",
+            "山奥のひきょうを訪れる。",
+            "未知のひきょうを探検する。",
+            "ひきょうだ。",
+        ]
+        sentences = self.archived(texts)
+        target = next(token for token in sentences[0].tokens if token["surface"] == "ひきょう")
+        component = token_components(target)[0]
+        self.assertEqual(component.normalized_form, "卑怯")
+        stats = self.resolve(self.build(sentences))["ひきょう"]
+        result = stats.dictionary_resolution
+        self.assertEqual((result.total, result.confirmed, result.unresolved, result.conflicting), (7, 6, 1, 0))
+        group_counts = {next(iter(group.entry_ids)): group.frequency for group in result.groups}
+        self.assertEqual(group_counts, {"1482710": 4, "1484020": 2})
+        self.assertEqual(result.strategy_counts["source_context"], {"attempted": 6, "confirmed": 6})
+        ambiguous = next(row for row in result.occurrence_diagnostics if row["source_surfaces"] == ["ひきょう"]
+                         and row["confirmed"] is None)
+        self.assertEqual(ambiguous["unconfirmed"], ["1482710", "1484020", "2837179"])
+
+    def test_na_adjective_context_requires_an_independent_token_analysis(self):
+        def adjective_entry(seq, spelling, reading, gloss):
+            return (f"<entry><ent_seq>{seq}</ent_seq><k_ele><keb>{spelling}</keb></k_ele>"
+                    f"<r_ele><reb>{reading}</reb></r_ele><sense>"
+                    "<pos>adjectival nouns or quasi-adjectives (keiyodoshi)</pos>"
+                    "<pos>noun (common) (futsuumeishi)</pos>"
+                    f"<gloss>{gloss}</gloss></sense></entry>")
+
+        entries = [
+            adjective_entry(9101, "壮", "そう", "vibrancy"),
+            entry(9102, "草", "そう", "noun (common) (futsuumeishi)", "grass"),
+            adjective_entry(9201, "勝手", "かって", "selfishness"),
+            entry(9202, "勝手", "かって", "noun (common) (futsuumeishi)", "household"),
+            adjective_entry(9301, "斯様", "かよう", "such"),
+            adjective_entry(9302, "可様", "かよう", "such"),
+        ]
+        self.path.write_text("<JMdict>" + "".join(entries) + "</JMdict>", encoding="utf-8")
+        self.dictionary = JMDict(self.path)
+
+        def resolve_occurrence(text, target_surface):
+            sentence = tokenize_raw_sentences([text], tag="fixture", source_path=Path("source"))[0]
+            target_index = next(i for i, item in enumerate(sentence.tokens)
+                                if item["surface"] == target_surface)
+            target = sentence.tokens[target_index]
+            component = token_components(target)[0]
+            left = tuple(part for item in sentence.tokens[:target_index] for part in token_components(item))
+            right = tuple(part for item in sentence.tokens[target_index + 1:] for part in token_components(item))
+            candidates = {str(item["ent_seq"]): item for item in self.dictionary.lookup_word(target_surface)}
+            return DirectResolver(self.dictionary).resolve(
+                target_surface, candidates, target_surface, (component,), aligned=True,
+                source_context=(left, right))
+
+        hearsay = resolve_occurrence("随分楽しいそうな声", "そう")
+        verbal_construction = resolve_occurrence("見るかってなもんよ", "かって")
+        valid_modifier = resolve_occurrence("かような不思議な家臣", "かよう")
+        self.assertEqual({match.entry_id for match in hearsay.eligible}, {"9101", "9102"})
+        self.assertEqual({match.entry_id for match in verbal_construction.eligible}, {"9201", "9202"})
+        self.assertIsNone(hearsay.confirmed)
+        self.assertIsNone(verbal_construction.confirmed)
+        self.assertEqual(valid_modifier.confirmed.entry_id, "9301")
+        self.assertEqual(valid_modifier.strategy, "source_context")
 
     def test_groups_deduplicate_exact_glosses_occurrences_and_examples(self):
         def homograph(surface, pos):

@@ -112,10 +112,19 @@ def resolve_cards(dictionary, words, sentences, tokenized, before, after, *, dia
                 if candidate is None and not written:
                     continue
                 entries = candidate.candidates if candidate else anchors[word]
-                cache_key = word, surface, components, aligned
+                source_window = None
+                if (candidate and KANA_RE.fullmatch(surface) and aligned and tokenized
+                        and 0 <= line[1] < len(tokenized)):
+                    original = tokenized[line[1]]
+                    if original.origin == sentence.origin and original.text == sentence.text:
+                        if source is None:
+                            source = SourceContext(original)
+                        source_window = source.window(span, components, 6, 4)
+                cache_key = word, surface, components, aligned, source_window
                 selected = selection_cache.get(cache_key)
                 if selected is None:
-                    selected = direct.resolve(word, entries, surface, components, aligned=aligned)
+                    selected = direct.resolve(word, entries, surface, components, aligned=aligned,
+                                              source_context=source_window)
                     selection_cache[cache_key] = selected
                 key = None
                 is_anchor = selected.source_spelling is not None and selected.confirmed is not None
@@ -145,13 +154,15 @@ def resolve_cards(dictionary, words, sentences, tokenized, before, after, *, dia
                 if key is not None and result.source_spelling and result.confirmed:
                     context.index_match(key, result.confirmed)
 
-    strategy_names = (direct.name, context.name)
+    strategy_names = (direct.name, direct.source_context_name, context.name)
     return {word: consolidate(candidates, observations[word], direct.name, context, words[word], raw_counts[word],
                               diagnostics, strategy_names) for word, candidates in screened.items()}
 
 
 def resolve_placement(records, candidates, direct_name, context):
     attempted = (direct_name,)
+    if any(record.resolution.strategy == DirectResolver.source_context_name for record in records):
+        attempted += (DirectResolver.source_context_name,)
     if any(record.resolution.conflict for record in records):
         return (), attempted, True
     direct_ids = {record.resolution.confirmed.entry_id for record in records if record.resolution.confirmed}

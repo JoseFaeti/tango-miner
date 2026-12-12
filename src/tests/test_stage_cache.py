@@ -29,7 +29,7 @@ def sentence(name, text):
 
 class StageCacheTests(unittest.TestCase):
     def test_input_key_preserves_token_fields_pos_types_and_components(self):
-        component = TokenComponent('猫', '猫', '猫', 'ねこ', ('名詞',), 'context')
+        component = TokenComponent('猫', '猫', '猫', 'ねこ', ('名詞',), 'context', '猫')
         base = {'surface': '猫', 'lemma': '猫', 'pos': ('名詞',), 'reading': 'ねこ'}
         def key(token):
             return _bytes(_input_key_data([TokenizedSentence('猫', 'tag', Path('a'), [token])]))
@@ -39,13 +39,15 @@ class StageCacheTests(unittest.TestCase):
         self.assertNotEqual(baseline, key({**base, 'components': (component,)}))
         self.assertNotEqual(key({**base, 'components': (component,)}),
                             key({**base, 'components': (TokenComponent('猫', '猫', '猫', 'ねこ', ('名詞',), 'other'),)}))
+        self.assertNotEqual(key({**base, 'components': (component,)}),
+                            key({**base, 'components': (TokenComponent('猫', '猫', '猫', 'ねこ', ('名詞',), 'context', 'ねこ'),)}))
         with self.assertRaises(TypeError):
             key({**base, 'pos': ('名詞', 1)})
         with self.assertRaises(TypeError):
             key({**base, 'unexpected': {'nested': 'value'}})
 
     def test_token_component_context_survives_cache_serialization(self):
-        component = TokenComponent('しかし', 'しかし', 'しかし', 'しかし', ('接続詞',), 'initial_shikashi_comma')
+        component = TokenComponent('しかし', 'しかし', 'しかし', 'しかし', ('接続詞',), 'initial_shikashi_comma', '然し')
         token = {'surface': 'しかし', 'pos': ('接続詞',), 'components': (component,)}
         self.assertEqual(_unpack_token(json.loads(json.dumps(_pack_token(token)))), token)
 

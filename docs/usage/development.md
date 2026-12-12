@@ -145,8 +145,14 @@ source reading and part of speech, then JMdict priority. Ambiguity alone no
 longer sends a candidate to review: the fallback can choose a definition for a
 different sense or homophone. It prefers senses compatible with the lookup form,
 but retains a gloss when every available sense has incompatible restrictions.
-Review signals remain available in diagnostics. Standalone proper nouns remain filtered earlier
-in the pipeline, a known gap in recall.
+For kana homographs, Sudachi's normalized orthographic form is retained separately
+from its lemma. It can select an entry when aligned source context supports that
+grammatical use, such as a na-adjectival modifier or a predicate describing a
+verbal clause. Place-selecting object contexts can support a unique JMdict place
+sense. A copula, reading, POS, or normalized form alone does not resolve entries
+that remain plausible in context. Review signals remain available in diagnostics.
+Standalone proper nouns remain filtered earlier in the pipeline, a known gap in
+recall.
 
 ## JMdict test baseline
 
