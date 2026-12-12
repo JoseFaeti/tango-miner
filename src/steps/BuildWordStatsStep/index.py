@@ -13,6 +13,106 @@ from src.WordStats import WordStats
 
 PROGRESS_INTERVAL = 200
 
+OKURU_DESTINATION_NOUNS = {
+    "おもて", "表", "駅", "家", "町", "街", "村", "王国", "学校", "会社", "病院",
+    "空港", "港", "店", "外", "中", "地上", "天国", "地獄", "現地", "故郷", "部屋",
+}
+OKURU_PERSON_NOUNS = {
+    "人", "男", "女", "兵", "兵士", "子", "子供", "友人", "家族", "客", "患者",
+    "相手", "人間", "者", "捕虜", "騎士", "王", "王子", "姫",
+}
+OKURU_SHIPMENT_OBJECTS = {"荷物", "小包", "手紙", "郵便", "メール", "書類", "封書"}
+OKURU_GIFT_OBJECTS = {"プレゼント", "ギフト", "贈り物", "記念品", "ご褒美", "褒美"}
+OKURU_AWARD_OBJECTS = {"賞", "賞品", "賞金", "賞状", "褒賞", "栄誉"}
+
+
+def _token_lemma(token):
+    return token.get("base_form") or token.get("lemma") or token.get("surface", "")
+
+
+def _is_destination_noun(token):
+    pos = token.get("pos", ())
+    lemma = _token_lemma(token)
+    if lemma in OKURU_DESTINATION_NOUNS:
+        return True
+    return (len(pos) > 2 and pos[0] == "名詞" and pos[1] == "固有名詞"
+            and pos[2] in {"地名", "地域"})
+
+
+def _has_okuru_transport_context(tokens, position, span, sentence):
+    if position < 2:
+        return False
+    marker = tokens[position - 1]
+    location = tokens[position - 2]
+    if not _is_destination_noun(location):
+        return False
+    destination = (
+        marker.get("surface") in {"まで", "へ"}
+        or marker.get("surface") == "に" and _token_lemma(location) in OKURU_DESTINATION_NOUNS
+    )
+    if not destination:
+        return False
+
+    has_person_object = False
+    for index in range(max(0, position - 10), position - 2):
+        person_pos = tokens[index].get("pos", ())
+        is_person = ((person_pos and person_pos[0] == "代名詞")
+                     or _token_lemma(tokens[index]) in OKURU_PERSON_NOUNS)
+        if not is_person or tokens[index + 1].get("surface") != "を":
+            continue
+        phrase = tokens[index + 2:position - 2]
+        if all(
+            (part.get("pos", ()) and part["pos"][0] in {
+                "名詞", "形状詞", "連体詞", "副詞", "接頭詞",
+            }) or (part.get("surface") == "の" and part.get("pos", ())
+                   and part["pos"][0] == "助詞")
+            for part in phrase
+        ):
+            has_person_object = True
+            break
+    if has_person_object:
+        return True
+
+    if position + 2 >= len(tokens) or tokens[position + 1].get("surface") != "て":
+        return False
+    helper = tokens[position + 2]
+    helper_pos = helper.get("pos", ())
+    if (_token_lemma(helper) not in {"くれる", "やる", "くださる"}
+            or not helper_pos or helper_pos[0] != "動詞" or len(helper_pos) < 2
+            or helper_pos[1] != "非自立可能"):
+        return False
+
+    cursor = span[1]
+    for token in tokens[position + 1:position + 3]:
+        surface = token.get("surface", "")
+        start = sentence.find(surface, cursor) if surface else -1
+        if start < 0 or sentence[cursor:start].strip():
+            return False
+        cursor = start + len(surface)
+    return True
+
+
+def _okuru_context(tokens, position, sentence, span):
+    token = tokens[position]
+    if (token.get("lemma") != "おくる" or span[0] < 0
+            or sentence[span[0]:span[1]] != token.get("surface")):
+        return ""
+
+    direct_object = None
+    if position >= 2 and tokens[position - 1].get("surface") == "を":
+        direct_object = _token_lemma(tokens[position - 2])
+
+    contexts = set()
+    if direct_object in OKURU_SHIPMENT_OBJECTS:
+        contexts.add("okuru_shipment")
+    if direct_object in OKURU_GIFT_OBJECTS:
+        contexts.add("okuru_gift")
+    if direct_object in OKURU_AWARD_OBJECTS:
+        contexts.add("okuru_award")
+    if _has_okuru_transport_context(tokens, position, span, sentence):
+        contexts.add("okuru_transport")
+    return next(iter(contexts)) if len(contexts) == 1 else ""
+
 
 def _is_candidate_from_nonstandard_desu_ka_ending(tokens, position, sentence, span):
     """Reject candidates crossing the token-supported final でちか boundary."""
@@ -338,6 +438,12 @@ def build_word_stats(
                 ws.jmdict_verb_compound_occurrences += 1
 
             components = token_components(token)
+            if (lemma == "おくる" and len(components) == 1
+                    and components[0].lemma == "おくる"):
+                context = _okuru_context(tokenized_sentence.tokens, token_position,
+                                         tokenized_sentence.text, span)
+                if context:
+                    components = (replace(components[0], context=context),)
             # A sentence-initial しかし followed by a comma is strong evidence
             # for the discourse conjunction. Keep this source cue separate
             # from the original Sudachi POS and do not infer it on failed spans.

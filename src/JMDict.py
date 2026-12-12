@@ -16,6 +16,12 @@ PRI_BONUS = {
 }
 
 KANA_RE = re.compile(r"[ぁ-んァ-ンー]+")
+OKURU_CONTEXT_FORMS = {
+    "okuru_transport": "送る",
+    "okuru_shipment": "送る",
+    "okuru_gift": "贈る",
+    "okuru_award": "贈る",
+}
 
 # JMdict POS tags that represent nouns.
 NOUN_POS = {
@@ -360,8 +366,12 @@ class JMDict:
             if not category:
                 continue
             conjugation = token.pos[4] if len(token.pos) > 4 else ""
+            okuru_form = (OKURU_CONTEXT_FORMS.get(token.context)
+                          if word == "おくる" else None)
             matches = []
             for index, entry in enumerate(entries):
+                if (okuru_form and not any(k["form"] == okuru_form for k in entry["kanji"])):
+                    continue
                 if not any(r['form'] == token.reading for r in entry['reading']):
                     continue
                 senses, inherited = [], []
@@ -430,6 +440,11 @@ class JMDict:
                                      if has_only_noun_senses(candidate)]
                 if len(noun_only_entries) == 1:
                     return noun_only_entries[0]
+
+        # These verb entries share both reading and conjugation, so frequency
+        # and dictionary order cannot resolve a source occurrence of おくる.
+        if word == "おくる" and component_counts and len(entries) > 1:
+            return None
 
         categories = {"動詞": "verb", "形容詞": "adjective", "副詞": "adverb",
                       "名詞": "noun", "助動詞": "auxiliary", "連体詞": "pre-noun adjectival",

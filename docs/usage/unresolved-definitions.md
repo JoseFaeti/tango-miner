@@ -2,6 +2,12 @@
 
 [Contents](../usage-reference.md)
 
+## Contents
+
+- [Contextual selection](#contextual-selection)
+
+## Contextual selection
+
 
 Candidates without a dictionary definition are written to the existing
 `.dropped.csv` review file, with their examples also marked `review` in the
@@ -26,3 +32,11 @@ without component evidence retain the existing frequency-based lookup. Short
 nouns and other unresolved analyses remain for review. Source-grounded potential forms may use a
 labeled definition derived from an unambiguous matching base verb when the
 full potential form occurs in the source.
+
+For `おくる`, source-aligned evidence of a person being taken to a destination,
+a destination with a benefactive movement construction, or a specific shipment
+object can select `送る`. Explicit gift and award objects can select `贈る`.
+Recipient plus an ordinary object does not identify either entry; such
+occurrences remain unresolved. Contracted forms such as `おくっとけ` retain the
+`おくる` lemma and are resolved only when the surrounding source gives one of
+these cues.
