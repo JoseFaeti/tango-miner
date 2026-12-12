@@ -4,11 +4,17 @@ from src.grammar_rules.helpers import adjacent
 from src.grammar_rules.rules.yougamaiga.index import match_paired_alternatives
 
 
+def _is_negative_adjective(token):
+    negative_forms = ('ない', '無い', 'ねぇ', 'ねえ', 'ねー')
+    return (token['pos'][:1] == ['形容詞']
+            and (token['lemma'] in negative_forms or token['surface'] in negative_forms))
+
+
 def match_youga_youto(tokens):
     pairs = [span for particle in ('が', 'と')
              for span in match_paired_alternatives(tokens, particle)]
     for i, verb in enumerate(tokens):
-        # Sudachi sometimes tags しよう as a noun even after an object.
+        # Sudachi may tag しよう as a noun after an object particle.
         object_shiyou = (
             verb['surface'] == 'しよう' and verb['pos'][:1] == ['名詞']
             and i > 0 and tokens[i - 1]['surface'] == 'を'
@@ -22,18 +28,38 @@ def match_youga_youto(tokens):
             if (not verb['pos'][5].startswith(('連用形', '未然形'))
                     or i + 1 >= len(tokens) or not adjacent(verb, tokens[i + 1])
                     or tokens[i + 1]['surface'] != 'よう'
-                    or tokens[i + 1]['pos'][:1] != ['助動詞']):
+                    or tokens[i + 1]['lemma'] != 'よう'):
+                continue
+            you = tokens[i + 1]
+            if not (you['pos'][:1] == ['助動詞'] or
+                    (you['pos'][:1] == ['接尾辞'] and verb['lemma'] == 'する'
+                     and verb['surface'] == 'し' and verb['pos'][5].startswith('連用形'))):
                 continue
             end += 1
         if end + 1 >= len(tokens):
             continue
         particle = tokens[end + 1]
-        if (particle['surface'] not in ('が', 'と') or particle['pos'][:1] != ['助詞']
+        particle_pos = particle['pos'][:2]
+        connective_particle = particle_pos == ['助詞', '接続助詞']
+        case_particle = particle_pos == ['助詞', '格助詞']
+        valid_particle_pos = (
+            connective_particle
+            or (case_particle and particle['surface'] == 'と')
+            or (case_particle and particle['surface'] == 'が')
+        )
+        if (particle['surface'] not in ('が', 'と') or not valid_particle_pos
                 or not adjacent(tokens[end], particle)):
             continue
-        # Sudachi can misread the item after なかれ as a volitional verb in
-        # an unpunctuated noun list (なかれやくそうとキメラ...).
-        if (particle['surface'] == 'と' and i > 0 and end + 2 < len(tokens)
+        # A negative adjective immediately after が forms 〜ようがない, not
+        # the concessive construction (including colloquial ねぇ spellings).
+        if (particle['surface'] == 'が' and case_particle and end + 2 < len(tokens)
+                and adjacent(particle, tokens[end + 2])
+                and _is_negative_adjective(tokens[end + 2])):
+            continue
+        # A volitional homophone can be selected in an unpunctuated noun list
+        # after a prohibitive clause; the following 格助詞と then joins nouns.
+        if (particle['surface'] == 'と' and particle_pos == ['助詞', '格助詞']
+                and i > 0 and end + 2 < len(tokens)
                 and tokens[i - 1]['surface'] == 'なかれ'
                 and adjacent(tokens[i - 1], verb)
                 and adjacent(particle, tokens[end + 2])
@@ -41,7 +67,8 @@ def match_youga_youto(tokens):
             continue
         if particle['surface'] == 'と' and end + 2 < len(tokens):
             following = tokens[end + 2]
-            if adjacent(particle, following) and following['lemma'] in ('する', '思う', 'おもう'):
+            if (adjacent(particle, following)
+                    and following['lemma'] in ('する', '思う', 'おもう')):
                 continue
         span = (verb['span'][0], particle['span'][1])
         if not any(a <= span[0] and span[1] <= b for a, b in pairs):
