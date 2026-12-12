@@ -17,8 +17,27 @@ def _contains_auxiliary_masu_connective(tokens: list[dict]) -> bool:
             and tuple(particle.get('pos', ())[:2]) == ('助詞', '接続助詞'))
 
 
+def _is_miru_desiderative(tokens: list[dict]) -> bool:
+    """Keep continuative 見る + たい separate from the adverb みたく."""
+    if len(tokens) != 2:
+        return False
+    miru, tai = tokens
+    miru_pos = miru.get('pos', ())
+    tai_pos = tai.get('pos', ())
+    return (
+        miru.get('lemma') in {'みる', '見る'}
+        and len(miru_pos) >= 6 and miru_pos[0] == '動詞'
+        and miru_pos[5].startswith('連用形')
+        and tai.get('surface') == 'たく' and tai.get('lemma') == 'たい'
+        and len(tai_pos) >= 6 and tai_pos[0] == '助動詞'
+        and tai_pos[5].startswith('連用形')
+    )
+
+
 def _crosses_incompatible_grammar(tokens: list[dict], entry) -> bool:
     """Reject lexical readings contradicted by a clear Sudachi boundary."""
+    if _is_miru_desiderative(tokens):
+        return True
     if len(tokens) != 2 or not isinstance(entry, dict):
         return False
     first, second = tokens

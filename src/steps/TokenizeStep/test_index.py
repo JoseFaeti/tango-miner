@@ -2,6 +2,9 @@ import unittest
 from pathlib import Path
 
 from src.Artifact import Artifact
+from src.Grammar import ExcludeGrammarTokensStep, GrammarStep
+from src.grammar_rules.rules.tai.index import RULE as TAI
+from src.grammar_rules.rules.te_miru.index import RULE as TE_MIRU
 from src.Pipeline import Pipeline
 from src.steps.MergeTokensStep.index import get_jmdict
 from src.steps.TokenizeStep.index import (
@@ -168,6 +171,65 @@ class TokenizeStepTests(unittest.TestCase):
         lemmas = [token["lemma"] for token in independent_suffix]
         self.assertIn("損ねる", lemmas)
         self.assertNotIn("見損ねる", lemmas)
+
+    def test_mitaku_compares_as_one_token_and_does_not_merge_miru_tai(self):
+        false_positives = [
+            "入ってみたくなりますか",
+            "呼んでみたくなった",
+            "食べてみたくなる",
+            "見たくなる",
+            "映画をみたくなった",
+        ]
+        comparatives = [
+            "キミみたく寛容な人",
+            "子供みたく泣く",
+            "彼みたく強くなりたい",
+            "夢みたく消えてしまった",
+        ]
+        dictionary = get_jmdict()
+
+        for text in false_positives:
+            with self.subTest(text=text):
+                source = tokenize_raw_sentences(
+                    [text], tag="fixture", source_path=Path("fixture.txt")
+                )[0]
+                grammar = GrammarStep(
+                    rules=(TAI, TE_MIRU), prefer_expressions=True, profiling=False
+                )
+                grammar.process(Artifact([source]))
+                tai_spans = [
+                    (start, end) for rule_id, start, end in grammar.spans.get(0, [])
+                    if rule_id == TAI.id
+                ]
+                self.assertTrue(tai_spans, "the たい auxiliary should remain available")
+                self.assertTrue(any(text[start:end] == "たく" for start, end in tai_spans))
+
+                reserved = ExcludeGrammarTokensStep(grammar).process(
+                    Artifact([source])
+                ).data[0]
+                merged = combine_tokens_jmdict(reserved.tokens, dictionary)
+                self.assertNotIn("みたく", [token["lemma"] for token in merged])
+                self.assertTrue(any(
+                    token["surface"] == "たく" and token["lemma"] == "たい"
+                    for token in merged
+                ))
+
+        for text in comparatives:
+            with self.subTest(text=text):
+                source = tokenize_raw_sentences(
+                    [text], tag="fixture", source_path=Path("fixture.txt")
+                )[0]
+                merged = combine_tokens_jmdict(source.tokens, dictionary)
+                comparative = [
+                    token for token in merged
+                    if token["surface"] == "みたく" and token["lemma"] == "みたく"
+                ]
+                self.assertEqual(len(comparative), 1)
+                self.assertEqual(comparative[0]["pos"][:2], ("形状詞", "助動詞語幹"))
+                self.assertIsNone(comparative[0].get("analysis_rule"))
+
+                words, _ = tokenize([text], tag="fixture")
+                self.assertIn("みたく", words)
 
     def test_repeated_dictionary_verb_compound_survives_frequency_floor(self):
         from src.steps.FilterFrequencyStep.index import filter_useful_words
