@@ -111,6 +111,24 @@ class TokenizeStepTests(unittest.TestCase):
         self.assertIn("\u305f\u304d", words)
         self.assertIn("\u305f\u304d", sentences[0].lemma_surfaces)
 
+    def test_kataki_does_not_create_a_waterfall_occurrence(self):
+        words, sentences = tokenize(["かたきを討つ。", "たきのどうくつ。", "たきの音を聞いた。"])
+
+        self.assertEqual(words["かたき"].frequency, 1)
+        self.assertEqual(words["たき"].frequency, 2)
+        self.assertNotIn("たき", sentences[0].lemma_surfaces)
+        self.assertEqual(sentences[0].lemma_surfaces["かたき"], "かたき")
+        self.assertEqual(
+            [component.surface for component in sentences[0].lemma_components["かたき"]],
+            ["か", "たき"],
+        )
+
+        dictionary = get_jmdict()
+        kataki = dictionary.select_definition_entry("かたき", words["かたき"].component_counts)
+        waterfall = dictionary.select_definition_entry("たき", words["たき"].component_counts)
+        self.assertIn("仇", [item["form"] for item in kataki["kanji"]])
+        self.assertIn("滝", [item["form"] for item in waterfall["kanji"]])
+
     def test_keeps_kana_only_candidates_from_suspended_examples(self):
         """Ambiguous kana remains available for recall-first mining."""
         words, _ = tokenize([
