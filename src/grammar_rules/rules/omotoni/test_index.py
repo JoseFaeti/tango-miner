@@ -16,11 +16,30 @@ class OmotoniTests(unittest.TestCase):
             analyzer = dictionary.Dictionary(config_path='sudachi.config.json', dict='full').create()
         except (ImportError, OSError, RuntimeError) as exc:
             self.skipTest(f'Sudachi full dictionary unavailable: {exc}')
-        cases = {'事実をもとに作る。': 'をもとに', '資料を基に作る。': 'を基に',
-                 '経験を元にした話。': 'を元に', '資料をもとにして作る。': 'をもとに',
-                 '資料をもとにする。': 'をもとに', '本を元に戻す。': 'を元に',
-                 '彼のもとに行く。': None, '資料をもとめる。': None,
-                 '資料を もとに作る。': None}
+        cases = {
+            '事実をもとに作る。': 'をもとに',
+            '資料を基に作る。': 'を基に',
+            '経験を元にした話。': 'を元に',
+            '資料をもとにして作る。': 'をもとに',
+            '資料をもとにする。': 'をもとに',
+            '容疑者の供述を元に、事件の全貌解明を進める。': 'を元に',
+            'データを基に判断する。': 'を基に',
+            '経験をもとに物語を書く。': 'をもとに',
+            '記録を元に戻す方法を考える。': 'を元に',
+            'バランスを元に戻せる。': None,
+            '心を元に戻してくれた。': None,
+            '設定をもとに戻した。': None,
+            '設定を基に戻せなかった。': None,
+            '生命の流れを元にもどしてくれた': None,
+            'スイッチをもとにもどさないと': None,
+            '設定をもとにもどせなかった。': None,
+            '設定を元にもどせる。': None,
+            '本を元に戻す。': None,
+            '本を元に戻すことができる。': None,
+            '彼のもとに行く。': None,
+            '資料をもとめる。': None,
+            '資料を もとに作る。': None,
+        }
         for text, expected in cases.items():
             with self.subTest(text=text):
                 raw = [tok(m.surface(), m.dictionary_form(), m.part_of_speech())
