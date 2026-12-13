@@ -65,6 +65,22 @@ def _has_supported_base_expression(stats, candidates, threshold):
     return False
 
 
+def _direct_naru_dake_adverb_frequency(word, stats):
+    """Count direct adverb tokens supporting lexical なるだけ."""
+    if word != "なるだけ":
+        return 0
+    return sum(
+        count
+        for components, count in stats.component_counts.items()
+        if (
+            len(components) == 1
+            and components[0].surface == word
+            and components[0].pos
+            and components[0].pos[0] == "副詞"
+        )
+    )
+
+
 def filter_useful_words(input: OrderedDict, min_frequency: int, keep_percent: int = 98, progress_handler=None, min_frequency_per_source: float = 1.1) -> OrderedDict:
     total = len(input)
 
@@ -97,13 +113,15 @@ def filter_useful_words(input: OrderedDict, min_frequency: int, keep_percent: in
             stats.jmdict_verb_compound_occurrences >= MIN_DICTIONARY_VERB_COMPOUND_FREQUENCY
             and frequency_per_source >= min_frequency_per_source
         )
+        direct_naru_dake_adverb_frequency = _direct_naru_dake_adverb_frequency(word, stats)
         if ((eligibility_frequency >= threshold and frequency_per_source >= min_frequency_per_source)
                 or repeated_dictionary_verb_compound):
             kept_set(word, stats)
         elif ((eligibility_frequency >= threshold and stats.dictionary_expression_occurrences > 0)
+              or direct_naru_dake_adverb_frequency > 0
               or _has_supported_base_expression(stats, input, threshold)):
             # Preserve dictionary-backed expressions for review when coverage is
-            # low or a sufficiently frequent base expression supports the form.
+            # low, and retain なるだけ when any direct adverb token supports it.
             stats.coverage_review = True
             kept_set(word, stats)
 

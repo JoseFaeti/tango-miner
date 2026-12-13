@@ -64,6 +64,34 @@ class FilterFrequencyStepTests(unittest.TestCase):
         self.assertEqual(list(result), ['expression'])
         self.assertTrue(expression.coverage_review)
 
+    def test_low_coverage_naru_dake_requires_direct_adverb_token_evidence(self):
+        tags = {'source-0', 'source-1'}
+
+        def component(surface, lemma, pos):
+            return TokenComponent(surface, lemma, lemma, surface, (pos, '*'))
+
+        adverb = make_stats(frequency=3, tags=tags, lemma='なるだけ', pos=('副詞', '*'))
+        adverb.component_counts = {
+            (component('なるだけ', 'なるだけ', '副詞'),): 1,
+            (component('なる', 'なる', '動詞'), component('だけ', 'だけ', '助詞')): 2,
+        }
+        composition = make_stats(frequency=3, tags=tags, lemma='なるだけ', pos=('副詞', '*'))
+        composition.component_counts = {
+            (component('なる', 'なる', '動詞'), component('だけ', 'だけ', '助詞')): 3
+        }
+
+        backgrounds = OrderedDict(
+            (f'background-{index}', make_stats(frequency=10)) for index in range(99)
+        )
+        adverb_words = OrderedDict([('なるだけ', adverb), *backgrounds.items()])
+        composition_words = OrderedDict([('なるだけ', composition), *backgrounds.items()])
+        retained = filter_useful_words(adverb_words, 4, keep_percent=98)
+        rejected = filter_useful_words(composition_words, 4, keep_percent=98)
+
+        self.assertIn('なるだけ', retained)
+        self.assertTrue(adverb.coverage_review)
+        self.assertNotIn('なるだけ', rejected)
+
     def test_low_frequency_inflection_is_reviewed_only_with_supported_base(self):
         def component(surface, lemma, pos):
             return TokenComponent(surface, lemma, lemma, surface, (pos, '*'))

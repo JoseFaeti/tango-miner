@@ -11,6 +11,7 @@ from .grammar_guards import (
     _is_inflection_misread_as_noun,
     _is_interrogative_ni_before_naru,
     _is_kigakawatta_predicate,
+    _is_naru_dake_verb_particle,
     _is_particle_boundary_misread,
     _is_past_predicate_misread_as_expression,
     _is_prenominal_entry_in_past_predicate,
@@ -214,6 +215,9 @@ def _merge_candidate(token_list, i, j, combined_text, offsets, jmdict, rejected,
         match_word = complete_kana_noun_entry or jmdict.get_best_entry(token_string)
     if not match_word:
         reject("no_best_entry")
+        return None
+    if _is_naru_dake_verb_particle(token_list, i, j):
+        reject("naru_dake_verb_particle")
         return None
     if _is_interrogative_ni_before_naru(token_list, i, j):
         reject("interrogative_ni_before_naru")

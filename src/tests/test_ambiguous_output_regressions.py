@@ -303,6 +303,130 @@ class AmbiguousOutputRegressionTests(unittest.TestCase):
                     all(token["surface"] == token["lemma"] for token in dictionary_merges)
                 )
 
+    def test_naru_dake_distinguishes_the_adverb_from_verb_particle_compositions(self):
+        negative = (
+            "不幸になるだけ。",
+            "オレたちの不利になるだけだ。",
+            "足手まといになるだけだから。",
+            "強くなるだけでは足りない。",
+            "水に　なるだけでなく、魔よけにもなる。",
+        )
+        for sentence in negative:
+            with self.subTest(sentence=sentence):
+                rejected = []
+                raw = raw_tokens(sentence)
+                merged = combine_tokens_jmdict(raw, self.jmdict, rejected=rejected)
+                self.assertNotIn("なるだけ", [token["lemma"] for token in merged])
+                self.assertTrue(any(token["surface"] == "なる" for token in merged))
+                self.assertTrue(any(
+                    token["surface"] in {"だけ", "だけでなく"} for token in merged
+                ))
+                self.assertTrue(any(
+                    event["reason"] == "naru_dake_verb_particle" for event in rejected
+                ))
+
+        positive = (
+            "なるだけ早く帰ってきてね。",
+            "なるだけお金を使わない。",
+            "なるだけ静かにしてください。",
+        )
+        words, segments = tokenize([*negative, *positive])
+        for sentence, segment in zip(negative, segments[:len(negative)]):
+            with self.subTest(sentence=sentence):
+                self.assertNotIn("なるだけ", segment.lemma_surfaces)
+        for sentence, segment in zip(positive, segments[len(negative):]):
+            with self.subTest(sentence=sentence):
+                self.assertIn("なるだけ", segment.lemma_surfaces)
+                self.assertEqual(segment.lemma_surfaces["なるだけ"], "なるだけ")
+        self.assertEqual(words["なるだけ"].frequency, len(positive))
+        self.assertTrue(all(
+            len(components) == 1 and components[0].pos[0] == "副詞"
+            for components in words["なるだけ"].component_counts
+        ))
+        # あるだけ is independently lexicalized as an expression and remains eligible.
+        available = "虚勢張る親と、電気が消えた家があるだけ。"
+        available_merged = combine_tokens_jmdict(raw_tokens(available), self.jmdict)
+        expression = next(token for token in available_merged if token["lemma"] == "あるだけ")
+        self.assertEqual(expression["analysis_rule"], "jmdict_surface_merge")
+        self.assertEqual([component.surface for component in expression["components"]], ["ある", "だけ"])
+
+    def test_naru_dake_adverb_survives_candidate_pipeline_and_export(self):
+        import csv
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        from src.Artifact import Artifact
+        from src.Expressions import AddExpressionCandidatesStep, ExpressionStep
+        from src.Grammar import (
+            ExcludeGrammarTokensStep,
+            GrammarPositionStep,
+            GrammarStep,
+        )
+        from src.Pipeline import Pipeline
+        from src.steps.AddDefinitionsStep.index import AddDefinitionsStep
+        from src.steps.AttachSentencesStep.index import AttachSentencesStep
+        from src.steps.BuildWordStatsStep.index import BuildWordStatsStep
+        from src.steps.FilterFrequencyStep.index import FilterFrequencyStep
+        from src.steps.LexicalDeduplicationStep.index import LexicalDeduplicationStep
+        from src.steps.MergeTokensStep.index import MergeTokensStep
+        from src.steps.ScoreWordStep.index import ScoreWordStep
+        from src.steps.TokenizeStep.index import RawTokenizeStep
+        from src.steps.WriteOutputStep.index import WriteOutputStep
+
+        positive = (
+            "なるだけ早く帰ってきてね。",
+            "なるだけお金を使わない。",
+            "なるだけ静かにしてください。",
+        )
+        negative = (
+            "不幸になるだけ。",
+            "オレたちの不利になるだけだ。",
+            "足手まといになるだけだから。",
+            "強くなるだけでは足りない。",
+        )
+        expression_step = ExpressionStep()
+        grammar_step = GrammarStep(prefer_expressions=True, profiling=False)
+
+        with TemporaryDirectory() as temporary:
+            output_path = Path(temporary) / "candidates.csv"
+            pipeline = Pipeline([
+                RawTokenizeStep(),
+                expression_step,
+                grammar_step,
+                ExcludeGrammarTokensStep(grammar_step),
+                MergeTokensStep(),
+                GrammarPositionStep(grammar_step),
+                BuildWordStatsStep(merge_potential_forms=True),
+                AddExpressionCandidatesStep(expression_step),
+                LexicalDeduplicationStep(),
+                FilterFrequencyStep(4, keep_percent=98, min_frequency_per_source=1.1),
+                AddDefinitionsStep(),
+                ScoreWordStep(),
+                AttachSentencesStep(),
+                WriteOutputStep(output_path),
+            ])
+            result = pipeline.run(Artifact([(
+                Path("naru_dake_[fixture].txt"), [*positive, *negative],
+            )]))
+
+            self.assertIn("なるだけ", result.data)
+            candidate = result.data["なるだけ"]
+            self.assertEqual(candidate.frequency, len(positive))
+            self.assertTrue(candidate.definition)
+            self.assertTrue(candidate.jmdict_definition)
+            self.assertFalse(candidate.needs_review)
+            self.assertEqual(sum(candidate.component_counts.values()), len(positive))
+            self.assertTrue(all(
+                len(components) == 1 and components[0].pos[0] == "副詞"
+                for components in candidate.component_counts
+            ))
+
+            with output_path.open(encoding="utf-8", newline="") as output_file:
+                self.assertTrue(any(row[1] == "なるだけ" for row in csv.reader(output_file)))
+            dropped_path = output_path.with_name("candidates.dropped.csv")
+            with dropped_path.open(encoding="utf-8", newline="") as dropped_file:
+                self.assertFalse(any(row[1] == "なるだけ" for row in csv.reader(dropped_file)))
+
     def test_grammatical_boundaries_do_not_create_unrelated_words(self):
         cases = {
             "できないし困る。": ("ないし", "ない"),

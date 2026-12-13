@@ -88,6 +88,14 @@ A continuative verb stem after genitive の is recovered as a noun when its
 exact kanji spelling has one single-reading, noun-only JMdict entry, as in
 世界の成り立ち. The recovered reading comes from that entry, and the original
 verb component remains as evidence; predicate continuations remain verbal.
+The adverb なるだけ remains available when Sudachi recognizes it as one adverb.
+When Sudachi instead emits verb なる + particle だけ, a preceding lexical
+complement marked by に or an inflected adjective such as 強く keeps the
+compositional verb and particle separate. The related expression あるだけ
+remains eligible because its dictionary meaning can match the composition. At
+least one direct single-token なるだけ adverb occurrence preserves the lexical
+candidate under coverage review when the corpus-wide frequency cutoff would
+otherwise remove it; compositional verb + particle evidence does not trigger that exception.
 Kana そなえる following a direct flower object is assigned to 供える,
 while its original analyzer token remains available as source evidence.
 Dictionary-backed adjectival nouns such as いわくありげ can also be recovered

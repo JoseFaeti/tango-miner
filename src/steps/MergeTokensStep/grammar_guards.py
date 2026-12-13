@@ -249,6 +249,61 @@ def _is_interrogative_ni_before_naru(tokens, start, end):
     )
 
 
+def _is_naru_dake_verb_particle(tokens, start, end):
+    """Keep compositional verb なる + particle だけ separate from the adverb."""
+    if end - start != 2:
+        return False
+    verb, particle = tokens[start:end]
+    if (verb.get('surface') != 'なる' or verb.get('lemma') != 'なる'
+            or verb.get('pos', (None,))[0] != '動詞'
+            or particle.get('surface') != 'だけ'
+            or tuple(particle.get('pos', ())[:2]) != ('助詞', '副助詞')):
+        return False
+
+    previous_index = start - 1
+    while previous_index >= 0:
+        candidate = tokens[previous_index]
+        candidate_pos = candidate.get('pos', ())
+        if ((candidate_pos and candidate_pos[0] == '空白')
+                or (candidate.get('surface') and candidate['surface'].isspace())):
+            previous_index -= 1
+            continue
+        break
+    previous = tokens[previous_index] if previous_index >= 0 else None
+    previous_pos = previous.get('pos', ()) if previous else ()
+    if (previous_pos and previous_pos[0] == '形容詞' and len(previous_pos) > 5
+            and previous_pos[5].startswith('連用形')):
+        return True
+
+    if previous is None or previous.get('surface') != 'に':
+        return False
+    marker_pos = previous_pos
+    has_ni_marker = (
+        (marker_pos and marker_pos[0] == '助動詞' and previous.get('lemma') == 'だ')
+        or tuple(marker_pos[:2]) == ('助詞', '格助詞')
+    )
+    if not has_ni_marker:
+        return False
+
+    complement_index = previous_index - 1
+    while complement_index >= 0:
+        candidate = tokens[complement_index]
+        candidate_pos = candidate.get('pos', ())
+        if ((candidate_pos and candidate_pos[0] == '空白')
+                or (candidate.get('surface') and candidate['surface'].isspace())):
+            complement_index -= 1
+            continue
+        break
+    if complement_index < 0:
+        return False
+    complement = tokens[complement_index]
+    complement_pos = complement.get('pos', ())
+    has_lexical_complement = bool(
+        complement_pos and complement_pos[0] in {'名詞', '形状詞', '形容詞', '接尾辞', '副詞'}
+    )
+    return has_lexical_complement
+
+
 def _is_inflection_misread_as_noun(tokens, start, end, entry):
     """Keep a verb and passive auxiliary when a following inflection confirms it."""
     if end - start != 2 or end >= len(tokens) or not isinstance(entry, dict):

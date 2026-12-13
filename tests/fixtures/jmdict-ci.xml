@@ -6554,6 +6554,32 @@
     </sense>
   </entry>
   <entry>
+    <ent_seq>1375630</ent_seq>
+    <k_ele>
+      <keb>成る丈</keb>
+      <ke_inf>rarely used kanji form</ke_inf>
+    </k_ele>
+    <k_ele>
+      <keb>成るたけ</keb>
+      <ke_inf>search-only kanji form</ke_inf>
+    </k_ele>
+    <r_ele>
+      <reb>なるたけ</reb>
+    </r_ele>
+    <r_ele>
+      <reb>なるだけ</reb>
+    </r_ele>
+    <sense>
+      <pos>adverb (fukushi)</pos>
+      <xref>なるべく</xref>
+      <misc>word usually written using kana alone</misc>
+      <gloss xml:lang="eng">as (much) as possible</gloss>
+      <gloss xml:lang="eng">as (much) as one can</gloss>
+      <gloss xml:lang="eng">wherever practicable</gloss>
+      <gloss xml:lang="eng">if possible</gloss>
+    </sense>
+  </entry>
+  <entry>
     <ent_seq>1380840</ent_seq>
     <k_ele>
       <keb>西</keb>
@@ -19240,6 +19266,33 @@
       <gloss xml:lang="eng">and</gloss>
       <gloss xml:lang="eng">so</gloss>
       <gloss xml:lang="eng">then</gloss>
+    </sense>
+  </entry>
+  <entry>
+    <ent_seq>2425130</ent_seq>
+    <k_ele>
+      <keb>有るだけ</keb>
+    </k_ele>
+    <k_ele>
+      <keb>在るだけ</keb>
+    </k_ele>
+    <k_ele>
+      <keb>有るたけ</keb>
+    </k_ele>
+    <k_ele>
+      <keb>在るたけ</keb>
+    </k_ele>
+    <r_ele>
+      <reb>あるだけ</reb>
+    </r_ele>
+    <r_ele>
+      <reb>あるたけ</reb>
+    </r_ele>
+    <sense>
+      <pos>expressions (phrases, clauses, etc.)</pos>
+      <gloss xml:lang="eng">all that one has</gloss>
+      <gloss xml:lang="eng">all that there is</gloss>
+      <gloss xml:lang="eng">the whole</gloss>
     </sense>
   </entry>
   <entry>
