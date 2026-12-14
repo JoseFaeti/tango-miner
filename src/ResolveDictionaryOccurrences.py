@@ -120,6 +120,11 @@ def resolve_cards(dictionary, words, sentences, tokenized, before, after, *, dia
                         if source is None:
                             source = SourceContext(original)
                         source_window = source.window(span, components, 6, 4)
+                        if source_window and len(surface) <= 2:
+                            exclusion_reason = source.larger_dictionary_span_exclusion_reason(
+                                span, components, dictionary
+                            )
+                            source_window = (*source_window, exclusion_reason)
                 cache_key = word, surface, components, aligned, source_window
                 selected = selection_cache.get(cache_key)
                 if selected is None:

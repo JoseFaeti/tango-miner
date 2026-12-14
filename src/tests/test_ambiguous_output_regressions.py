@@ -7,7 +7,12 @@ silently changes the displayed source form into an unrelated dictionary word.
 """
 
 import unittest
+from pathlib import Path
 
+from src.RunConfig import SentencesConfig
+from src.steps.AddDefinitionsStep.index import add_and_filter_for_definitions
+from src.steps.AttachSentencesStep.index import attach_sentences
+from src.steps.BuildWordStatsStep.index import build_word_stats
 from src.steps.FilterFrequencyStep.index import filter_useful_words
 from src.steps.MergeTokensStep.index import combine_tokens_jmdict, get_jmdict
 from src.steps.TokenizeStep.index import (
@@ -15,7 +20,10 @@ from src.steps.TokenizeStep.index import (
     get_tokenizer,
     sudachi_node_to_dict,
     tokenize,
+    tokenize_raw_sentences,
 )
+from src.TokenizedSentence import TokenizedSentence
+from src.TokenProvenance import token_components
 
 
 def raw_tokens(text: str) -> list[dict]:
@@ -29,6 +37,78 @@ class AmbiguousOutputRegressionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.jmdict = get_jmdict()
+
+    def test_ichi_numeric_tokens_do_not_become_position_without_source_evidence(self):
+        texts = (
+            'いちんち中一人って、考えてみたら寂しいよね。',
+            'みんなでかけっこをするのがいちなん楽しい！',
+            'だいちのさけめでばくはつしたポンコツにんぎょうでち！',
+            '現在の位置を確認する。',
+            '正しいいちに戻してください。',
+            'いちを少しずらしてください。',
+        )
+        raw = tokenize_raw_sentences(list(texts), tag='fixture', source_path=Path('fixture.txt'))
+        merged = [
+            TokenizedSentence(
+                sentence.text, sentence.tag, sentence.origin,
+                combine_tokens_jmdict(sentence.tokens, self.jmdict),
+            )
+            for sentence in raw
+        ]
+        words, sentences = build_word_stats(merged)
+        resolved_words, _, _ = add_and_filter_for_definitions(
+            words, lambda *args: None, None, diagnostics=True,
+            sentences=sentences, tokenized=merged,
+        )
+        ichi_stats = resolved_words['いち']
+        ichi = ichi_stats.dictionary_resolution
+        self.assertEqual(words['いち'].frequency, 5)
+        self.assertEqual(ichi.entries['1160790']['confirmed'], 1)
+        self.assertEqual(ichi.entries['1587310']['confirmed'], 2)
+        self.assertEqual(ichi.confirmed, 3)
+        self.assertEqual(
+            [occurrence['confirmed'] for occurrence in ichi.occurrence_diagnostics],
+            [None, '1160790', None, '1587310', '1587310'],
+        )
+        contracted = ichi.occurrence_diagnostics[0]
+        self.assertEqual(
+            contracted['excluded']['1160790'],
+            ['attested_lexical_variant_span'],
+        )
+        embedded = ichi.occurrence_diagnostics[2]
+        self.assertEqual(embedded['excluded']['1587310'], ['embedded_dictionary_span'])
+
+        self.assertEqual(
+            self.jmdict.get_best_entry('位置')['ent_seq'],
+            '1587310',
+        )
+        self.assertEqual(words['位置'].frequency, 1)
+        self.assertIn(
+            'position',
+            self.jmdict.get_most_common_definition(
+                '位置', component_counts=words['位置'].component_counts,
+            ).lower(),
+        )
+        numeric_token = next(token for token in raw[0].tokens if token['surface'] == 'いち')
+        numeric_components = {token_components(numeric_token): 1}
+        self.assertEqual(
+            self.jmdict.select_definition_entry('いち', numeric_components)['ent_seq'],
+            '1160790',
+        )
+
+        attach_sentences(resolved_words, sentences, config=SentencesConfig(max_sentences=10))
+        attached_examples = {sentence.text for sentence in ichi_stats.sentences}
+        self.assertEqual(attached_examples, {texts[1], texts[4], texts[5]})
+        self.assertNotIn(texts[0], attached_examples)
+        self.assertNotIn(texts[2], attached_examples)
+        self.assertIn('one; 1', ichi_stats.definition)
+        self.assertIn('position', ichi_stats.definition.lower())
+        self.assertIn(
+            'position',
+            resolved_words['位置'].definition.lower(),
+        )
+        position_examples = {sentence.text for sentence in resolved_words['位置'].sentences}
+        self.assertEqual(position_examples, {texts[3]})
 
     def test_classical_adjectives_do_not_create_shikaru(self):
         cases = (('くくっ、驕れる者も久しからずってやつだ。', '久しい'),

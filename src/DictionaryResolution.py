@@ -7,6 +7,7 @@ from dataclasses import dataclass, replace
 from hashlib import sha256
 from unicodedata import name, normalize
 
+from src.JMDict import KANA_RE, has_only_noun_senses
 from src.steps.TokenizeStep.index import kata_to_hira
 from src.TokenProvenance import token_components
 
@@ -31,6 +32,9 @@ PLACE_GLOSS_TERMS = (
     "country", "mountain", "recess", "valley", "island", "city", "town", "village",
     "river", "lake", "sea",
 )
+# Exact, attested source spellings mapped to a dictionary reading for span checks;
+# they are recognized as lexical units but never rewritten in source text.
+ATTESTED_KANA_SPAN_VARIANTS = {"いちんち": "いちにち"}
 
 
 def spelling_characters(text):
@@ -117,6 +121,8 @@ def pos_matches(pos, tags):
         return None
     tags = tuple(tag.lower() for tag in tags)
     category = pos[0] if pos else ""
+    if category == "名詞" and len(pos) > 1 and pos[1] == "数詞":
+        return any(tag.startswith("numeric") for tag in tags)
     if category == "動詞":
         conjugation = pos[4] if len(pos) > 4 else ""
         for prefix, english in (("五段", "godan verb"), ("上一段", "ichidan verb"),
@@ -169,6 +175,12 @@ class DirectResolver:
     def resolve(self, word, entries, surface, components, *, aligned, source_context=None):
         if not aligned or not components:
             return Resolution(tuple(EntryMatch(key, ()) for key in entries))
+        if source_context and len(source_context) > 2 and source_context[2]:
+            reason = source_context[2]
+            if not isinstance(reason, str):
+                reason = "embedded_dictionary_span"
+            excluded = tuple((key, reason) for key in sorted(entries))
+            return Resolution((), excluded)
         single = components[0] if len(components) == 1 else None
         reading = kata_to_hira(single.reading) if single else ""
         pos = single.pos if single else ()
@@ -206,6 +218,8 @@ class DirectResolver:
         if not spelling and source_context:
             contextual = self._select_source_context_entry(entries, eligible, components, source_context)
             if contextual:
+                excluded = [(key, reason) for key, reason in excluded
+                            if key != contextual.entry_id]
                 excluded.extend((key, "source_context") for key in entries if key != contextual.entry_id)
                 return Resolution((contextual,), tuple(sorted(excluded)), contextual,
                                   self.source_context_name, source_spelling=spelling)
@@ -216,9 +230,15 @@ class DirectResolver:
                           source_spelling=spelling)
 
     def _select_source_context_entry(self, entries, eligible, components, source_context):
-        if len(components) != 1 or len(eligible) < 2:
+        if len(components) != 1:
             return None
-        left, right = source_context
+        left, right = source_context[:2]
+        if self._is_position_context(left, right):
+            places = self._place_entries(entries, components[0])
+            if len(places) == 1:
+                return places[0]
+        if len(eligible) < 2:
+            return None
         if self._is_place_object_context(left, right):
             places = [self._place_match(match) for match in eligible]
             places = [match for match in places if match]
@@ -235,6 +255,35 @@ class DirectResolver:
             if len(normalized) == 1:
                 return normalized[0]
         return None
+
+    def _place_entries(self, entries, target):
+        reading = kata_to_hira(target.reading)
+        places = []
+        for key, entry in entries.items():
+            senses, _reason = applicable_senses(entry, None, reading, ("名詞",))
+            match = self._place_match(EntryMatch(key, senses))
+            if match and match.senses:
+                places.append(match)
+        return places
+
+    @staticmethod
+    def _is_position_context(left, right):
+        if right and right[0].surface == "を":
+            for token in right[1:]:
+                if token.pos and token.pos[0] == "副詞":
+                    continue
+                if (token.pos and token.pos[0] == "動詞"
+                        and token.lemma in {"ずらす", "動かす", "移す", "移動する", "調整する"}):
+                    return True
+                break
+
+        if (len(right) < 2 or right[0].surface != "に"
+                or not right[1].pos or right[1].pos[0] != "動詞"
+                or right[1].lemma not in {"戻す", "戻る"}):
+            return False
+        left_cues = {token.lemma for token in left[-3:]}
+        left_cues.update(token.surface for token in left[-3:])
+        return bool(left_cues & {"正しい", "正し", "元", "もと", "本来"})
 
     @staticmethod
     def _is_adjectival_context(left, right, target):
@@ -351,8 +400,10 @@ class SourceContext:
 
     def __init__(self, sentence):
         self.origin = sentence.origin
+        self.text = sentence.text
         cursor = 0
         self.tokens = []
+        self.spans = []
         self.starts = {}
         self.ends = {}
         for token in sentence.tokens:
@@ -365,6 +416,7 @@ class SourceContext:
                 cursor = end
                 self.starts[start] = len(self.tokens)
                 self.tokens.append(component)
+                self.spans.append((start, end))
                 self.ends[end] = len(self.tokens)
 
     def key(self, span, components, before, after):
@@ -393,6 +445,52 @@ class SourceContext:
         left = tuple(self.tokens[max(0, start - before):start])
         right = tuple(self.tokens[end:min(len(self.tokens), end + after)])
         return left, right
+
+    def larger_dictionary_span_exclusion_reason(self, span, components, dictionary):
+        """Return a reason when exact source evidence embeds a short kana token."""
+        if not span or len(components) != 1 or len(components[0].surface) > 2:
+            return None
+        start = self.starts.get(span[0], -1)
+        end = self.ends.get(span[1], -1)
+        if start < 0 or end != start + 1:
+            return None
+
+        lexical_pos = {"名詞", "形状詞", "副詞", "助動詞", "接頭辞", "接尾辞"}
+        first_min = max(0, start - 2)
+        last_max = min(len(self.tokens), end + 2)
+        for first in range(first_min, start + 1):
+            for last in range(end, last_max + 1):
+                if first == start and last == end:
+                    continue
+                tokens = self.tokens[first:last]
+                source_start, _ = self.spans[first]
+                _, source_end = self.spans[last - 1]
+                surface = self.text[source_start:source_end]
+                if (len(surface) <= len(components[0].surface)
+                        or surface != "".join(token.surface for token in tokens)
+                        or KANA_RE.fullmatch(surface) is None):
+                    continue
+
+                variant_reading = ATTESTED_KANA_SPAN_VARIANTS.get(surface)
+                if variant_reading and any(
+                    applicable_senses(entry, None, variant_reading, ("名詞",))[0]
+                    for entry in dictionary.lookup_word(variant_reading)
+                ):
+                    return "attested_lexical_variant_span"
+
+                if any(not token.pos or token.pos[0] not in lexical_pos for token in tokens):
+                    continue
+                readings = "".join(kata_to_hira(token.reading) for token in tokens)
+                if not readings:
+                    continue
+                if any(
+                    has_only_noun_senses(entry)
+                    and any(kata_to_hira(reading["form"]) == readings
+                            for reading in entry.get("reading", ()))
+                    for entry in dictionary.lookup_word(surface)
+                ):
+                    return "embedded_dictionary_span"
+        return None
 
     @staticmethod
     def normalized_window(tokens):

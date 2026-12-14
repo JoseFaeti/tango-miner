@@ -157,8 +157,15 @@ For kana homographs, Sudachi's normalized orthographic form is retained separate
 from its lemma. It can select an entry when aligned source context supports that
 grammatical use, such as a na-adjectival modifier or a predicate describing a
 verbal clause. Place-selecting object contexts can support a unique JMdict place
-sense. A copula, reading, POS, or normalized form alone does not resolve entries
-that remain plausible in context. Review signals remain available in diagnostics.
+sense. Numeric noun tokens are matched to numeric senses; a short kana reading
+such as いち does not select a mixed noun/verb entry like 位置 by JMdict priority
+alone. A place sense can still be selected when aligned source context supports
+it, as in 正しいいちに戻す or いちを少しずらす. A short token contained in an
+exact, aligned, dictionary-backed noun span is not assigned independently. The
+exact colloquial form いちんち is also recognized as a lexical span for the
+dictionary reading いちにち; the source spelling is preserved. A copula,
+reading, POS, or normalized form alone does not resolve entries that remain
+plausible in context. Review signals remain available in diagnostics.
 Standalone proper nouns remain filtered earlier in the pipeline, a known gap in
 recall.
 

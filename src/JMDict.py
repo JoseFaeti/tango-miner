@@ -358,6 +358,8 @@ class JMDict:
             category = {"動詞": "verb", "形容詞": "adjective (keiyoushi)",
                         "副詞": "adverb", "名詞": "noun",
                         "助動詞": "auxiliary", "連体詞": "pre-noun adjectival"}.get(pos)
+            if pos == "名詞" and len(token.pos) > 1 and token.pos[1] == "数詞":
+                category = "numeric"
             if word == "こら" and pos == "感動詞":
                 category = "interjection"
             if (word == 'しかし' and pos == '接続詞'
@@ -460,6 +462,9 @@ class JMDict:
                     continue
                 reading_match = bool(token.reading and any(r['form'] == token.reading for r in entry['reading']))
                 category = categories.get(token.pos[0]) if token.pos else None
+                if (token.pos and token.pos[0] == "名詞" and len(token.pos) > 1
+                        and token.pos[1] == "数詞"):
+                    category = "numeric"
                 pos_match = bool(category and any(
                     (tag.lower().startswith(category) if category != 'verb' else
                      'verb' in tag.lower() and not tag.lower().startswith(('adverb', 'noun', 'auxiliary')))
