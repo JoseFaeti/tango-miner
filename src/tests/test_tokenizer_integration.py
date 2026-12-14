@@ -43,6 +43,36 @@ class TokenizerIntegrationTests(unittest.TestCase):
         # These tests deliberately exercise the real Sudachi and JMdict data.
         cls.jmdict = get_jmdict()
 
+    def test_duplicate_do_prefix_does_not_create_dokeru_candidate(self):
+        text = 'タウンにもどって、どどけてあげようよ。'
+        raw = tokenize_sentence(text)
+        prefix_index = next(i for i, token in enumerate(raw) if token['surface'] == 'ど')
+        prefix, verb, connective = raw[prefix_index:prefix_index + 3]
+        self.assertEqual(prefix['pos'][0], '接頭辞')
+        self.assertEqual((verb['surface'], verb['lemma'], verb['pos'][0]), ('どけ', 'どける', '動詞'))
+        self.assertTrue(verb['pos'][5].startswith('連用形'))
+        self.assertEqual((connective['surface'], connective['pos'][:2]), ('て', ('助詞', '接続助詞')))
+
+        merged = combine_tokens_jmdict(raw, self.jmdict)
+        self.assertEqual(
+            [(token['surface'], token['lemma']) for token in merged[prefix_index:prefix_index + 3]],
+            [('ど', 'ど'), ('どけ', 'どける'), ('て', 'て')],
+        )
+        words, _ = build_word_stats([
+            TokenizedSentence(text, 'fixture', Path('fixture.txt'), merged),
+        ])
+        self.assertNotIn('どける', words)
+        self.assertIn('もどる', words)
+
+        for valid_text in ('石をどけておいて。', '岩をどけられる。'):
+            with self.subTest(valid_text=valid_text):
+                valid_raw = tokenize_sentence(valid_text)
+                valid_merged = combine_tokens_jmdict(valid_raw, self.jmdict)
+                valid_words, _ = build_word_stats([
+                    TokenizedSentence(valid_text, 'fixture', Path('fixture.txt'), valid_merged),
+                ])
+                self.assertEqual(valid_words['どける'].frequency, 1)
+
     def test_nakushite_verb_is_not_dictionary_expression(self):
         for text in ('川に落ちたときになくしてしまった。',
                      'やる気をなくして寝てばかり。',

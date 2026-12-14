@@ -253,6 +253,36 @@ def _is_short_kana_noun_inside_auxiliary_suffix(tokens, position, sentence, span
     )
 
 
+def _is_duplicated_do_prefix_verb(tokens, position, sentence, span):
+    """Reject どける when Sudachi analyzes a duplicated ど as a prefix."""
+    token = tokens[position]
+    surface = token.get("surface", "")
+    pos = token.get("pos", ())
+    if (position == 0 or span[0] < 0 or (token.get("base_form") or token.get("lemma")) != "どける"
+            or not pos or pos[0] != "動詞" or len(pos) < 6
+            or not pos[5].startswith("連用形") or surface[:1] != "ど"
+            or token.get("analysis_rule") or token.get("components")):
+        return False
+
+    previous = tokens[position - 1]
+    previous_pos = previous.get("pos", ())
+    previous_surface = previous.get("surface", "")
+    if (not previous_pos or previous_pos[0] != "接頭辞" or previous_surface != "ど"
+            or span[0] == 0 or sentence[span[0] - 1:span[0]] != previous_surface
+            or sentence[span[0]:span[1]] != surface or position + 1 >= len(tokens)):
+        return False
+
+    following = tokens[position + 1]
+    following_pos = following.get("pos", ())
+    following_surface = following.get("surface", "")
+    return (
+        len(following_pos) > 1
+        and tuple(following_pos[:2]) == ("助詞", "接続助詞")
+        and following_surface == "て"
+        and sentence[span[1]:].startswith(following_surface)
+    )
+
+
 class PotentialFormResolver:
     """Resolve analyzer-supported potentials only when no independent entry exists."""
 
@@ -402,8 +432,10 @@ def build_word_stats(
             if useful is None:
                 useful = not is_useless(token, allow_dictionary_noun=allow_dictionary_noun)
                 usefulness_cache[key] = useful
-            if (not useful or _is_short_kana_noun_inside_auxiliary_suffix(
-                    tokenized_sentence.tokens, token_position, tokenized_sentence.text, span)):
+            if (not useful or _is_duplicated_do_prefix_verb(
+                    tokenized_sentence.tokens, token_position, tokenized_sentence.text, span)
+                    or _is_short_kana_noun_inside_auxiliary_suffix(
+                        tokenized_sentence.tokens, token_position, tokenized_sentence.text, span)):
                 continue
             if _is_candidate_from_nonstandard_desu_ka_ending(
                     tokenized_sentence.tokens, token_position, tokenized_sentence.text, span):

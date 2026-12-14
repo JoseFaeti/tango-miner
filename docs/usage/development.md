@@ -40,6 +40,9 @@ components remain available as evidence. Other analyses remain unchanged.
 Token repair distinguishes contracted やってける (auxiliary いける) and
 predicate-attached けっども (けれども) from the verb ける (蹴る), retaining
 original components. Verb-supported kicking inflections remain eligible.
+An immediately repeated, source-aligned `ど` prefix before continuative `どける`
+is omitted from collection when followed by connective `て`; ordinary `どける`
+forms remain eligible.
 The contraction repair currently covers terminal てける / でける only; it
 does not add potential forms to the 〜ていく grammar card.
 Kana しょうめい before する or できる is recovered as an ambiguous compound,
