@@ -1,0 +1,7 @@
+[mcp_servers.tango_miner]
+command = "python"
+args = ["-B", "-m", "agent_commands.mcp"]
+cwd = "."
+env_vars = ["TANGO_MINER_RUNS_DIR"]
+startup_timeout_sec = 20
+tool_timeout_sec = 55
