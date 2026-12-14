@@ -49,11 +49,14 @@ tests determine actual behavior when documentation is stale.
 - Do not start a full corpus pipeline run without explicit user authorization
   or mutate Anki during these runs. Follow the agent run procedure in
   `docs/usage/running.md`.
-- Before a task, check whether a script in `scripts/` can perform it. If none
-  exists, strongly consider creating a reusable script. In particular, prefer
-  reusable scripts for querying and inspecting output, such as searching for a
-  word or other criteria. Avoid unnecessary long-running work and
-  avoid lengthy ad hoc code when a single script would suffice.
+- The [project MCP server](docs/usage/project-mcp.md) exposes existing scripts
+  and utilities. Check the available MCP tools before searching for scripts or
+  implementing equivalent functionality, and prefer an appropriate existing
+  tool. Run scripts directly when MCP is unavailable or lacks the operation.
+  When adding or modifying reusable automation, evaluate whether to update MCP.
+  If no suitable tool or script exists, strongly consider a reusable script,
+  especially for targeted output inspection. Avoid unnecessary long-running
+  work and lengthy ad hoc code when a single script would suffice.
 - Preserve each existing file's line endings when editing. Avoid line-ending-only
   diffs, and check the diff for unintended newline changes before finishing.
 - Write and read text files with explicit UTF-8 encoding. On Windows, avoid
