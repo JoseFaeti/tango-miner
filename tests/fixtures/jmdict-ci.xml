@@ -2027,6 +2027,72 @@
     </sense>
   </entry>
   <entry>
+    <ent_seq>1160790</ent_seq>
+    <k_ele>
+      <keb>一</keb>
+      <ke_pri>ichi1</ke_pri>
+      <ke_pri>news2</ke_pri>
+      <ke_pri>nf33</ke_pri>
+    </k_ele>
+    <k_ele>
+      <keb>１</keb>
+    </k_ele>
+    <k_ele>
+      <keb>壱</keb>
+    </k_ele>
+    <k_ele>
+      <keb>弌</keb>
+    </k_ele>
+    <k_ele>
+      <keb>壹</keb>
+      <ke_inf>word containing out-dated kanji or kanji usage</ke_inf>
+    </k_ele>
+    <r_ele>
+      <reb>いち</reb>
+      <re_pri>ichi1</re_pri>
+      <re_pri>news2</re_pri>
+      <re_pri>nf33</re_pri>
+    </r_ele>
+    <sense>
+      <pos>numeric</pos>
+      <pos>prefix</pos>
+      <s_inf>壱, 弌 and 壹 are used in legal documents</s_inf>
+      <gloss xml:lang="eng">one</gloss>
+      <gloss xml:lang="eng">1</gloss>
+    </sense>
+    <sense>
+      <pos>nouns which may take the genitive case particle 'no'</pos>
+      <pos>suffix</pos>
+      <gloss xml:lang="eng">best</gloss>
+    </sense>
+    <sense>
+      <pos>nouns which may take the genitive case particle 'no'</pos>
+      <gloss xml:lang="eng">first</gloss>
+      <gloss xml:lang="eng">foremost</gloss>
+    </sense>
+    <sense>
+      <pos>noun (common) (futsuumeishi)</pos>
+      <gloss xml:lang="eng">beginning</gloss>
+      <gloss xml:lang="eng">start</gloss>
+    </sense>
+    <sense>
+      <pos>noun, used as a prefix</pos>
+      <s_inf>before a noun</s_inf>
+      <gloss xml:lang="eng">a (single)</gloss>
+      <gloss xml:lang="eng">one (of many)</gloss>
+    </sense>
+    <sense>
+      <pos>noun (common) (futsuumeishi)</pos>
+      <xref>エース・1</xref>
+      <field>card games</field>
+      <gloss xml:lang="eng">ace</gloss>
+    </sense>
+    <sense>
+      <pos>noun (common) (futsuumeishi)</pos>
+      <gloss xml:lang="eng">bottom string (on a shamisen, etc.)</gloss>
+    </sense>
+  </entry>
+  <entry>
     <ent_seq>1160930</ent_seq>
     <k_ele>
       <keb>一に</keb>
@@ -7698,6 +7764,28 @@
     </sense>
   </entry>
   <entry>
+    <ent_seq>1414520</ent_seq>
+    <k_ele>
+      <keb>大地</keb>
+      <ke_pri>ichi1</ke_pri>
+      <ke_pri>news1</ke_pri>
+      <ke_pri>nf09</ke_pri>
+    </k_ele>
+    <r_ele>
+      <reb>だいち</reb>
+      <re_pri>ichi1</re_pri>
+      <re_pri>news1</re_pri>
+      <re_pri>nf09</re_pri>
+    </r_ele>
+    <sense>
+      <pos>noun (common) (futsuumeishi)</pos>
+      <gloss xml:lang="eng">earth</gloss>
+      <gloss xml:lang="eng">ground</gloss>
+      <gloss xml:lang="eng">the solid earth</gloss>
+      <gloss xml:lang="eng">the (vast) land</gloss>
+    </sense>
+  </entry>
+  <entry>
     <ent_seq>1415510</ent_seq>
     <k_ele>
       <keb>鷹</keb>
@@ -11290,6 +11378,43 @@
     </sense>
   </entry>
   <entry>
+    <ent_seq>1576260</ent_seq>
+    <k_ele>
+      <keb>一日</keb>
+      <ke_pri>ichi1</ke_pri>
+    </k_ele>
+    <k_ele>
+      <keb>１日</keb>
+      <ke_pri>spec1</ke_pri>
+    </k_ele>
+    <r_ele>
+      <reb>いちにち</reb>
+      <re_pri>ichi1</re_pri>
+      <re_pri>spec1</re_pri>
+    </r_ele>
+    <r_ele>
+      <reb>いちじつ</reb>
+    </r_ele>
+    <sense>
+      <pos>noun (common) (futsuumeishi)</pos>
+      <pos>adverb (fukushi)</pos>
+      <gloss xml:lang="eng">one day</gloss>
+    </sense>
+    <sense>
+      <stagr>いちにち</stagr>
+      <pos>adverb (fukushi)</pos>
+      <pos>noun (common) (futsuumeishi)</pos>
+      <gloss xml:lang="eng">all day (long)</gloss>
+      <gloss xml:lang="eng">the whole day</gloss>
+      <gloss xml:lang="eng">from morning till night</gloss>
+    </sense>
+    <sense>
+      <pos>noun (common) (futsuumeishi)</pos>
+      <xref>１日・ついたち</xref>
+      <gloss xml:lang="eng">first day of the month</gloss>
+    </sense>
+  </entry>
+  <entry>
     <ent_seq>1576460</ent_seq>
     <k_ele>
       <keb>卯</keb>
@@ -12278,6 +12403,40 @@
       <misc>word usually written using kana alone</misc>
       <s_inf>follows a verb in "-te" form</s_inf>
       <gloss xml:lang="eng">to get someone to do something</gloss>
+    </sense>
+  </entry>
+  <entry>
+    <ent_seq>1587310</ent_seq>
+    <k_ele>
+      <keb>位置</keb>
+      <ke_pri>ichi1</ke_pri>
+      <ke_pri>news1</ke_pri>
+      <ke_pri>nf04</ke_pri>
+    </k_ele>
+    <k_ele>
+      <keb>位地</keb>
+      <ke_inf>rarely used kanji form</ke_inf>
+    </k_ele>
+    <r_ele>
+      <reb>いち</reb>
+      <re_pri>ichi1</re_pri>
+      <re_pri>news1</re_pri>
+      <re_pri>nf04</re_pri>
+    </r_ele>
+    <sense>
+      <pos>noun (common) (futsuumeishi)</pos>
+      <pos>noun or participle which takes the aux. verb suru</pos>
+      <pos>intransitive verb</pos>
+      <gloss xml:lang="eng">place</gloss>
+      <gloss xml:lang="eng">position</gloss>
+      <gloss xml:lang="eng">location</gloss>
+    </sense>
+    <sense>
+      <pos>noun (common) (futsuumeishi)</pos>
+      <gloss xml:lang="eng">position</gloss>
+      <gloss xml:lang="eng">standing</gloss>
+      <gloss xml:lang="eng">status</gloss>
+      <gloss xml:lang="eng">situation</gloss>
     </sense>
   </entry>
   <entry>
@@ -19284,12 +19443,18 @@
     </k_ele>
     <r_ele>
       <reb>あるだけ</reb>
+      <re_restr>有るだけ</re_restr>
+      <re_restr>在るだけ</re_restr>
     </r_ele>
     <r_ele>
       <reb>あるたけ</reb>
+      <re_restr>有るたけ</re_restr>
+      <re_restr>在るたけ</re_restr>
     </r_ele>
     <sense>
       <pos>expressions (phrases, clauses, etc.)</pos>
+      <xref>有りったけ・1</xref>
+      <misc>word usually written using kana alone</misc>
       <gloss xml:lang="eng">all that one has</gloss>
       <gloss xml:lang="eng">all that there is</gloss>
       <gloss xml:lang="eng">the whole</gloss>
@@ -21749,6 +21914,21 @@
       <gloss xml:lang="eng">at any rate</gloss>
       <gloss xml:lang="eng">for now (at least)</gloss>
       <gloss xml:lang="eng">for the time being</gloss>
+    </sense>
+  </entry>
+  <entry>
+    <ent_seq>2830368</ent_seq>
+    <k_ele>
+      <keb>地下活動</keb>
+    </k_ele>
+    <r_ele>
+      <reb>ちかかつどう</reb>
+    </r_ele>
+    <sense>
+      <pos>noun (common) (futsuumeishi)</pos>
+      <gloss xml:lang="eng">underground activity</gloss>
+      <gloss xml:lang="eng">underground activities</gloss>
+      <gloss xml:lang="eng">underground movement</gloss>
     </sense>
   </entry>
   <entry>
