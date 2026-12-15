@@ -1,5 +1,7 @@
 """Protect grammatical boundaries during dictionary merging."""
 
+from src.TokenProvenance import token_components
+
 from .helpers import has_kanji
 
 
@@ -373,3 +375,15 @@ def _is_prenominal_entry_in_past_predicate(tokens: list[dict], start: int, end: 
     return (following['surface'] in {'。', '！', '？', '!', '?', '…'}
             and following['pos'][0] in {'補助記号', '記号'}
             or (following['surface'] in {'か', 'ん'} and following['pos'][0] == '助詞'))
+
+
+def _is_prenominal_entry_from_particle_sequence(tokens: list[dict], entry) -> bool:
+    """Reject prenominal-only entries assembled from source particles."""
+    if len(tokens) < 2 or not isinstance(entry, dict):
+        return False
+    tags = [tag.lower() for sense in entry.get('senses', ()) for tag in sense.get('pos', ())]
+    if not tags or any(not tag.startswith('pre-noun adjectival') for tag in tags):
+        return False
+    components = [component for token in tokens for component in token_components(token)]
+    return bool(components) and all(component.pos and component.pos[0] == '助詞'
+                                    for component in components)

@@ -14,6 +14,7 @@ from .grammar_guards import (
     _is_naru_dake_verb_particle,
     _is_particle_boundary_misread,
     _is_past_predicate_misread_as_expression,
+    _is_prenominal_entry_from_particle_sequence,
     _is_prenominal_entry_in_past_predicate,
 )
 from .helpers import (
@@ -331,6 +332,9 @@ def _merge_candidate(token_list, i, j, combined_text, offsets, jmdict, rejected,
         return None
     if _is_kigakawatta_predicate(token_list, i, j):
         reject("kigakawatta_predicate")
+        return None
+    if _is_prenominal_entry_from_particle_sequence(token_list[i:j], match_word):
+        reject("prenominal_entry_from_particle_sequence")
         return None
     if _is_prenominal_entry_in_past_predicate(token_list, i, j, match_word):
         reject("prenominal_in_past_predicate")

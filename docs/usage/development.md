@@ -63,6 +63,10 @@ Before punctuation, あいつめ is repaired to あいつ and the suffix め whe
 analyzer splits it as あい and the verb stem つめ; original components are retained.
 Dictionary expression merging recognizes なんでもありません and 何でもありません
 as なんでもない, retaining the source components.
+Prenominal-only JMdict entries are not merged from source spans whose components
+are all particles. The attributive かの remains available as a single 連体詞
+token, while particle sequences cannot take that mismatched entry regardless of
+punctuation. Compatible particle and expression entries remain eligible.
 Inflected 見損なう is recovered from split analyzer tokens, retaining their source components.
 Dictionary-backed verb compounds ending in a Sudachi non-independent verb are
 merged after a continuative stem. Kana にげ + おくれ becomes にげおくれる,

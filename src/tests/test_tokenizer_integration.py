@@ -7,6 +7,7 @@ from pathlib import Path
 
 from src.Artifact import Artifact
 from src.Pipeline import Pipeline
+from src.steps.AddDefinitionsStep.index import AddDefinitionsStep
 from src.steps.AttachSentencesStep.index import AttachSentencesStep
 from src.steps.BuildWordStatsStep.index import BuildWordStatsStep, build_word_stats
 from src.steps.FilterFrequencyStep.index import FilterFrequencyStep
@@ -1330,6 +1331,62 @@ class TokenizerIntegrationTests(unittest.TestCase):
         ])
         self.assertIn("言", kanji_words)
         self.assertNotIn("げん", kanji_words)
+
+    def test_prenominal_kano_requires_attributive_source_analysis(self):
+        reported = (
+            "古風車に向かうかの。",
+            "シャール殿に会うとするかの。",
+            "また焼いてみるとするかの。",
+        )
+        particle_controls = (
+            "まるで夢であるかのように話した。",
+            "彼が来るかの判断",
+            "どこかの人物",
+        )
+        for text in (*reported, *particle_controls):
+            with self.subTest(text=text):
+                raw = tokenize_sentence(text)
+                pair_index = next(
+                    i for i in range(len(raw) - 1)
+                    if (raw[i]["surface"], raw[i + 1]["surface"]) == ("か", "の")
+                )
+                pair = raw[pair_index:pair_index + 2]
+                self.assertEqual([token["pos"][0] for token in pair], ["助詞", "助詞"])
+                if text in reported:
+                    self.assertEqual([token["pos"][1] for token in pair], ["終助詞", "終助詞"])
+
+                rejected = []
+                merged = combine_tokens_jmdict(raw, self.jmdict, rejected=rejected)
+                self.assertNotIn("かの", [token["lemma"] for token in merged])
+                if text == "まるで夢であるかのように話した。":
+                    self.assertIn("かのように", [token["lemma"] for token in merged])
+                if text in reported or text == "彼が来るかの判断":
+                    self.assertIn(
+                        "prenominal_entry_from_particle_sequence",
+                        [event["reason"] for event in rejected if event["surface"] == "かの"],
+                    )
+                words, _ = build_word_stats([
+                    TokenizedSentence(text, "fixture", Path("fixture.txt"), merged),
+                ])
+                self.assertNotIn("かの", words)
+
+        attributive = ("かの有名な勇者", "かの地", "かの人物")
+        sentences = []
+        for text in attributive:
+            raw = tokenize_sentence(text)
+            token = next(token for token in raw if token["surface"] == "かの")
+            self.assertEqual(token["pos"][0], "連体詞")
+            sentences.append(TokenizedSentence(
+                text, "fixture", Path("fixture.txt"), combine_tokens_jmdict(raw, self.jmdict),
+            ))
+
+        words, _ = build_word_stats(sentences)
+        self.assertEqual(words["かの"].frequency, 2)
+        self.assertEqual(words["かの地"].frequency, 1)
+        Pipeline([AddDefinitionsStep()]).run(Artifact(words))
+        self.assertTrue(words["かの"].jmdict_definition)
+        self.assertTrue(words["かの"].definition)
+        self.assertTrue(words["かの地"].jmdict_definition)
 
     def test_merges_a_mixed_script_compound_without_touching_grammar(self):
         raw_tokens = tokenize_sentence("機械じかけの扉。")
