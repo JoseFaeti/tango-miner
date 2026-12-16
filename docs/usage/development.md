@@ -76,6 +76,11 @@ all-kana spelling めをつぶる when め is analyzed as the eye noun. Source
 components are retained. It also recognizes inflected ピンと来る, including
 the dialectal negative ピンとこん, while retaining the source components.
 Inflected 眠りにつく is likewise recognized with its original components.
+When Sudachi splits a dictionary-backed i-adjective across unchanged
+components, its adverbial and split past forms merge to the dictionary form
+while retaining their source components. For example, 途方もなく and
+途方もなかった become 途方もない. An exact adverb entry such as 言うまでもなく
+keeps its own dictionary form.
 Inflected とどめを刺す, including kana さす and passive forms, is recognized
 with its original components.
 Dictionary expression merging also recognizes 気が利く, 気を利かす (including

@@ -150,6 +150,51 @@ def _merge_verb_compound(parts, jmdict):
     }
 
 
+def _lookup_inflected_adjective(tokens, jmdict):
+    """Resolve a split adjective form through its JMdict dictionary form."""
+    if len(tokens) < 2 or any(
+        token.get('grammar_reserved') or token.get('analysis_rule') in MERGE_BOUNDARY_RULES
+        for token in tokens
+    ):
+        return None
+
+    past = (len(tokens) >= 3 and tokens[-1]['surface'] == tokens[-1]['lemma'] == 'た'
+            and tokens[-1]['pos'][0] == '助動詞')
+    adjective = tokens[-2] if past else tokens[-1]
+    pos = adjective.get('pos') or ()
+    lemma = adjective.get('base_form') or adjective.get('lemma')
+    if (len(pos) < 6 or pos[0] != '形容詞' or not pos[5].startswith('連用形')
+            or not lemma or not lemma.endswith('い')):
+        return None
+
+    if past:
+        if (pos[5] != '連用形-促音便'
+                or adjective['surface'] != lemma[:-1] + 'かっ'):
+            return None
+        lexical_tokens = tokens[:-1]
+    else:
+        if adjective['surface'] != lemma[:-1] + 'く':
+            return None
+        lexical_tokens = tokens
+
+    if any(token['surface'] != token['lemma'] for token in lexical_tokens[:-1]):
+        return None
+
+    word = ''.join(token.get('base_form') or token['lemma'] for token in lexical_tokens)
+    entries = jmdict.lookup_word(word)
+    adjective_entries = [
+        entry for entry in entries
+        if any('adjective (keiyoushi)' in tag.lower()
+               for sense in entry.get('senses', []) for tag in sense.get('pos', []))
+    ]
+    if not adjective_entries:
+        return None
+    best_entry = jmdict.get_best_entry(word)
+    if best_entry not in adjective_entries:
+        best_entry = adjective_entries[0]
+    return word, entries, best_entry
+
+
 def _merge_candidate(token_list, i, j, combined_text, offsets, jmdict, rejected,
                      max_end=None):
     """Return a dictionary merge for a candidate span, if eligible."""
@@ -170,8 +215,14 @@ def _merge_candidate(token_list, i, j, combined_text, offsets, jmdict, rejected,
             and token_list[j - 1]['pos'][0] == '動詞'):
         token_string = '一刻を争う'
     definitions = jmdict.lookup_word(token_string)
+    match_word = None
+    inflected_adjective_match = False
     if not definitions:
-        return None
+        inflected_adjective = _lookup_inflected_adjective(token_list[i:j], jmdict)
+        if inflected_adjective is None:
+            return None
+        token_string, definitions, match_word = inflected_adjective
+        inflected_adjective_match = True
 
     def reject(reason):
         if rejected is not None:
@@ -189,8 +240,7 @@ def _merge_candidate(token_list, i, j, combined_text, offsets, jmdict, rejected,
 
     complete_kana_noun_entry = _complete_kana_noun_entry_with_short_fragment(
         token_list[i:j], definitions, jmdict)
-    match_word = None
-    if (
+    kana_entry_context = (
         not has_kanji(token_string)
         and not _has_useful_kana_only_sense(definitions)
         and not _is_prefixed_kana_noun(token_list[i:j], definitions)
@@ -204,14 +254,18 @@ def _merge_candidate(token_list, i, j, combined_text, offsets, jmdict, rejected,
                  and token_list[j]['lemma'] == 'だ' and token_list[j]['pos'][0] == '助動詞')
         and not (token_string == 'まけずぎらい'
                 and [t['surface'] for t in token_list[i:j]] == ['まけ', 'ず', 'ぎらい'])
-    ):
-        if not any(_is_contracted_kana_verb(token_list[i:j], entry) for entry in definitions):
-            reject("kana_entry_not_eligible_for_merge")
-            return None
+    )
+    if (kana_entry_context and not inflected_adjective_match
+            and not any(_is_contracted_kana_verb(token_list[i:j], entry)
+                        for entry in definitions)):
+        reject("kana_entry_not_eligible_for_merge")
+        return None
+    if kana_entry_context and match_word is None:
         match_word = jmdict.get_best_entry(token_string)
-        if not _is_contracted_kana_verb(token_list[i:j], match_word):
-            reject("kana_entry_not_eligible_for_merge")
-            return None
+    if (kana_entry_context and not inflected_adjective_match
+            and not _is_contracted_kana_verb(token_list[i:j], match_word)):
+        reject("kana_entry_not_eligible_for_merge")
+        return None
     if match_word is None:
         match_word = complete_kana_noun_entry or jmdict.get_best_entry(token_string)
     if not match_word:

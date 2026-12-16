@@ -1001,6 +1001,45 @@
     </sense>
   </entry>
   <entry>
+    <ent_seq>1008790</ent_seq>
+    <k_ele>
+      <keb>とんでも無い</keb>
+      <ke_inf>search-only kanji form</ke_inf>
+    </k_ele>
+    <k_ele>
+      <keb>飛んでもない</keb>
+      <ke_inf>search-only kanji form</ke_inf>
+    </k_ele>
+    <r_ele>
+      <reb>とんでもない</reb>
+      <re_pri>ichi1</re_pri>
+    </r_ele>
+    <sense>
+      <pos>adjective (keiyoushi)</pos>
+      <gloss xml:lang="eng">unthinkable</gloss>
+      <gloss xml:lang="eng">unexpected</gloss>
+      <gloss xml:lang="eng">absurd</gloss>
+      <gloss xml:lang="eng">outrageous</gloss>
+      <gloss xml:lang="eng">preposterous</gloss>
+      <gloss xml:lang="eng">terrible</gloss>
+    </sense>
+    <sense>
+      <pos>interjection (kandoushi)</pos>
+      <gloss xml:lang="eng">absolutely not!</gloss>
+      <gloss xml:lang="eng">far from it!</gloss>
+      <gloss xml:lang="eng">impossible!</gloss>
+      <gloss xml:lang="eng">preposterous!</gloss>
+      <gloss xml:lang="eng">what a thing to say!</gloss>
+      <gloss xml:lang="eng">no way!</gloss>
+    </sense>
+    <sense>
+      <pos>interjection (kandoushi)</pos>
+      <gloss xml:lang="eng">(it was) no bother at all</gloss>
+      <gloss xml:lang="eng">not at all</gloss>
+      <gloss xml:lang="eng">don't mention it</gloss>
+    </sense>
+  </entry>
+  <entry>
     <ent_seq>1008830</ent_seq>
     <k_ele>
       <keb>と共に</keb>
@@ -4422,6 +4461,38 @@
       <gloss xml:lang="eng">to be the first to say</gloss>
       <gloss xml:lang="eng">to suggest (doing)</gloss>
       <gloss xml:lang="eng">to propose</gloss>
+    </sense>
+  </entry>
+  <entry>
+    <ent_seq>1264350</ent_seq>
+    <k_ele>
+      <keb>言うまでもない</keb>
+      <ke_pri>news1</ke_pri>
+      <ke_pri>nf23</ke_pri>
+    </k_ele>
+    <k_ele>
+      <keb>言うまでも無い</keb>
+    </k_ele>
+    <k_ele>
+      <keb>言う迄も無い</keb>
+    </k_ele>
+    <k_ele>
+      <keb>言う迄もない</keb>
+    </k_ele>
+    <r_ele>
+      <reb>いうまでもない</reb>
+      <re_pri>news1</re_pri>
+      <re_pri>nf23</re_pri>
+    </r_ele>
+    <r_ele>
+      <reb>ゆうまでもない</reb>
+    </r_ele>
+    <sense>
+      <pos>expressions (phrases, clauses, etc.)</pos>
+      <pos>adjective (keiyoushi)</pos>
+      <gloss xml:lang="eng">goes without saying</gloss>
+      <gloss xml:lang="eng">needless to say</gloss>
+      <gloss xml:lang="eng">obvious</gloss>
     </sense>
   </entry>
   <entry>
@@ -8318,6 +8389,47 @@
       <pos>noun or participle which takes the aux. verb suru</pos>
       <pos>intransitive verb</pos>
       <gloss xml:lang="eng">crossing a river</gloss>
+    </sense>
+  </entry>
+  <entry>
+    <ent_seq>1444930</ent_seq>
+    <k_ele>
+      <keb>途方</keb>
+      <ke_pri>news1</ke_pri>
+      <ke_pri>nf17</ke_pri>
+    </k_ele>
+    <r_ele>
+      <reb>とほう</reb>
+      <re_pri>news1</re_pri>
+      <re_pri>nf17</re_pri>
+    </r_ele>
+    <sense>
+      <pos>noun (common) (futsuumeishi)</pos>
+      <xref>途方に暮れる</xref>
+      <xref>途方もない・とほうもない</xref>
+      <gloss xml:lang="eng">way</gloss>
+      <gloss xml:lang="eng">destination</gloss>
+      <gloss xml:lang="eng">reason</gloss>
+    </sense>
+  </entry>
+  <entry>
+    <ent_seq>1444940</ent_seq>
+    <k_ele>
+      <keb>途方もない</keb>
+    </k_ele>
+    <k_ele>
+      <keb>途方も無い</keb>
+    </k_ele>
+    <r_ele>
+      <reb>とほうもない</reb>
+    </r_ele>
+    <sense>
+      <pos>expressions (phrases, clauses, etc.)</pos>
+      <pos>adjective (keiyoushi)</pos>
+      <gloss xml:lang="eng">extraordinary</gloss>
+      <gloss xml:lang="eng">preposterous</gloss>
+      <gloss xml:lang="eng">outrageous</gloss>
+      <gloss xml:lang="eng">absurd</gloss>
     </sense>
   </entry>
   <entry>
@@ -14642,6 +14754,24 @@
     </sense>
   </entry>
   <entry>
+    <ent_seq>1854560</ent_seq>
+    <k_ele>
+      <keb>途方に暮れる</keb>
+    </k_ele>
+    <k_ele>
+      <keb>途方にくれる</keb>
+    </k_ele>
+    <r_ele>
+      <reb>とほうにくれる</reb>
+    </r_ele>
+    <sense>
+      <pos>expressions (phrases, clauses, etc.)</pos>
+      <pos>Ichidan verb</pos>
+      <gloss xml:lang="eng">to be at a loss</gloss>
+      <gloss xml:lang="eng">to be puzzled</gloss>
+    </sense>
+  </entry>
+  <entry>
     <ent_seq>1857140</ent_seq>
     <k_ele>
       <keb>誤って</keb>
@@ -14716,6 +14846,23 @@
       <pos>expressions (phrases, clauses, etc.)</pos>
       <pos>Godan verb with 'u' ending</pos>
       <gloss xml:lang="eng">to race against time</gloss>
+    </sense>
+  </entry>
+  <entry>
+    <ent_seq>1866450</ent_seq>
+    <k_ele>
+      <keb>彼の地</keb>
+    </k_ele>
+    <k_ele>
+      <keb>かの地</keb>
+    </k_ele>
+    <r_ele>
+      <reb>かのち</reb>
+    </r_ele>
+    <sense>
+      <pos>noun (common) (futsuumeishi)</pos>
+      <gloss xml:lang="eng">there</gloss>
+      <gloss xml:lang="eng">that place</gloss>
     </sense>
   </entry>
   <entry>
@@ -16387,6 +16534,35 @@
       <pos>prefix</pos>
       <gloss xml:lang="eng">said</gloss>
       <gloss xml:lang="eng">matter in question</gloss>
+    </sense>
+  </entry>
+  <entry>
+    <ent_seq>2067940</ent_seq>
+    <k_ele>
+      <keb>言うまでもなく</keb>
+    </k_ele>
+    <k_ele>
+      <keb>言うまでも無く</keb>
+    </k_ele>
+    <k_ele>
+      <keb>言う迄もなく</keb>
+    </k_ele>
+    <k_ele>
+      <keb>言う迄も無く</keb>
+    </k_ele>
+    <r_ele>
+      <reb>いうまでもなく</reb>
+    </r_ele>
+    <r_ele>
+      <reb>ゆうまでもなく</reb>
+    </r_ele>
+    <sense>
+      <pos>expressions (phrases, clauses, etc.)</pos>
+      <gloss xml:lang="eng">obviously</gloss>
+      <gloss xml:lang="eng">as we all know</gloss>
+      <gloss xml:lang="eng">needless to say</gloss>
+      <gloss xml:lang="eng">of course</gloss>
+      <gloss xml:lang="eng">it goes without saying</gloss>
     </sense>
   </entry>
   <entry>
@@ -21658,6 +21834,19 @@
       <pos>expressions (phrases, clauses, etc.)</pos>
       <xref>して・2</xref>
       <gloss xml:lang="eng">indicates patient of a causative expression</gloss>
+    </sense>
+  </entry>
+  <entry>
+    <ent_seq>2826769</ent_seq>
+    <r_ele>
+      <reb>かのように</reb>
+    </r_ele>
+    <sense>
+      <pos>expressions (phrases, clauses, etc.)</pos>
+      <pos>conjunction</pos>
+      <s_inf>usu. after verb</s_inf>
+      <gloss xml:lang="eng">as if</gloss>
+      <gloss xml:lang="eng">as though</gloss>
     </sense>
   </entry>
   <entry>

@@ -1511,6 +1511,103 @@ class TokenizerIntegrationTests(unittest.TestCase):
 
         self.assertNotIn("ぬし", [token["lemma"] for token in merged_tokens])
 
+    def test_inflected_adjective_expressions_merge_to_the_dictionary_form(self):
+        cases = (
+            ('途方もなく強大な力', '途方もなく', '途方もない'),
+            ('途方もなく長い年月', '途方もなく', '途方もない'),
+            ('途方もない金額', '途方もない', '途方もない'),
+            ('途方もなかった', '途方もなかった', '途方もない'),
+            ('途方に暮れる', '途方に暮れる', '途方に暮れる'),
+            ('途方という言葉の意味', '途方', '途方'),
+            ('とんでもなく長い話', 'とんでもなく', 'とんでもない'),
+            ('言うまでもなかった事実', '言うまでもなかった', '言うまでもない'),
+            ('言うまでもなく当然だ', '言うまでもなく', '言うまでもなく'),
+        )
+        tokenized = []
+        for text, expression_surface, expected_lemma in cases:
+            with self.subTest(text=text):
+                raw_tokens = tokenize_sentence(text)
+                if expression_surface == '途方もなく':
+                    self.assertIn(
+                        ('なく', 'ない', '形容詞', '連用形-一般'),
+                        [(t['surface'], t['lemma'], t['pos'][0], t['pos'][5])
+                         for t in raw_tokens],
+                    )
+                if expression_surface == '途方もなかった':
+                    self.assertIn(
+                        ('なかっ', 'ない', '形容詞', '連用形-促音便'),
+                        [(t['surface'], t['lemma'], t['pos'][0], t['pos'][5])
+                         for t in raw_tokens],
+                    )
+                merged_tokens = combine_tokens_jmdict(raw_tokens, self.jmdict)
+                expression = next(
+                    token for token in merged_tokens
+                    if token['surface'] == expression_surface
+                )
+                self.assertEqual(expression['lemma'], expected_lemma)
+                self.assertEqual(expression['base_form'], expected_lemma)
+                components = expression.get('components')
+                if components:
+                    self.assertEqual(
+                        ''.join(component.surface for component in components),
+                        expression_surface,
+                    )
+                else:
+                    self.assertEqual(expression['surface'], expression_surface)
+                tokenized.append(TokenizedSentence(
+                    text, 'fixture', Path('fixture.txt'), merged_tokens,
+                ))
+
+                if text in {
+                    '途方もなく強大な力',
+                    '途方もなく長い年月',
+                    '途方もない金額',
+                    '途方もなかった',
+                    '途方に暮れる',
+                }:
+                    local_words, _ = build_word_stats([tokenized[-1]])
+                    expected_word = '途方もない' if text.startswith('途方もな') else '途方に暮れる'
+                    self.assertIn(expected_word, local_words)
+                    self.assertNotIn('途方', local_words)
+                    if expected_word == '途方もない':
+                        self.assertNotIn('ない', local_words)
+
+        words, sentences = build_word_stats(tokenized)
+        self.assertEqual(words['途方もない'].frequency, 4)
+        standalone_words, _ = build_word_stats([tokenized[5]])
+        self.assertIn('途方', standalone_words)
+        self.assertEqual(standalone_words['途方'].frequency, 1)
+        self.assertEqual(words['途方に暮れる'].frequency, 1)
+        self.assertEqual(words['とんでもない'].frequency, 1)
+        self.assertIn('言うまでもない', words)
+        self.assertIn('言うまでもなく', words)
+
+        from src.steps.AddDefinitionsStep.index import add_and_filter_for_definitions
+        resolved, _, _ = add_and_filter_for_definitions(
+            words, lambda *args: None, None,
+            sentences=sentences, tokenized=tokenized,
+        )
+        self.assertEqual(
+            self.jmdict.select_definition_entry(
+                '途方もない', words['途方もない'].component_counts,
+            )['ent_seq'],
+            '1444940',
+        )
+        self.assertEqual(
+            self.jmdict.select_definition_entry(
+                '途方に暮れる', words['途方に暮れる'].component_counts,
+            )['ent_seq'],
+            '1854560',
+        )
+        self.assertEqual(
+            self.jmdict.select_definition_entry(
+                '言うまでもなく', words['言うまでもなく'].component_counts,
+            )['ent_seq'],
+            '2067940',
+        )
+        self.assertTrue(resolved['途方もない'].jmdict_definition)
+        self.assertIn('extraordinary', resolved['途方もない'].definition)
+
 
 if __name__ == "__main__":
     unittest.main()
