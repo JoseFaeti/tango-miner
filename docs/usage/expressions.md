@@ -17,6 +17,11 @@ in their records. Additional eye-related expressions and 顎が外れる were
 selected from the idiom references linked in their records. These surface
 patterns can also have literal uses. The list is deliberately extensible and
 is not an exhaustive idiom dictionary.
+目をそらす (めをそらす) is recognized in both kana and 逸らす spellings,
+including inflected and causative forms. It can describe shifting one's gaze or
+avoiding a problem; literal and figurative matches retain the usual review flag.
+The expression is in the tested JMdict snapshot, while the inventory captures
+inflected source spans that do not match its dictionary form.
 命をつなぐ is also recognized, including inflected and 繋ぐ spellings;
 its context may refer to sustaining life or continuing life across generations.
 痛い目を見る (いたいめをみる) is recognized with 見る and みる inflections,

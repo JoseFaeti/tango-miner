@@ -443,6 +443,22 @@
       "verb_class": "godan"
     },
     {
+      "expression": "目をそらす",
+      "reading": "めをそらす",
+      "noun": [
+        "目",
+        "め"
+      ],
+      "particle": "を",
+      "verb": [
+        "そらす",
+        "逸らす"
+      ],
+      "meaning": "to turn one's eyes away; to avoid looking at something or facing a problem",
+      "reference": "https://kotobank.jp/word/%E7%9B%AE%E3%82%92%E9%80%B8%E3%82%89%E3%81%99-642763",
+      "verb_class": "godan"
+    },
+    {
       "expression": "後口が悪い",
       "reading": "あとくちがわるい",
       "noun": [

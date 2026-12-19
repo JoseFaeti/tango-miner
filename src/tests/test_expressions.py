@@ -51,7 +51,7 @@ class ExpressionMatchingTests(unittest.TestCase):
         dictionary = get_jmdict()
         for entry in self.entries:
             with self.subTest(expression=entry['expression']):
-                if entry['expression'] == '命をつなぐ':
+                if entry['expression'] in {'命をつなぐ', '目をそらす'}:
                     self.assertTrue(dictionary.lookup_word(entry['expression']))
                     self.assertTrue(dictionary.lookup_word(entry['reading']))
                 else:
@@ -147,6 +147,41 @@ class ExpressionMatchingTests(unittest.TestCase):
         self.assertEqual(sum(stats.component_counts.values()), 1)
         self.assertIn('命', artifact.data)
         self.assertIn('つなぐ', artifact.data)
+
+    def test_me_wo_sorasu_sources_inflections_and_controls(self):
+        examples = [
+            ('過去から目をそらし、戦いだけに没頭した。', '目をそらし'),
+            ('目をそらしてはいかんでござるぞ。', '目をそらして'),
+            ('バトルロードなんぞつくって政治の不満から目をそらさせようとしてもなっ！',
+             '目をそらさせよう'),
+            ('目を逸らした。', '目を逸らした'),
+            ('めをそらした。', 'めをそらした'),
+        ]
+        for (text, surface), matches in zip(examples, self.match(*(text for text, _ in examples))):
+            with self.subTest(text=text):
+                self.assertIn(('目をそらす', surface, False, surface), matches)
+
+        controls = ['視線をそらす。', '話をそらす。', '目を、そらす。',
+                    '目がそらす。', '芽をそらす。']
+        for text, matches in zip(controls, self.match(*controls)):
+            with self.subTest(text=text):
+                self.assertNotIn('目をそらす', [match[0] for match in matches])
+
+        raw = tokenize_raw_sentences([text for text, _ in examples],
+                                     tag='source', source_path=Path('test.txt'))
+        expression = ExpressionStep()
+        expression.process(Artifact(raw))
+        build = BuildWordStatsStep()
+        build.start_time = None
+        artifact = AddExpressionCandidatesStep(expression).process(build.process(Artifact(raw)))
+        stats = artifact.data['目をそらす']
+        self.assertEqual(stats.frequency, len(examples))
+        self.assertTrue(stats.expression_review)
+        self.assertEqual(sum(stats.component_counts.values()), len(examples))
+        for sentence, (_, surface) in zip(artifact.sentences, examples):
+            self.assertEqual(sentence.lemma_surfaces['目をそらす'], surface)
+        self.assertIn('目', artifact.data)
+        self.assertIn('そらす', artifact.data)
 
     def test_common_inflection_and_contraction_matrix(self):
         cases = {
