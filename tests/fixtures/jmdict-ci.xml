@@ -15095,6 +15095,33 @@
     </sense>
   </entry>
   <entry>
+    <ent_seq>1912050</ent_seq>
+    <k_ele>
+      <keb>目をそらす</keb>
+    </k_ele>
+    <k_ele>
+      <keb>目を逸らす</keb>
+    </k_ele>
+    <k_ele>
+      <keb>目を反らす</keb>
+      <ke_inf>word containing irregular kanji usage</ke_inf>
+    </k_ele>
+    <r_ele>
+      <reb>めをそらす</reb>
+    </r_ele>
+    <sense>
+      <pos>expressions (phrases, clauses, etc.)</pos>
+      <pos>Godan verb with 'su' ending</pos>
+      <gloss xml:lang="eng">to look away</gloss>
+      <gloss xml:lang="eng">to avert one's eyes</gloss>
+    </sense>
+    <sense>
+      <pos>expressions (phrases, clauses, etc.)</pos>
+      <pos>Godan verb with 'su' ending</pos>
+      <gloss xml:lang="eng">to avoid facing (e.g. reality)</gloss>
+    </sense>
+  </entry>
+  <entry>
     <ent_seq>1912410</ent_seq>
     <k_ele>
       <keb>模試</keb>
