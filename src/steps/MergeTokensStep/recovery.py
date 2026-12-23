@@ -224,9 +224,9 @@ def _repair_naribikae(tokens):
         if (len(parts) == 3 and [t['surface'] for t in parts] == ['ならび', 'か', 'え']
                 and parts[0]['lemma'] == 'ならび' and parts[0]['pos'][0] == '名詞'):
             following = tokens[i + 3:i + 5]
-            if following and (following[0]['surface'] == 'で' or
+            if following and (following[0]['surface'] in {'で', 'から'} or
                               (len(following) == 2 and following[0]['surface'] == '』'
-                               and following[1]['surface'] == 'で')):
+                               and following[1]['surface'] in {'で', 'から'})):
                 count = 3
         elif (len(parts) == 3 and parts[0]['surface'] == parts[0]['lemma'] == 'ならび'
               and parts[0]['pos'][0] == '名詞' and parts[1]['surface'] == 'かえ'
