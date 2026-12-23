@@ -323,9 +323,11 @@ class TokenizerIntegrationTests(unittest.TestCase):
         cases = (
             ('体力のない者は『ならびかえ』で後列に下げること！', 'ならびかえ', ['ならび', 'か', 'え']),
             ('もしほかに挑みたい者がいればならびかえでその者を先頭にするが良い。', 'ならびかえ', ['ならび', 'か', 'え']),
+            ('メニュー画面の『ならびかえ』から、前列と後列を変更できるぞい。', 'ならびかえ', ['ならび', 'か', 'え']),
             ('今はならびかえられる仲間がいない。', 'ならびかえ', ['ならび', 'かえ']),
             ('女王さまはならびかえようとした。', 'ならびかえよう', ['ならび', 'かえよう']),
         )
+        candidate_sentences = []
         for sentence, surface, components in cases:
             with self.subTest(sentence=sentence):
                 merged = combine_tokens_jmdict(tokenize_sentence(sentence), self.jmdict)
@@ -334,6 +336,9 @@ class TokenizerIntegrationTests(unittest.TestCase):
                 self.assertEqual([c.surface for c in item['components']], components)
                 if surface.endswith('よう'):
                     self.assertEqual(item['pos'][5], '意志推量形')
+                candidate_sentences.append(TokenizedSentence(sentence, 'fixture', Path('fixture.txt'), merged))
+        words, _ = build_word_stats(candidate_sentences)
+        self.assertEqual(words['並び替える'].frequency, len(cases))
         for sentence in ('店のならびか、ええと、どちらですか。', 'ならびが変わる。'):
             merged = combine_tokens_jmdict(tokenize_sentence(sentence), self.jmdict)
             self.assertNotIn('並び替える', [t['lemma'] for t in merged])
